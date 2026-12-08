@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.local
+*.tsbuildinfo
+
+# Editor & OS files
+.DS_Store
+.vscode/
+.idea/
+*.log

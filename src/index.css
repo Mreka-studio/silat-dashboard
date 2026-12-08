@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --canvas-bg: #F8F9FA;
+    --surface-bg: #FFFFFF;
+    color-scheme: light;
+  }
+
+  :root.dark {
+    --canvas-bg: #1C191E;
+    --surface-bg: #28242B;
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--canvas-bg);
+    color: #181316;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .dark body {
+    color: #f8f2f4;
+  }
+}
+
+/* Modern Web Guidance: Native <dialog> scroll containment & backdrop */
+dialog.silat-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(94vw, 680px);
+  width: 100%;
+  overflow: visible;
+}
+
+dialog.silat-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.silat-dialog::backdrop {
+  background-color: rgba(24, 15, 19, 0.45);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Modern Web Guidance: Responsive container-query table with sticky headers */
+.silat-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(560px, 72vh);
+  container-type: inline-size;
+}
+
+.silat-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.silat-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+}
+
+.silat-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+}
+
+@container (width < 680px) {
+  .silat-table,
+  .silat-table thead,
+  .silat-table tbody,
+  .silat-table tr,
+  .silat-table th,
+  .silat-table td {
+    display: block;
+  }
+
+  .silat-table thead {
+    display: none;
+  }
+
+  .silat-table tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid #f1dfe3;
+    border-radius: 1rem;
+    background: #ffffff;
+    overflow: hidden;
+  }
+
+  .dark .silat-table tr {
+    border-color: #463E4B;
+    background: #28242B;
+  }
+
+  .silat-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: #fff7f8;
+    border-bottom: 1px solid #f1dfe3;
+  }
+
+  .dark .silat-table tbody th {
+    background: #332E37;
+    border-bottom-color: #463E4B;
+  }
+
+  .silat-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.625rem;
+    padding-inline: 1rem;
+    border-bottom: 1px solid #f6ecef;
+  }
+
+  .dark .silat-table td {
+    border-bottom-color: #3A3340;
+  }
+
+  .silat-table td:last-child {
+    border-bottom: 0;
+  }
+
+  .silat-table td[data-label]::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #7c6770;
+    flex-shrink: 0;
+  }
+
+  .dark .silat-table td[data-label]::before {
+    color: #b5a1aa;
+  }
+}

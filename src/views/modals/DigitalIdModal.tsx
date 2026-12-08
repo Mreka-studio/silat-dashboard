@@ -1,0 +1,113 @@
+import { Copy, Printer, ShieldCheck } from 'lucide-react'
+import type { DashboardController } from '@/controllers/useDashboardController'
+import { computeGradingReadiness } from '@/models/bengkungModel'
+import { BengkungBadge, FeeStatusBadge } from '@/views/components/BengkungBadge'
+import { NativeModal } from '@/views/components/NativeModal'
+import { QrCodeSvg } from '@/views/components/QrCodeSvg'
+import { notify } from '@/views/components/ToastHost'
+import { ActionButton } from '@/views/components/UiControls'
+
+export function DigitalIdModal({ controller }: { controller: DashboardController }) {
+  const { meta, activeDigitalIdMember, setActiveDigitalIdMember } = controller
+  const member = activeDigitalIdMember
+
+  const isJurulatih = member?.category === 'Jurulatih'
+  const readiness = member ? computeGradingReadiness(member) : null
+
+  const handleCopyCode = async () => {
+    if (!member) return
+    try {
+      await navigator.clipboard.writeText(member.memberCode)
+      notify.success(`Kod ${member.memberCode} disalin`)
+    } catch {
+      notify.info(`Kod ahli: ${member.memberCode}`)
+    }
+  }
+
+  return (
+    <NativeModal
+      open={Boolean(member)}
+      onClose={() => setActiveDigitalIdMember(null)}
+      title={isJurulatih ? 'Kad Jurulatih Digital' : 'Kad Ahli Digital'}
+      subtitle={member ? `${member.fullName} · ${member.memberCode}` : undefined}
+      maxWidthClass="max-w-lg"
+    >
+      {member && readiness && (
+        <div className="space-y-4">
+          <div
+            className={`relative overflow-hidden rounded-3xl p-6 text-white shadow-xl ${
+              isJurulatih
+                ? 'bg-gradient-to-br from-[#2B171B] via-[#4A2029] to-[#7D2E3D]'
+                : 'bg-gradient-to-br from-[#C84B5C] via-[#D86675] to-[#E58A96]'
+            }`}
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-12 -right-12 h-44 w-44 rounded-full bg-white/20 blur-3xl"
+            />
+
+            <div className="relative space-y-5">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-rose-100">
+                    {isJurulatih ? 'Kad Jurulatih Rasmi' : 'Kad Ahli Rasmi'}
+                  </p>
+                  <p className="text-sm font-bold text-white">{meta.branchName}</p>
+                </div>
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-1 text-xs font-bold text-white">
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-200" />
+                  {member.status}
+                </span>
+              </div>
+
+              <div className="rounded-2xl border border-white/25 bg-white/16 p-4 backdrop-blur-md">
+                <div className="flex flex-col items-center gap-4 sm:flex-row">
+                  <div className="rounded-xl bg-white p-2.5 shadow-sm">
+                    <QrCodeSvg value={member.memberCode} size={116} />
+                  </div>
+                  <div className="min-w-0 flex-1 text-center sm:text-left">
+                    <h2 className="text-lg font-extrabold text-white">{member.fullName}</h2>
+                    <p className="mt-0.5 font-mono text-xs font-semibold text-rose-100">
+                      {member.memberCode}
+                    </p>
+                    <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                      <BengkungBadge level={member.bengkung} />
+                      {!isJurulatih && <FeeStatusBadge status={member.feeStatus} />}
+                    </div>
+                    <p className="mt-2.5 text-xs text-white/85">
+                      {readiness.statusLabel} · {member.totalSessions} sesi keseluruhan
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between text-[11px] text-white/80">
+                <span>Tarikh Sertai: {member.joinedDate}</span>
+                <span>{meta.brandCredit}</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <ActionButton
+              variant="outline"
+              size="md"
+              icon={<Copy className="h-4 w-4" />}
+              onClick={handleCopyCode}
+            >
+              Salin Kod Ahli
+            </ActionButton>
+            <ActionButton
+              variant="primary"
+              size="md"
+              icon={<Printer className="h-4 w-4" />}
+              onClick={() => window.print()}
+            >
+              Cetak / Simpan PDF
+            </ActionButton>
+          </div>
+        </div>
+      )}
+    </NativeModal>
+  )
+}

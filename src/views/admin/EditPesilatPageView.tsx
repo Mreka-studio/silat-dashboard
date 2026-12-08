@@ -1,0 +1,460 @@
+import { useEffect, useState, type FormEvent } from 'react'
+import { ArrowLeft, Award, CreditCard, Save, Trash2, UserCog } from 'lucide-react'
+import type { DashboardController } from '@/controllers/useDashboardController'
+import { BENGKUNG_ORDER, computeGradingReadiness } from '@/models/bengkungModel'
+import type { BengkungLevel, FeeStatus, MemberCategory } from '@/models/types'
+import { BengkungBadge, FeeStatusBadge } from '@/views/components/BengkungBadge'
+import { QrCodeSvg } from '@/views/components/QrCodeSvg'
+import { ActionButton } from '@/views/components/UiControls'
+
+export function EditPesilatPageView({ controller }: { controller: DashboardController }) {
+  const {
+    editingPesilat,
+    handleOpenAdminHome,
+    handleUpdatePesilat,
+    handleDeletePesilat,
+    setActiveDigitalIdMember,
+  } = controller
+
+  const [fullName, setFullName] = useState('')
+  const [guardianName, setGuardianName] = useState('')
+  const [phone, setPhone] = useState('')
+  const [category, setCategory] = useState<MemberCategory>('Pesilat')
+  const [bengkung, setBengkung] = useState<BengkungLevel>('Putih')
+  const [status, setStatus] = useState<'Aktif' | 'Cuti'>('Aktif')
+  const [monthlyFeeRM, setMonthlyFeeRM] = useState<number>(60)
+  const [feeStatus, setFeeStatus] = useState<FeeStatus>('Lunas')
+  const [sessionsCompletedInGrade, setSessionsCompletedInGrade] = useState<number>(0)
+  const [totalSessions, setTotalSessions] = useState<number>(0)
+  const [confirmDelete, setConfirmDelete] = useState(false)
+
+  useEffect(() => {
+    if (!editingPesilat) return
+    setFullName(editingPesilat.fullName)
+    setGuardianName(editingPesilat.guardianName ?? '')
+    setPhone(editingPesilat.phone)
+    setCategory(editingPesilat.category)
+    setBengkung(editingPesilat.bengkung)
+    setStatus(editingPesilat.status)
+    setMonthlyFeeRM(editingPesilat.monthlyFeeRM)
+    setFeeStatus(editingPesilat.feeStatus)
+    setSessionsCompletedInGrade(editingPesilat.sessionsCompletedInGrade)
+    setTotalSessions(editingPesilat.totalSessions)
+    setConfirmDelete(false)
+  }, [editingPesilat])
+
+  if (!editingPesilat) {
+    return (
+      <div className="rounded-3xl border border-rose-200/60 bg-white p-8 text-center dark:border-[#423A48] dark:bg-[#28242B]">
+        <p className="text-sm font-semibold text-slate-600 dark:text-rose-100/75">
+          Rekod pesilat tidak ditemui.
+        </p>
+        <div className="mt-4">
+          <ActionButton
+            variant="primary"
+            size="md"
+            icon={<ArrowLeft className="h-4 w-4" />}
+            onClick={handleOpenAdminHome}
+          >
+            Kembali ke Utama
+          </ActionButton>
+        </div>
+      </div>
+    )
+  }
+
+  const previewMember = {
+    ...editingPesilat,
+    fullName: fullName || editingPesilat.fullName,
+    category,
+    bengkung,
+    status,
+    feeStatus: category === 'Jurulatih' ? 'Lunas' : feeStatus,
+    sessionsCompletedInGrade,
+    totalSessions,
+  }
+  const readiness = computeGradingReadiness(previewMember)
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault()
+    if (!fullName.trim() || !phone.trim()) return
+
+    handleUpdatePesilat(editingPesilat.id, {
+      fullName,
+      guardianName,
+      phone,
+      category,
+      bengkung,
+      status,
+      monthlyFeeRM,
+      feeStatus,
+      sessionsCompletedInGrade,
+      totalSessions,
+    })
+  }
+
+  const inputClass =
+    'mt-1.5 h-10 w-full rounded-xl border border-rose-200/70 bg-[#F8F9FA] px-3.5 text-sm text-slate-900 focus:border-[#D95D6D] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-50 dark:placeholder:text-rose-100/50'
+
+  return (
+    <div className="space-y-6">
+      {/* Page Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <ActionButton
+            variant="outline"
+            size="sm"
+            icon={<ArrowLeft className="h-4 w-4" />}
+            onClick={handleOpenAdminHome}
+          >
+            Utama
+          </ActionButton>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
+                Sunting Maklumat Pesilat
+              </h1>
+              <span className="rounded-full border border-rose-200/80 bg-rose-50 px-2.5 py-0.5 font-mono text-xs font-bold text-rose-800 dark:border-rose-400/30 dark:bg-rose-500/20 dark:text-rose-200">
+                {editingPesilat.memberCode}
+              </span>
+            </div>
+            <p className="text-xs text-slate-500 sm:text-sm dark:text-rose-100/70">
+              Kemas kini profil, tahap bengkung, rekod sesi latihan dan maklumat waris.
+            </p>
+          </div>
+        </div>
+
+        <ActionButton
+          variant="soft"
+          size="md"
+          icon={<CreditCard className="h-4 w-4" />}
+          onClick={() => setActiveDigitalIdMember(editingPesilat)}
+        >
+          Lihat Kad Digital
+        </ActionButton>
+      </div>
+
+      {/* Main 2-Column Layout */}
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+        {/* Left: Edit Form */}
+        <form
+          onSubmit={handleSubmit}
+          className="space-y-6 rounded-3xl border border-rose-200/60 bg-white p-5 shadow-[0_1px_3px_rgba(24,15,19,0.04)] sm:p-6 dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_20px_rgba(0,0,0,0.22)]"
+        >
+          {/* Section 1: Basic Info */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-2 border-b border-rose-100/80 pb-3 dark:border-[#3E3743]">
+              <UserCog className="h-4 w-4 text-[#D95D6D] dark:text-rose-300" />
+              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-rose-100">
+                Maklumat Asas
+              </h2>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="sm:col-span-2">
+                <label
+                  htmlFor="edit-fullname"
+                  className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                >
+                  Nama Penuh *
+                </label>
+                <input
+                  id="edit-fullname"
+                  type="text"
+                  required
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="edit-category"
+                  className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                >
+                  Kategori Ahli
+                </label>
+                <select
+                  id="edit-category"
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value as MemberCategory)}
+                  className={inputClass}
+                >
+                  <option value="Pesilat">Pesilat</option>
+                  <option value="Jurulatih">Jurulatih</option>
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="edit-status"
+                  className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                >
+                  Status Keahlian
+                </label>
+                <select
+                  id="edit-status"
+                  value={status}
+                  onChange={(e) => setStatus(e.target.value as 'Aktif' | 'Cuti')}
+                  className={inputClass}
+                >
+                  <option value="Aktif">Aktif</option>
+                  <option value="Cuti">Cuti</option>
+                </select>
+              </div>
+
+              {category === 'Pesilat' && (
+                <div>
+                  <label
+                    htmlFor="edit-guardian"
+                    className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                  >
+                    Nama Ibu Bapa / Waris
+                  </label>
+                  <input
+                    id="edit-guardian"
+                    type="text"
+                    value={guardianName}
+                    onChange={(e) => setGuardianName(e.target.value)}
+                    placeholder="cth: Encik Hakim bin Salleh"
+                    className={inputClass}
+                  />
+                </div>
+              )}
+
+              <div>
+                <label
+                  htmlFor="edit-phone"
+                  className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                >
+                  No. WhatsApp (Format 601...) *
+                </label>
+                <input
+                  id="edit-phone"
+                  type="tel"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Section 2: Bengkung & Training Sessions */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-2 border-b border-rose-100/80 pb-3 dark:border-[#3E3743]">
+              <Award className="h-4 w-4 text-[#D95D6D] dark:text-rose-300" />
+              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-rose-100">
+                Tahap Bengkung &amp; Latihan
+              </h2>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div>
+                <label
+                  htmlFor="edit-bengkung"
+                  className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                >
+                  Tahap Bengkung
+                </label>
+                <select
+                  id="edit-bengkung"
+                  value={bengkung}
+                  onChange={(e) => setBengkung(e.target.value as BengkungLevel)}
+                  className={inputClass}
+                >
+                  {BENGKUNG_ORDER.map((level) => (
+                    <option key={level} value={level}>
+                      Bengkung {level}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="edit-sessions-grade"
+                  className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                >
+                  Sesi Dalam Bengkung Semasa
+                </label>
+                <input
+                  id="edit-sessions-grade"
+                  type="number"
+                  min={0}
+                  value={sessionsCompletedInGrade}
+                  onChange={(e) => setSessionsCompletedInGrade(Number(e.target.value))}
+                  className={inputClass}
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="edit-sessions-total"
+                  className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                >
+                  Jumlah Sesi Keseluruhan
+                </label>
+                <input
+                  id="edit-sessions-total"
+                  type="number"
+                  min={0}
+                  value={totalSessions}
+                  onChange={(e) => setTotalSessions(Number(e.target.value))}
+                  className={inputClass}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Section 3: Fee Settings (Pesilat only) */}
+          {category === 'Pesilat' && (
+            <div className="space-y-4">
+              <div className="flex items-center gap-2 border-b border-rose-100/80 pb-3 dark:border-[#3E3743]">
+                <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-rose-100">
+                  Tetapan Yuran ({editingPesilat.feeMonthLabel})
+                </h2>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="edit-fee-rm"
+                    className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                  >
+                    Yuran Bulanan (RM)
+                  </label>
+                  <input
+                    id="edit-fee-rm"
+                    type="number"
+                    min={0}
+                    step={5}
+                    value={monthlyFeeRM}
+                    onChange={(e) => setMonthlyFeeRM(Number(e.target.value))}
+                    className={inputClass}
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="edit-fee-status"
+                    className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                  >
+                    Status Yuran Semasa
+                  </label>
+                  <select
+                    id="edit-fee-status"
+                    value={feeStatus}
+                    onChange={(e) => setFeeStatus(e.target.value as FeeStatus)}
+                    className={inputClass}
+                  >
+                    <option value="Lunas">Lunas</option>
+                    <option value="Tertunggak">Tertunggak</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Footer Action Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rose-100/80 pt-5 dark:border-[#3E3743]">
+            <div>
+              {!confirmDelete ? (
+                <button
+                  type="button"
+                  onClick={() => setConfirmDelete(true)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-rose-500/15"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  Padam Pesilat
+                </button>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleDeletePesilat(editingPesilat.id)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-rose-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-rose-700"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    Sahkan Padam
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmDelete(false)}
+                    className="cursor-pointer rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-rose-200/70"
+                  >
+                    Batal
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <ActionButton variant="outline" size="md" onClick={handleOpenAdminHome}>
+                Batal
+              </ActionButton>
+              <ActionButton
+                type="submit"
+                variant="primary"
+                size="md"
+                icon={<Save className="h-4 w-4" />}
+              >
+                Simpan Perubahan
+              </ActionButton>
+            </div>
+          </div>
+        </form>
+
+        {/* Right: Live Profile & Grading Readiness Preview */}
+        <aside className="space-y-4">
+          <div className="rounded-3xl border border-rose-200/60 bg-white p-5 shadow-[0_1px_3px_rgba(24,15,19,0.04)] dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_20px_rgba(0,0,0,0.22)]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#C94C5C] dark:text-rose-300">
+              Pratonton Profil
+            </p>
+            <h3 className="mt-2 text-base font-extrabold text-slate-900 dark:text-white">
+              {previewMember.fullName}
+            </h3>
+            <p className="font-mono text-xs text-slate-500 dark:text-rose-100/65">
+              {editingPesilat.memberCode} · Sertai {editingPesilat.joinedDate}
+            </p>
+
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <BengkungBadge level={bengkung} />
+              {category === 'Pesilat' && <FeeStatusBadge status={feeStatus} />}
+              <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-100">
+                {status}
+              </span>
+            </div>
+
+            <div className="mt-4 rounded-2xl border border-rose-100 bg-rose-50/50 p-3.5 dark:border-[#4A4250] dark:bg-[#332E37]">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-rose-100">
+                <span>Kelayakan Ujian</span>
+                <span>{readiness.sessionProgressPct}%</span>
+              </div>
+              <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-rose-100 dark:bg-[#241F27]">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[#D95D6D] to-[#EC8E9A] transition-all"
+                  style={{ width: `${readiness.sessionProgressPct}%` }}
+                />
+              </div>
+              <p className="mt-2 text-xs font-medium text-slate-600 dark:text-rose-100/75">
+                {readiness.statusLabel}
+              </p>
+            </div>
+
+            <div className="mt-4 flex flex-col items-center rounded-2xl border border-rose-100 bg-[#FFFBFB] p-4 dark:border-[#4A4250] dark:bg-[#332E37]">
+              <div className="rounded-xl bg-white p-2 shadow-xs">
+                <QrCodeSvg value={editingPesilat.memberCode} size={112} />
+              </div>
+              <p className="mt-2 text-[11px] font-medium text-slate-500 dark:text-rose-100/65">
+                Kod QR Pengesahan Gelanggang
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  )
+}
