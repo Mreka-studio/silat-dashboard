@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from 'react'
-import { CalendarPlus } from 'lucide-react'
+import { useEffect, useState, type FormEvent } from 'react'
+import { CalendarPlus, Save } from 'lucide-react'
 import type { DashboardController } from '@/controllers/useDashboardController'
+import { formatMalayDateLabel, resolveAnnouncementDate } from '@/models/eventDateModel'
 import type { Announcement } from '@/models/types'
 import { NativeModal } from '@/views/components/NativeModal'
 import { ActionButton } from '@/views/components/UiControls'
@@ -12,35 +13,81 @@ const EVENT_TYPES: Announcement['type'][] = [
   'Notis Gelanggang',
 ]
 
+function toIsoDate(date: Date): string {
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+
 export function CreateAnnouncementModal({ controller }: { controller: DashboardController }) {
-  const { isCreateEventOpen, setIsCreateEventOpen, handleCreateAnnouncement } = controller
+  const {
+    isCreateEventOpen,
+    editingAnnouncement,
+    handleCloseAnnouncementModal,
+    handleCreateAnnouncement,
+    handleUpdateAnnouncement,
+  } = controller
+
+  const isEditing = Boolean(editingAnnouncement)
 
   const [type, setType] = useState<Announcement['type']>('Ujian Bengkung')
   const [title, setTitle] = useState('')
-  const [dateLabel, setDateLabel] = useState('')
+  const [eventDate, setEventDate] = useState(() => toIsoDate(new Date()))
+  const [timeLabel, setTimeLabel] = useState('8:30 MLM')
   const [location, setLocation] = useState('')
   const [summary, setSummary] = useState('')
   const [highlight, setHighlight] = useState(false)
 
+  useEffect(() => {
+    if (!isCreateEventOpen) return
+    if (editingAnnouncement) {
+      const resolved = resolveAnnouncementDate(editingAnnouncement)
+      setType(editingAnnouncement.type)
+      setTitle(editingAnnouncement.title)
+      setEventDate(
+        editingAnnouncement.eventDate || (resolved ? toIsoDate(resolved) : toIsoDate(new Date())),
+      )
+      setTimeLabel(
+        editingAnnouncement.timeLabel ??
+          editingAnnouncement.dateLabel.split('·')[1]?.trim() ??
+          '',
+      )
+      setLocation(editingAnnouncement.location)
+      setSummary(editingAnnouncement.summary)
+      setHighlight(Boolean(editingAnnouncement.highlight))
+    } else {
+      setType('Ujian Bengkung')
+      setTitle('')
+      setEventDate(toIsoDate(new Date()))
+      setTimeLabel('8:30 MLM')
+      setLocation('')
+      setSummary('')
+      setHighlight(false)
+    }
+  }, [isCreateEventOpen, editingAnnouncement])
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
-    if (!title.trim() || !dateLabel.trim() || !location.trim()) return
+    if (!title.trim() || !eventDate || !location.trim()) return
 
-    handleCreateAnnouncement({
+    const dateLabel = formatMalayDateLabel(eventDate, timeLabel)
+    const payload = {
       type,
       title,
+      eventDate,
+      timeLabel,
       dateLabel,
       location,
       summary: summary.trim() || 'Maklumat lanjut akan dimaklumkan oleh jurulatih gelanggang.',
       highlight,
-    })
+    }
 
-    setType('Ujian Bengkung')
-    setTitle('')
-    setDateLabel('')
-    setLocation('')
-    setSummary('')
-    setHighlight(false)
+    if (editingAnnouncement) {
+      handleUpdateAnnouncement(editingAnnouncement.id, payload)
+    } else {
+      handleCreateAnnouncement(payload)
+    }
   }
 
   const inputClass =
@@ -49,48 +96,68 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
   return (
     <NativeModal
       open={isCreateEventOpen}
-      onClose={() => setIsCreateEventOpen(false)}
-      title="Cipta Acara / Pengumuman Baharu"
-      subtitle="Paparkan ujian bengkung, kejohanan, majlis atau notis penting kepada semua ahli."
+      onClose={handleCloseAnnouncementModal}
+      title={isEditing ? 'Sunting Acara / Pengumuman' : 'Cipta Acara / Pengumuman Baharu'}
+      subtitle={
+        isEditing
+          ? 'Kemas kini maklumat acara. Acara bertarikh paling hampir akan dipaparkan secara automatik di bahagian atas.'
+          : 'Acara bertarikh paling hampir akan dipaparkan secara automatik pada kad utama.'
+      }
       maxWidthClass="max-w-lg"
     >
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="ev-type"
-              className="block text-xs font-bold text-slate-700 dark:text-rose-100"
-            >
-              Kategori Acara
-            </label>
-            <select
-              id="ev-type"
-              value={type}
-              onChange={(e) => setType(e.target.value as Announcement['type'])}
-              className={inputClass}
-            >
-              {EVENT_TYPES.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </select>
-          </div>
+        <div>
+          <label
+            htmlFor="ev-type"
+            className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+          >
+            Kategori Acara
+          </label>
+          <select
+            id="ev-type"
+            value={type}
+            onChange={(e) => setType(e.target.value as Announcement['type'])}
+            className={inputClass}
+          >
+            {EVENT_TYPES.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+        </div>
 
+        <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label
               htmlFor="ev-date"
               className="block text-xs font-bold text-slate-700 dark:text-rose-100"
             >
-              Tarikh &amp; Masa *
+              Tarikh Acara *
             </label>
             <input
               id="ev-date"
-              type="text"
+              type="date"
               required
-              value={dateLabel}
-              onChange={(e) => setDateLabel(e.target.value)}
-              placeholder="cth: Ahad, 27 Disember 2026 · 8:30 PG"
+              value={eventDate}
+              onChange={(e) => setEventDate(e.target.value)}
+              className={inputClass}
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="ev-time"
+              className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+            >
+              Masa (Pilihan)
+            </label>
+            <input
+              id="ev-time"
+              type="text"
+              value={timeLabel}
+              onChange={(e) => setTimeLabel(e.target.value)}
+              placeholder="cth: 8:30 MLM atau 8:00 PG"
               className={inputClass}
             />
           </div>
@@ -165,7 +232,7 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
             type="button"
             variant="outline"
             size="md"
-            onClick={() => setIsCreateEventOpen(false)}
+            onClick={handleCloseAnnouncementModal}
           >
             Batal
           </ActionButton>
@@ -173,9 +240,9 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
             type="submit"
             variant="primary"
             size="md"
-            icon={<CalendarPlus className="h-4 w-4" />}
+            icon={isEditing ? <Save className="h-4 w-4" /> : <CalendarPlus className="h-4 w-4" />}
           >
-            Simpan Acara
+            {isEditing ? 'Simpan Perubahan' : 'Simpan Acara'}
           </ActionButton>
         </div>
       </form>

@@ -218,6 +218,8 @@ const INITIAL_STATE: SilatStoreState = {
       id: 'ann-1',
       type: 'Ujian Bengkung',
       title: 'Ujian Kenaikan Bengkung Suku Ke-4',
+      eventDate: '2026-12-19',
+      timeLabel: '8:00 PG',
       dateLabel: 'Sabtu, 19 Disember 2026 · 8:00 PG',
       location: 'Dewan Utama Seri Petaling',
       summary: 'Pesilat yang memenuhi syarat sesi latihan dan tempoh bengkung layak menduduki ujian Putih, Hijau dan Merah.',
@@ -227,7 +229,9 @@ const INITIAL_STATE: SilatStoreState = {
       id: 'ann-2',
       type: 'Kejohanan',
       title: 'Kejohanan Silat Terbuka Lembah Klang',
-      dateLabel: '16 – 17 Januari 2027',
+      eventDate: '2027-01-16',
+      timeLabel: '8:00 PG – 6:00 PTG',
+      dateLabel: 'Sabtu, 16 Januari 2027 · 8:00 PG – 6:00 PTG',
       location: 'Stadium Titiwangsa, Kuala Lumpur',
       summary: 'Pendaftaran kategori Olahraga & Seni dibuka kepada pesilat Bengkung Hijau ke atas.',
     },
@@ -235,6 +239,8 @@ const INITIAL_STATE: SilatStoreState = {
       id: 'ann-3',
       type: 'Majlis',
       title: 'Majlis Perlimau Tapak & Khatam Keris',
+      eventDate: '2026-12-25',
+      timeLabel: '9:00 MLM',
       dateLabel: 'Jumaat, 25 Disember 2026 · 9:00 MLM',
       location: 'Gelanggang Induk Seri Petaling',
       summary: 'Semua pesilat baharu dan ibu bapa dijemput hadir dengan pakaian silat lengkap.',
@@ -479,6 +485,8 @@ class SilatRepository {
       id: `ann-${Date.now()}`,
       type: payload.type,
       title: payload.title.trim(),
+      eventDate: payload.eventDate,
+      timeLabel: payload.timeLabel?.trim() || undefined,
       dateLabel: payload.dateLabel.trim(),
       location: payload.location.trim(),
       summary: payload.summary.trim(),
@@ -491,6 +499,33 @@ class SilatRepository {
     }
     this.persistAndNotify()
     return created
+  }
+
+  updateAnnouncement(id: string, payload: NewAnnouncementPayload): Announcement | null {
+    let updatedItem: Announcement | null = null
+    const nextList = this.state.announcements.map((item) => {
+      if (item.id !== id) return item
+      updatedItem = {
+        ...item,
+        type: payload.type,
+        title: payload.title.trim(),
+        eventDate: payload.eventDate,
+        timeLabel: payload.timeLabel?.trim() || undefined,
+        dateLabel: payload.dateLabel.trim(),
+        location: payload.location.trim(),
+        summary: payload.summary.trim(),
+        highlight: Boolean(payload.highlight),
+      }
+      return updatedItem
+    })
+
+    if (!updatedItem) return null
+    this.state = {
+      ...this.state,
+      announcements: nextList,
+    }
+    this.persistAndNotify()
+    return updatedItem
   }
 
   deleteAnnouncement(id: string) {

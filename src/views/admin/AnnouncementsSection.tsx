@@ -1,4 +1,4 @@
-import { Calendar, CalendarPlus, MapPin, Megaphone, Plus, Trash2 } from 'lucide-react'
+import { Calendar, CalendarPlus, MapPin, Megaphone, Pencil, Plus, Trash2 } from 'lucide-react'
 import type { DashboardController } from '@/controllers/useDashboardController'
 import { ActionButton } from '@/views/components/UiControls'
 
@@ -14,7 +14,12 @@ const TYPE_STYLES: Record<string, string> = {
 }
 
 export function AnnouncementsSection({ controller }: { controller: DashboardController }) {
-  const { announcements, setIsCreateEventOpen, handleDeleteAnnouncement } = controller
+  const {
+    announcements,
+    handleOpenCreateAnnouncement,
+    handleOpenEditAnnouncement,
+    handleDeleteAnnouncement,
+  } = controller
 
   return (
     <section
@@ -43,7 +48,7 @@ export function AnnouncementsSection({ controller }: { controller: DashboardCont
           variant="primary"
           size="sm"
           icon={<CalendarPlus className="h-3.5 w-3.5" />}
-          onClick={() => setIsCreateEventOpen(true)}
+          onClick={handleOpenCreateAnnouncement}
         >
           Acara Baharu
         </ActionButton>
@@ -68,15 +73,26 @@ export function AnnouncementsSection({ controller }: { controller: DashboardCont
                 >
                   {item.type}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => handleDeleteAnnouncement(item.id)}
-                  aria-label={`Padam acara ${item.title}`}
-                  title="Padam acara"
-                  className="cursor-pointer rounded-lg p-1 text-slate-400 opacity-0 transition group-hover:opacity-100 hover:bg-rose-100/80 hover:text-rose-700 focus-visible:opacity-100 dark:text-rose-200/50 dark:hover:bg-rose-500/20 dark:hover:text-rose-200"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => handleOpenEditAnnouncement(item)}
+                    aria-label={`Sunting acara ${item.title}`}
+                    title="Sunting acara"
+                    className="cursor-pointer rounded-lg border border-rose-200/70 bg-white/80 p-1.5 text-rose-700 transition hover:border-[#D95D6D] hover:bg-rose-50 hover:text-rose-900 dark:border-[#4A4250] dark:bg-[#28242B] dark:text-rose-200 dark:hover:border-rose-400/60 dark:hover:bg-[#3A3340]"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteAnnouncement(item.id)}
+                    aria-label={`Padam acara ${item.title}`}
+                    title="Padam acara"
+                    className="cursor-pointer rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-100/80 hover:text-rose-700 dark:text-rose-200/50 dark:hover:bg-rose-500/20 dark:hover:text-rose-200"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
               </div>
               <h3 className="mt-2.5 text-sm font-bold text-slate-900 dark:text-rose-50">
                 {item.title}
@@ -102,7 +118,7 @@ export function AnnouncementsSection({ controller }: { controller: DashboardCont
         {/* Quick Create New Event Card */}
         <button
           type="button"
-          onClick={() => setIsCreateEventOpen(true)}
+          onClick={handleOpenCreateAnnouncement}
           className="flex min-h-[168px] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-rose-200/90 bg-rose-50/30 p-5 text-center transition hover:border-[#D95D6D] hover:bg-rose-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D95D6D] dark:border-[#4A4250] dark:bg-[#2F2A33]/60 dark:hover:border-rose-400/60 dark:hover:bg-[#36303B]"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-rose-100 text-[#C94C5C] dark:bg-rose-500/20 dark:text-rose-200">

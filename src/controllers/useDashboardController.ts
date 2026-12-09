@@ -1,9 +1,17 @@
-import { useCallback, useMemo, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { useThemeController } from '@/controllers/useThemeController'
+import {
+  authenticateDummy,
+  loadStoredSession,
+  saveStoredSession,
+  type AuthSession,
+} from '@/models/authModel'
 import { computeGradingReadiness } from '@/models/bengkungModel'
+import { getNearestUpcomingEvent, sortAnnouncementsByDate } from '@/models/eventDateModel'
 import { silatRepository } from '@/models/silatRepository'
 import { notify } from '@/views/components/ToastHost'
 import type {
+  Announcement,
   BengkungLevel,
   FeeStatus,
   NewAnnouncementPayload,
@@ -15,7 +23,15 @@ import type {
 
 export type BeltFilter = 'Semua' | BengkungLevel
 export type FeeFilter = 'Semua' | FeeStatus
+export type PortalRoute = 'login' | 'admin' | 'parent'
 export type AdminPage = 'utama' | 'yuran' | 'edit_pesilat'
+
+function parsePortalFromPath(pathname: string): PortalRoute {
+  const clean = pathname.replace(/\/+$/, '').toLowerCase()
+  if (clean.startsWith('/admin')) return 'admin'
+  if (clean.startsWith('/parent')) return 'parent'
+  return 'login'
+}
 
 export function useDashboardController() {
   const store = useSyncExternalStore(
@@ -26,10 +42,115 @@ export function useDashboardController() {
 
   const themeController = useThemeController()
 
-  const [role, setRole] = useState<UserRole>('jurulatih_admin')
-  const [adminPage, setAdminPage] = useState<AdminPage>('utama')
+  const [authSession, setAuthSession] = useState<AuthSession | null>(() => loadStoredSession())
+  const [portal, setPortal] = useState<PortalRoute>(() => {
+    if (typeof window === 'undefined') return 'login'
+    const session = loadStoredSession()
+    const pathPortal = parsePortalFromPath(window.location.pathname)
+    if (!session) return 'login'
+    if (pathPortal === 'login') return session.role
+    if (pathPortal !== session.role) return session.role
+    return pathPortal
+  })
+  const [adminPage, setAdminPage] = useState<AdminPage>(() => {
+    if (typeof window === 'undefined') return 'utama'
+    return window.location.pathname.startsWith('/admin/yuran') ? 'yuran' : 'utama'
+  })
   const [editingPesilatId, setEditingPesilatId] = useState<string | null>(null)
-  const [selectedParentPesilatId, setSelectedParentPesilatId] = useState<string>('pes-002')
+  const [selectedParentPesilatId, setSelectedParentPesilatId] = useState<string>(() => {
+    const session = loadStoredSession()
+    return session?.pesilatId ?? 'pes-002'
+  })
+
+  const role: UserRole = portal === 'parent' ? 'pesilat_parent' : 'jurulatih_admin'
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const targetInitial =
+      !authSession
+        ? '/login'
+        : portal === 'admin'
+          ? window.location.pathname.startsWith('/admin')
+            ? window.location.pathname
+            : '/admin'
+          : '/parent'
+
+    if (window.location.pathname !== targetInitial) {
+      window.history.replaceState(null, '', targetInitial)
+    }
+
+    const handlePopState = () => {
+      const currentSession = loadStoredSession()
+      if (!currentSession) {
+        setPortal('login')
+        return
+      }
+      const nextPortal = parsePortalFromPath(window.location.pathname)
+      if (nextPortal === 'login' || nextPortal !== currentSession.role) {
+        setPortal(currentSession.role)
+        window.history.replaceState(null, '', `/${currentSession.role}`)
+        return
+      }
+      setPortal(nextPortal)
+      if (nextPortal === 'admin') {
+        setAdminPage(window.location.pathname.startsWith('/admin/yuran') ? 'yuran' : 'utama')
+      }
+    }
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [authSession, portal])
+
+  const navigateToPortal = useCallback((nextPortal: PortalRoute) => {
+    setPortal(nextPortal)
+    if (nextPortal === 'admin') {
+      setAdminPage('utama')
+      setEditingPesilatId(null)
+    }
+    if (typeof window !== 'undefined') {
+      const targetPath = nextPortal === 'login' ? '/login' : `/${nextPortal}`
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState(null, '', targetPath)
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }, [])
+
+  const handleLogin = useCallback(
+    (identifier: string, password: string): { ok: boolean; error?: string } => {
+      const result = authenticateDummy(identifier, password, store.pesilatList)
+      if (!result.ok) {
+        return { ok: false, error: result.error }
+      }
+      saveStoredSession(result.session)
+      setAuthSession(result.session)
+      if (result.session.pesilatId) {
+        setSelectedParentPesilatId(result.session.pesilatId)
+      }
+      navigateToPortal(result.session.role)
+      notify.success(`Selamat datang, ${result.session.displayName}`, {
+        description:
+          result.session.role === 'admin'
+            ? 'Log masuk ke Portal Jurulatih / Admin'
+            : 'Log masuk ke Portal Pesilat / Ibu Bapa',
+      })
+      return { ok: true }
+    },
+    [store.pesilatList, navigateToPortal],
+  )
+
+  const handleLogout = useCallback(() => {
+    saveStoredSession(null)
+    setAuthSession(null)
+    navigateToPortal('login')
+    notify.info('Anda telah log keluar')
+  }, [navigateToPortal])
+
+  const setRole = useCallback(
+    (nextRole: UserRole) => {
+      navigateToPortal(nextRole === 'pesilat_parent' ? 'parent' : 'admin')
+    },
+    [navigateToPortal],
+  )
   const [beltFilter, setBeltFilter] = useState<BeltFilter>('Semua')
   const [feeFilter, setFeeFilter] = useState<FeeFilter>('Semua')
   const [searchQuery, setSearchQuery] = useState<string>('')
@@ -38,6 +159,7 @@ export function useDashboardController() {
   const [isCheckInOpen, setIsCheckInOpen] = useState(false)
   const [isRegisterOpen, setIsRegisterOpen] = useState(false)
   const [isCreateEventOpen, setIsCreateEventOpen] = useState(false)
+  const [editingAnnouncement, setEditingAnnouncement] = useState<Announcement | null>(null)
   const [activeDigitalIdMember, setActiveDigitalIdMember] = useState<Pesilat | null>(null)
   const [activeWhatsAppMember, setActiveWhatsAppMember] = useState<Pesilat | null>(null)
 
@@ -103,6 +225,16 @@ export function useDashboardController() {
     )
   }, [store.pesilatList, selectedParentPesilatId, pesilatOnlyList])
 
+  const sortedAnnouncements = useMemo(
+    () => sortAnnouncementsByDate(store.announcements),
+    [store.announcements],
+  )
+
+  const nearestEvent = useMemo(
+    () => getNearestUpcomingEvent(store.announcements),
+    [store.announcements],
+  )
+
   const editingPesilat = useMemo(
     () => store.pesilatList.find((m) => m.id === editingPesilatId) ?? null,
     [store.pesilatList, editingPesilatId],
@@ -148,13 +280,40 @@ export function useDashboardController() {
     return created
   }, [])
 
+  const handleOpenCreateAnnouncement = useCallback(() => {
+    setEditingAnnouncement(null)
+    setIsCreateEventOpen(true)
+  }, [])
+
+  const handleOpenEditAnnouncement = useCallback((item: Announcement) => {
+    setEditingAnnouncement(item)
+    setIsCreateEventOpen(true)
+  }, [])
+
+  const handleCloseAnnouncementModal = useCallback(() => {
+    setIsCreateEventOpen(false)
+    setEditingAnnouncement(null)
+  }, [])
+
   const handleCreateAnnouncement = useCallback((payload: NewAnnouncementPayload) => {
     const created = silatRepository.addAnnouncement(payload)
     setIsCreateEventOpen(false)
+    setEditingAnnouncement(null)
     notify.success(`Acara "${created.title}" berjaya ditambah`, {
       description: `${created.type} · ${created.dateLabel}`,
     })
     return created
+  }, [])
+
+  const handleUpdateAnnouncement = useCallback((id: string, payload: NewAnnouncementPayload) => {
+    const updated = silatRepository.updateAnnouncement(id, payload)
+    if (!updated) return null
+    setIsCreateEventOpen(false)
+    setEditingAnnouncement(null)
+    notify.success(`Acara "${updated.title}" berjaya dikemas kini`, {
+      description: `${updated.type} · ${updated.dateLabel}`,
+    })
+    return updated
   }, [])
 
   const handleDeleteAnnouncement = useCallback((id: string) => {
@@ -163,9 +322,12 @@ export function useDashboardController() {
   }, [])
 
   const handleOpenEditPesilat = useCallback((member: Pesilat) => {
-    setRole('jurulatih_admin')
+    setPortal('admin')
     setEditingPesilatId(member.id)
     setAdminPage('edit_pesilat')
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', `/admin/pesilat/${member.id}`)
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
 
@@ -177,6 +339,9 @@ export function useDashboardController() {
     })
     setAdminPage('utama')
     setEditingPesilatId(null)
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/admin')
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' })
     return updated
   }, [])
@@ -188,18 +353,28 @@ export function useDashboardController() {
     notify.info(`${target?.fullName ?? 'Ahli'} telah dipadam daripada senarai`)
     setAdminPage('utama')
     setEditingPesilatId(null)
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/admin')
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [store.pesilatList])
 
   const handleFocusPendingFees = useCallback(() => {
-    setRole('jurulatih_admin')
+    setPortal('admin')
     setAdminPage('yuran')
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/admin/yuran')
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
 
   const handleOpenAdminHome = useCallback(() => {
-    setRole('jurulatih_admin')
+    setPortal('admin')
     setAdminPage('utama')
+    setEditingPesilatId(null)
+    if (typeof window !== 'undefined') {
+      window.history.pushState(null, '', '/admin')
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
 
@@ -227,14 +402,20 @@ export function useDashboardController() {
     tonightsSession: store.tonightsSession,
     pesilatList: store.pesilatList,
     pesilatOnlyList,
-    announcements: store.announcements,
+    announcements: sortedAnnouncements,
+    nearestEvent,
     metrics,
     pendingFeeList,
     filteredRoster,
     activeParentPesilat,
     editingPesilat,
 
-    // View state
+    // Auth & View state
+    authSession,
+    handleLogin,
+    handleLogout,
+    portal,
+    navigateToPortal,
     role,
     setRole,
     adminPage,
@@ -255,6 +436,7 @@ export function useDashboardController() {
     setIsRegisterOpen,
     isCreateEventOpen,
     setIsCreateEventOpen,
+    editingAnnouncement,
     activeDigitalIdMember,
     setActiveDigitalIdMember,
     activeWhatsAppMember,
@@ -268,7 +450,11 @@ export function useDashboardController() {
     handleOpenEditPesilat,
     handleUpdatePesilat,
     handleDeletePesilat,
+    handleOpenCreateAnnouncement,
+    handleOpenEditAnnouncement,
+    handleCloseAnnouncementModal,
     handleCreateAnnouncement,
+    handleUpdateAnnouncement,
     handleDeleteAnnouncement,
     handleFocusPendingFees,
     handleOpenAdminHome,

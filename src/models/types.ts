@@ -43,6 +43,8 @@ export interface Announcement {
   id: string
   type: 'Ujian Bengkung' | 'Kejohanan' | 'Majlis' | 'Notis Gelanggang'
   title: string
+  eventDate: string // ISO YYYY-MM-DD for nearest-date sorting
+  timeLabel?: string
   dateLabel: string
   location: string
   summary: string
@@ -82,6 +84,8 @@ export interface UpdatePesilatPayload {
 export interface NewAnnouncementPayload {
   type: Announcement['type']
   title: string
+  eventDate: string
+  timeLabel?: string
   dateLabel: string
   location: string
   summary: string

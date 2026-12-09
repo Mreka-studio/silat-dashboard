@@ -98,40 +98,43 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+      {/* Page Header & Prominent Back Navigation */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <ActionButton
-            variant="outline"
-            size="sm"
+            variant="soft"
+            size="lg"
+            className="w-full sm:w-auto"
             icon={<ArrowLeft className="h-4 w-4" />}
             onClick={handleOpenAdminHome}
           >
-            Utama
+            Kembali ke Papan Pemuka
           </ActionButton>
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
-                Sunting Maklumat Pesilat
-              </h1>
-              <span className="rounded-full border border-rose-200/80 bg-rose-50 px-2.5 py-0.5 font-mono text-xs font-bold text-rose-800 dark:border-rose-400/30 dark:bg-rose-500/20 dark:text-rose-200">
-                {editingPesilat.memberCode}
-              </span>
-            </div>
-            <p className="text-xs text-slate-500 sm:text-sm dark:text-rose-100/70">
-              Kemas kini profil, tahap bengkung, rekod sesi latihan dan maklumat waris.
-            </p>
-          </div>
+
+          <ActionButton
+            variant="outline"
+            size="lg"
+            className="w-full sm:w-auto"
+            icon={<CreditCard className="h-4 w-4" />}
+            onClick={() => setActiveDigitalIdMember(editingPesilat)}
+          >
+            Lihat Kad Digital
+          </ActionButton>
         </div>
 
-        <ActionButton
-          variant="soft"
-          size="md"
-          icon={<CreditCard className="h-4 w-4" />}
-          onClick={() => setActiveDigitalIdMember(editingPesilat)}
-        >
-          Lihat Kad Digital
-        </ActionButton>
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
+              Sunting Maklumat Pesilat
+            </h1>
+            <span className="rounded-full border border-rose-200/80 bg-rose-50 px-2.5 py-0.5 font-mono text-xs font-bold text-rose-800 dark:border-rose-400/30 dark:bg-rose-500/20 dark:text-rose-200">
+              {editingPesilat.memberCode}
+            </span>
+          </div>
+          <p className="mt-1 text-xs text-slate-500 sm:text-sm dark:text-rose-100/70">
+            Kemas kini profil, tahap bengkung, rekod sesi latihan dan maklumat waris.
+          </p>
+        </div>
       </div>
 
       {/* Main 2-Column Layout */}

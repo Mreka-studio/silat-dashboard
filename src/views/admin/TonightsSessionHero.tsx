@@ -15,11 +15,24 @@ import { ActionButton } from '@/views/components/UiControls'
 export function TonightsSessionHero({ controller }: { controller: DashboardController }) {
   const {
     tonightsSession,
+    nearestEvent,
     metrics,
     setIsCheckInOpen,
     handleFocusPendingFees,
     setIsRegisterOpen,
   } = controller
+
+  const heroTitle = nearestEvent ? nearestEvent.event.title : tonightsSession.title
+  const heroDateLabel = nearestEvent
+    ? nearestEvent.event.dateLabel
+    : `${tonightsSession.dateLabel} · ${tonightsSession.timeRange}`
+  const heroSummary = nearestEvent
+    ? nearestEvent.event.summary
+    : `Fokus latihan: ${tonightsSession.focusTopic}. Diketuai oleh ${tonightsSession.leadJurulatih}.`
+  const heroLocation = nearestEvent ? nearestEvent.event.location : tonightsSession.location
+  const heroSessionPeriod = nearestEvent ? nearestEvent.sessionPeriodLabel : 'Sesi Malam'
+  const heroEventType = nearestEvent ? nearestEvent.event.type : null
+  const heroCountdown = nearestEvent ? nearestEvent.countdownLabel : null
 
   return (
     <section aria-label="Sesi Malam Ini dan Ringkasan Operasi" className="space-y-4">
@@ -36,41 +49,47 @@ export function TonightsSessionHero({ controller }: { controller: DashboardContr
         />
 
         <div className="relative grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-center">
-          {/* Left: Session Context & Primary CTA Hierarchy */}
+          {/* Left: Nearest Upcoming Event & Primary CTA Hierarchy */}
           <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-white backdrop-blur-xs">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-300" />
-                Sesi Aktif
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#9F2B3B] shadow-xs">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+                {heroSessionPeriod}
               </span>
+              {heroEventType && (
+                <span className="inline-flex items-center rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-white backdrop-blur-xs">
+                  {heroEventType}
+                </span>
+              )}
+              {heroCountdown && (
+                <span className="inline-flex items-center rounded-full bg-white/20 px-2.5 py-1 text-xs font-bold text-rose-50 backdrop-blur-xs">
+                  {heroCountdown}
+                </span>
+              )}
               <span className="inline-flex items-center gap-1.5 rounded-full bg-black/15 px-3 py-1 text-xs font-semibold text-rose-50">
                 <Clock className="h-3.5 w-3.5 text-rose-100" />
-                {tonightsSession.dateLabel} · {tonightsSession.timeRange}
+                {heroDateLabel}
               </span>
             </div>
 
             <div>
               <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-                {tonightsSession.title}
+                {heroTitle}
               </h1>
               <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-rose-50/95">
-                Fokus latihan:{' '}
-                <strong className="font-semibold text-white">{tonightsSession.focusTopic}</strong>.
-                Diketuai oleh {tonightsSession.leadJurulatih}.
+                {heroSummary}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-rose-50/90">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="h-3.5 w-3.5 text-rose-100" />
-                {tonightsSession.location}
+                {heroLocation}
               </span>
-              {tonightsSession.weatherNote && (
-                <span className="inline-flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-rose-100" />
-                  {tonightsSession.weatherNote}
-                </span>
-              )}
+              <span className="inline-flex items-center gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-rose-100" />
+                Latihan Malam Ini: {tonightsSession.timeRange}
+              </span>
             </div>
 
             {/* Primary CTA Hierarchy: 1. Rekod Kehadiran, 2. Susulan Yuran Tertunggak, 3. Daftar Pesilat Baharu */}

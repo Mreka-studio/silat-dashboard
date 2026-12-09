@@ -47,25 +47,32 @@ export function YuranPageView({ controller }: { controller: DashboardController 
 
   return (
     <div className="space-y-6">
-      {/* Page Header & Back Navigation */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+      {/* Page Header & Prominent Back Navigation */}
+      <div className="space-y-3">
+        <div>
           <ActionButton
-            variant="outline"
-            size="sm"
+            variant="soft"
+            size="lg"
+            className="w-full sm:w-auto"
             icon={<ArrowLeft className="h-4 w-4" />}
             onClick={handleOpenAdminHome}
           >
-            Utama
+            Kembali ke Papan Pemuka
           </ActionButton>
-          <div>
+        </div>
+
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
-              Pengurusan Yuran — {meta.currentMonthLabel}
+              Yuran Bulanan
             </h1>
-            <p className="text-xs text-slate-500 sm:text-sm dark:text-rose-100/70">
-              Semak status bayaran pesilat, hantar peringatan WhatsApp satu klik, dan kemas kini status Lunas.
-            </p>
+            <span className="rounded-full border border-rose-200/80 bg-rose-50 px-3 py-0.5 text-xs font-bold text-rose-800 dark:border-rose-400/30 dark:bg-rose-500/20 dark:text-rose-200">
+              {meta.currentMonthLabel}
+            </span>
           </div>
+          <p className="mt-1 text-xs text-slate-500 sm:text-sm dark:text-rose-100/70">
+            Semak status bayaran pesilat, hantar peringatan WhatsApp satu klik, dan kemas kini status Lunas.
+          </p>
         </div>
       </div>
 
