@@ -47,45 +47,47 @@ export function LoginPageView({ controller }: { controller: DashboardController 
 
   return (
     <div className="relative flex min-h-screen flex-col justify-between bg-white text-slate-900 transition-colors lg:h-dvh lg:overflow-hidden dark:bg-[#1C191E] dark:text-rose-50">
-      {/* Top Bar */}
-      <header className="mx-auto flex w-full max-w-5xl shrink-0 items-center justify-between px-4 py-3.5 sm:px-6 lg:py-3">
-        <div className="flex items-center gap-2.5 sm:gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#D95D6D] to-[#B63D4E] text-white shadow-sm sm:h-10 sm:w-10 sm:rounded-2xl">
-            <Shield className="h-4 w-4 sm:h-5 sm:w-5" />
+      {/* Full-Width Consistent Top Bar */}
+      <header className="w-full shrink-0 border-b border-rose-200/60 bg-white/95 backdrop-blur-md dark:border-[#3E3743] dark:bg-[#28242B]/95">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8 lg:py-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#D95D6D] to-[#B63D4E] text-white shadow-sm sm:h-10 sm:w-10 sm:rounded-2xl">
+              <Shield className="h-4 w-4 sm:h-5 sm:w-5" />
+            </div>
+            <div className="min-w-0">
+              <span className="block truncate text-sm font-extrabold tracking-tight text-slate-900 sm:text-base dark:text-white">
+                {meta.name}
+              </span>
+              <p className="truncate text-[11px] font-medium text-slate-500 sm:text-xs dark:text-rose-100/65">
+                {meta.branchName}
+              </p>
+            </div>
           </div>
-          <div className="min-w-0">
-            <span className="block truncate text-sm font-extrabold tracking-tight text-slate-900 sm:text-base dark:text-white">
-              {meta.name}
-            </span>
-            <p className="truncate text-[11px] font-medium text-slate-500 sm:text-xs dark:text-rose-100/65">
-              {meta.branchName}
-            </p>
-          </div>
-        </div>
 
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label={isDark ? 'Tukar ke mod cerah' : 'Tukar ke mod gelap'}
-          aria-pressed={isDark}
-          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-rose-200/80 bg-rose-50/75 px-2.5 text-xs font-semibold text-rose-900 transition hover:bg-rose-100 sm:h-10 sm:px-3 dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-100 dark:hover:bg-[#3E3744]"
-        >
-          {isDark ? (
-            <>
-              <Sun className="h-4 w-4 text-amber-300" />
-              <span className="hidden sm:inline">Cerah</span>
-            </>
-          ) : (
-            <>
-              <Moon className="h-4 w-4 text-[#C94C5C]" />
-              <span className="hidden sm:inline">Gelap</span>
-            </>
-          )}
-        </button>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Tukar ke mod cerah' : 'Tukar ke mod gelap'}
+            aria-pressed={isDark}
+            className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-rose-200/80 bg-rose-50/75 px-2.5 text-xs font-semibold text-rose-900 transition hover:bg-rose-100 sm:h-10 sm:px-3 dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-100 dark:hover:bg-[#3E3744]"
+          >
+            {isDark ? (
+              <>
+                <Sun className="h-4 w-4 text-amber-300" />
+                <span className="hidden sm:inline">Cerah</span>
+              </>
+            ) : (
+              <>
+                <Moon className="h-4 w-4 text-[#C94C5C]" />
+                <span className="hidden sm:inline">Gelap</span>
+              </>
+            )}
+          </button>
+        </div>
       </header>
 
       {/* Main Split Showcase (Desktop) / Compact Mobile-First Login */}
-      <main className="mx-auto flex w-full max-w-5xl min-h-0 flex-1 items-start justify-center px-4 py-2 sm:px-6 lg:items-center lg:py-2">
+      <main className="mx-auto flex w-full max-w-5xl min-h-0 flex-1 items-start justify-center px-4 py-4 sm:px-6 lg:items-center lg:py-4">
         <div className="grid w-full max-w-md overflow-hidden bg-white lg:max-w-none lg:grid-cols-[1.05fr_1fr] lg:rounded-[28px] lg:border lg:border-rose-200/70 lg:shadow-[0_18px_50px_rgba(24,15,19,0.08)] dark:bg-[#1C191E] lg:dark:border-[#423A48] lg:dark:bg-[#28242B] lg:dark:shadow-[0_18px_50px_rgba(0,0,0,0.34)]">
           {/* Left Visual Showcase Panel — Desktop Only */}
           <div className="hidden flex-col justify-between gap-4 border-r border-rose-100 bg-white p-6 lg:flex xl:p-7 dark:border-[#3E3743] dark:bg-[#28242B]">
