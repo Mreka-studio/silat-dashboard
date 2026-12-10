@@ -12,15 +12,15 @@ interface ActionButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#D95D6D] text-white shadow-xs hover:bg-[#C94C5C] active:bg-[#B84050] dark:bg-[#E87A88] dark:text-[#230B10] dark:hover:bg-[#F28E9B]',
+    'bg-[#DC2626] text-white shadow-xs hover:bg-[#B91C1C] active:bg-[#991B1B] dark:bg-[#DC2626] dark:text-white dark:hover:bg-[#EF4444]',
   soft:
-    'bg-rose-50 text-rose-800 border border-rose-200/80 hover:bg-rose-100/80 dark:bg-rose-500/15 dark:text-rose-200 dark:border-rose-400/25 dark:hover:bg-rose-500/25',
+    'bg-red-50 text-red-800 border border-red-200/80 hover:bg-red-100/80 dark:bg-red-500/15 dark:text-red-200 dark:border-red-400/25 dark:hover:bg-red-500/25',
   outline:
-    'bg-white text-slate-700 border border-slate-200 hover:bg-rose-50/60 hover:border-rose-200 hover:text-rose-900 dark:bg-[#332E37] dark:text-rose-100 dark:border-[#4A4250] dark:hover:bg-[#3E3744] dark:hover:border-rose-400/45',
+    'bg-white text-slate-700 border border-slate-200 hover:bg-red-50/60 hover:border-red-200 hover:text-red-900 dark:bg-[#332E37] dark:text-red-100 dark:border-[#4A4250] dark:hover:bg-[#3E3744] dark:hover:border-red-400/45',
   dark:
-    'bg-slate-900 text-white shadow-xs hover:bg-slate-800 dark:bg-rose-100 dark:text-[#1D1316] dark:hover:bg-white',
+    'bg-slate-900 text-white shadow-xs hover:bg-slate-800 dark:bg-red-100 dark:text-[#1D1316] dark:hover:bg-white',
   heroPrimary:
-    'bg-white text-[#9F2B3B] font-bold shadow-sm hover:bg-rose-50 active:bg-rose-100',
+    'bg-white text-[#991B1B] font-bold shadow-sm hover:bg-red-50 active:bg-red-100',
   heroGhost:
     'bg-white/15 text-white border border-white/25 hover:bg-white/22 backdrop-blur-xs',
 }
@@ -43,7 +43,7 @@ export function ActionButton({
   return (
     <button
       type={type}
-      className={`inline-flex cursor-pointer items-center justify-center whitespace-nowrap font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D95D6D] disabled:pointer-events-none disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex cursor-pointer items-center justify-center whitespace-nowrap font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626] disabled:pointer-events-none disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...rest}
     >
       {icon && <span className="shrink-0">{icon}</span>}
@@ -76,7 +76,7 @@ export function SegmentedTabs<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className="inline-flex items-center rounded-2xl border border-rose-200/70 bg-rose-50/75 p-1 dark:border-[#4A4250] dark:bg-[#332E37]"
+      className="inline-flex items-center rounded-2xl border border-red-200/70 bg-red-50/75 p-1 dark:border-[#4A4250] dark:bg-[#332E37]"
     >
       {options.map((opt) => {
         const active = opt.value === value
@@ -91,8 +91,8 @@ export function SegmentedTabs<T extends string>({
               size === 'sm' ? 'px-3 py-1.5 text-xs' : 'px-3.5 py-2 text-xs sm:text-sm'
             } ${
               active
-                ? 'bg-white text-[#9F2B3B] shadow-xs dark:bg-[#D95D6D] dark:text-white'
-                : 'text-slate-600 hover:text-rose-900 dark:text-rose-200/75 dark:hover:text-white'
+                ? 'bg-white text-[#991B1B] shadow-xs dark:bg-[#DC2626] dark:text-white'
+                : 'text-slate-600 hover:text-red-900 dark:text-red-200/75 dark:hover:text-white'
             }`}
           >
             {opt.label}
@@ -164,13 +164,13 @@ export function StyledSelect<T extends string>({
         aria-controls={listboxId}
         aria-label={ariaLabel}
         onClick={() => setOpen((prev) => !prev)}
-        className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-rose-200/80 bg-[#F8F9FA] text-left font-medium text-slate-900 transition hover:border-rose-300 hover:bg-white focus-visible:border-[#D95D6D] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#D95D6D]/40 dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-50 dark:hover:border-rose-400/50 dark:hover:bg-[#3A3440] ${
+        className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-red-200/80 bg-[#F8F9FA] text-left font-medium text-slate-900 transition hover:border-red-300 hover:bg-white focus-visible:border-[#DC2626] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#DC2626]/40 dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-50 dark:hover:border-red-400/50 dark:hover:bg-[#3A3440] ${
           size === 'sm' ? 'h-9 px-3 text-xs' : 'h-10 px-3.5 text-sm'
-        } ${open ? 'border-[#D95D6D] bg-white ring-2 ring-[#D95D6D]/15 dark:border-rose-400' : ''}`}
+        } ${open ? 'border-[#DC2626] bg-white ring-2 ring-[#DC2626]/15 dark:border-red-400' : ''}`}
       >
         <span className="truncate">{selectedOption?.label}</span>
         <ChevronDown
-          className={`h-4 w-4 shrink-0 text-rose-500 transition-transform duration-150 dark:text-rose-300 ${
+          className={`h-4 w-4 shrink-0 text-red-500 transition-transform duration-150 dark:text-red-300 ${
             open ? 'rotate-180' : ''
           }`}
         />
@@ -180,7 +180,7 @@ export function StyledSelect<T extends string>({
         <ul
           id={listboxId}
           role="listbox"
-          className="absolute right-0 left-0 z-50 mt-1.5 max-h-60 overflow-y-auto rounded-2xl border border-rose-200/80 bg-white p-1.5 shadow-[0_14px_36px_rgba(24,15,19,0.14)] dark:border-[#4A4250] dark:bg-[#28242B] dark:shadow-[0_14px_36px_rgba(0,0,0,0.45)]"
+          className="absolute right-0 left-0 z-50 mt-1.5 max-h-60 overflow-y-auto rounded-2xl border border-red-200/80 bg-white p-1.5 shadow-[0_14px_36px_rgba(24,15,19,0.14)] dark:border-[#4A4250] dark:bg-[#28242B] dark:shadow-[0_14px_36px_rgba(0,0,0,0.45)]"
         >
           {options.map((opt) => {
             const isSelected = opt.value === value
@@ -196,13 +196,13 @@ export function StyledSelect<T extends string>({
                     size === 'sm' ? 'text-xs' : 'text-sm'
                   } ${
                     isSelected
-                      ? 'bg-rose-50 font-bold text-[#9F2B3B] dark:bg-rose-500/20 dark:text-rose-100'
-                      : 'font-medium text-slate-700 hover:bg-rose-50/60 hover:text-slate-900 dark:text-rose-100/85 dark:hover:bg-[#332E37] dark:hover:text-white'
+                      ? 'bg-red-50 font-bold text-[#991B1B] dark:bg-red-500/20 dark:text-red-100'
+                      : 'font-medium text-slate-700 hover:bg-red-50/60 hover:text-slate-900 dark:text-red-100/85 dark:hover:bg-[#332E37] dark:hover:text-white'
                   }`}
                 >
                   <span className="truncate">{opt.label}</span>
                   {isSelected && (
-                    <Check className="h-4 w-4 shrink-0 text-[#D95D6D] dark:text-rose-300" />
+                    <Check className="h-4 w-4 shrink-0 text-[#DC2626] dark:text-red-300" />
                   )}
                 </button>
               </li>
@@ -329,23 +329,23 @@ export function StyledDatePicker({ id, value, onChange, className = '' }: Styled
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className={`flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-rose-200/80 bg-[#F8F9FA] px-3.5 text-left text-sm font-medium text-slate-900 transition hover:border-rose-300 hover:bg-white focus-visible:border-[#D95D6D] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#D95D6D]/40 dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-50 dark:hover:border-rose-400/50 dark:hover:bg-[#3A3440] ${
-          open ? 'border-[#D95D6D] bg-white ring-2 ring-[#D95D6D]/15 dark:border-rose-400' : ''
+        className={`flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-red-200/80 bg-[#F8F9FA] px-3.5 text-left text-sm font-medium text-slate-900 transition hover:border-red-300 hover:bg-white focus-visible:border-[#DC2626] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#DC2626]/40 dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-50 dark:hover:border-red-400/50 dark:hover:bg-[#3A3440] ${
+          open ? 'border-[#DC2626] bg-white ring-2 ring-[#DC2626]/15 dark:border-red-400' : ''
         }`}
       >
         <span className="truncate">{displayLabel}</span>
-        <CalendarIcon className="h-4 w-4 shrink-0 text-[#D95D6D] dark:text-rose-300" />
+        <CalendarIcon className="h-4 w-4 shrink-0 text-[#DC2626] dark:text-red-300" />
       </button>
 
       {open && (
-        <div className="absolute left-0 z-50 mt-1.5 w-[280px] rounded-2xl border border-rose-200/80 bg-white p-3.5 shadow-[0_16px_40px_rgba(24,15,19,0.16)] dark:border-[#4A4250] dark:bg-[#28242B] dark:shadow-[0_16px_40px_rgba(0,0,0,0.48)]">
+        <div className="absolute left-0 z-50 mt-1.5 w-[280px] rounded-2xl border border-red-200/80 bg-white p-3.5 shadow-[0_16px_40px_rgba(24,15,19,0.16)] dark:border-[#4A4250] dark:bg-[#28242B] dark:shadow-[0_16px_40px_rgba(0,0,0,0.48)]">
           {/* Month / Year Header */}
           <div className="flex items-center justify-between gap-2 pb-2.5">
             <button
               type="button"
               onClick={goPrevMonth}
               aria-label="Bulan sebelumnya"
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl border border-rose-100 bg-rose-50/60 text-rose-800 transition hover:bg-rose-100 dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-200 dark:hover:bg-[#3E3744]"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl border border-red-100 bg-red-50/60 text-red-800 transition hover:bg-red-100 dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-200 dark:hover:bg-[#3E3744]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -356,14 +356,14 @@ export function StyledDatePicker({ id, value, onChange, className = '' }: Styled
               type="button"
               onClick={goNextMonth}
               aria-label="Bulan seterusnya"
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl border border-rose-100 bg-rose-50/60 text-rose-800 transition hover:bg-rose-100 dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-200 dark:hover:bg-[#3E3744]"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl border border-red-100 bg-red-50/60 text-red-800 transition hover:bg-red-100 dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-200 dark:hover:bg-[#3E3744]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
 
           {/* Weekday Labels */}
-          <div className="grid grid-cols-7 gap-1 pb-1 text-center text-[11px] font-bold text-slate-400 dark:text-rose-100/55">
+          <div className="grid grid-cols-7 gap-1 pb-1 text-center text-[11px] font-bold text-slate-400 dark:text-red-100/55">
             {MALAY_WEEKDAYS.map((day) => (
               <span key={day}>{day}</span>
             ))}
@@ -387,10 +387,10 @@ export function StyledDatePicker({ id, value, onChange, className = '' }: Styled
                   }}
                   className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl text-xs font-semibold transition ${
                     isSelected
-                      ? 'bg-[#D95D6D] font-bold text-white shadow-xs dark:bg-[#E87A88] dark:text-[#230B10]'
+                      ? 'bg-[#DC2626] font-bold text-white shadow-xs dark:bg-[#EF4444] dark:text-[#230B10]'
                       : isToday
-                        ? 'border border-[#D95D6D]/60 bg-rose-50 text-[#9F2B3B] dark:border-rose-400/60 dark:bg-rose-500/20 dark:text-rose-100'
-                        : 'text-slate-700 hover:bg-rose-50 hover:text-rose-900 dark:text-rose-100/85 dark:hover:bg-[#332E37]'
+                        ? 'border border-[#DC2626]/60 bg-red-50 text-[#991B1B] dark:border-red-400/60 dark:bg-red-500/20 dark:text-red-100'
+                        : 'text-slate-700 hover:bg-red-50 hover:text-red-900 dark:text-red-100/85 dark:hover:bg-[#332E37]'
                   }`}
                 >
                   {cell.day}
@@ -400,21 +400,21 @@ export function StyledDatePicker({ id, value, onChange, className = '' }: Styled
           </div>
 
           {/* Footer Quick Today */}
-          <div className="mt-2.5 flex items-center justify-between border-t border-rose-100/80 pt-2.5 dark:border-[#3E3743]">
+          <div className="mt-2.5 flex items-center justify-between border-t border-red-100/80 pt-2.5 dark:border-[#3E3743]">
             <button
               type="button"
               onClick={() => {
                 onChange(todayIso)
                 setOpen(false)
               }}
-              className="cursor-pointer rounded-lg px-2.5 py-1 text-xs font-bold text-[#C94C5C] transition hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-rose-500/15"
+              className="cursor-pointer rounded-lg px-2.5 py-1 text-xs font-bold text-[#B91C1C] transition hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-500/15"
             >
               Hari Ini
             </button>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-500 transition hover:bg-slate-100 dark:text-rose-100/65 dark:hover:bg-[#332E37]"
+              className="cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-500 transition hover:bg-slate-100 dark:text-red-100/65 dark:hover:bg-[#332E37]"
             >
               Tutup
             </button>

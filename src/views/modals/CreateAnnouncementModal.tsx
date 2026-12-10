@@ -91,7 +91,7 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
   }
 
   const inputClass =
-    'mt-1.5 h-10 w-full rounded-xl border border-rose-200/70 bg-[#F8F9FA] px-3.5 text-sm text-slate-900 focus:border-[#D95D6D] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-50 dark:placeholder:text-rose-100/50'
+    'mt-1.5 h-10 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] px-3.5 text-sm text-slate-900 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-50 dark:placeholder:text-red-100/50'
 
   return (
     <NativeModal
@@ -109,7 +109,7 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
         <div>
           <label
             htmlFor="ev-type"
-            className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+            className="block text-xs font-bold text-slate-700 dark:text-red-100"
           >
             Kategori Acara
           </label>
@@ -126,7 +126,7 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
           <div>
             <label
               htmlFor="ev-date"
-              className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+              className="block text-xs font-bold text-slate-700 dark:text-red-100"
             >
               Tarikh Acara *
             </label>
@@ -141,7 +141,7 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
           <div>
             <label
               htmlFor="ev-time"
-              className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+              className="block text-xs font-bold text-slate-700 dark:text-red-100"
             >
               Masa (Pilihan)
             </label>
@@ -159,7 +159,7 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
         <div>
           <label
             htmlFor="ev-title"
-            className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+            className="block text-xs font-bold text-slate-700 dark:text-red-100"
           >
             Tajuk Acara *
           </label>
@@ -178,7 +178,7 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
         <div>
           <label
             htmlFor="ev-location"
-            className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+            className="block text-xs font-bold text-slate-700 dark:text-red-100"
           >
             Lokasi *
           </label>
@@ -196,7 +196,7 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
         <div>
           <label
             htmlFor="ev-summary"
-            className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+            className="block text-xs font-bold text-slate-700 dark:text-red-100"
           >
             Ringkasan / Maklumat Tambahan
           </label>
@@ -206,21 +206,21 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
             value={summary}
             onChange={(e) => setSummary(e.target.value)}
             placeholder="Nyatakan syarat penyertaan, pakaian atau nota penting untuk pesilat & ibu bapa..."
-            className="mt-1.5 w-full rounded-xl border border-rose-200/70 bg-[#F8F9FA] p-3.5 text-sm text-slate-900 focus:border-[#D95D6D] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-50 dark:placeholder:text-rose-100/50"
+            className="mt-1.5 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] p-3.5 text-sm text-slate-900 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-50 dark:placeholder:text-red-100/50"
           />
         </div>
 
-        <label className="flex cursor-pointer items-center gap-2.5 text-xs font-semibold text-slate-700 dark:text-rose-100/85">
+        <label className="flex cursor-pointer items-center gap-2.5 text-xs font-semibold text-slate-700 dark:text-red-100/85">
           <input
             type="checkbox"
             checked={highlight}
             onChange={(e) => setHighlight(e.target.checked)}
-            className="h-4 w-4 rounded border-rose-300 accent-[#D95D6D]"
+            className="h-4 w-4 rounded border-red-300 accent-[#DC2626]"
           />
           Serlahkan sebagai acara utama di papan pemuka
         </label>
 
-        <div className="flex items-center justify-end gap-2 border-t border-rose-100/80 pt-4 dark:border-[#3E3743]">
+        <div className="flex items-center justify-end gap-2 border-t border-red-100/80 pt-4 dark:border-[#3E3743]">
           <ActionButton
             type="button"
             variant="outline"

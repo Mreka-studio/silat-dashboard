@@ -7,11 +7,11 @@ import {
   LogIn,
   Mail,
   Moon,
-  Shield,
   Sun,
   UserCheck,
   Users,
 } from 'lucide-react'
+import clubLogo from '@/assets/club-logo.png'
 import silatLoginImg from '@/assets/silat_login.gif'
 import type { DashboardController } from '@/controllers/useDashboardController'
 import { DUMMY_CREDENTIALS, type AuthPortalRole } from '@/models/authModel'
@@ -46,19 +46,21 @@ export function LoginPageView({ controller }: { controller: DashboardController 
   }
 
   return (
-    <div className="relative flex min-h-screen flex-col justify-between bg-white text-slate-900 transition-colors lg:h-dvh lg:overflow-hidden dark:bg-[#1C191E] dark:text-rose-50">
+    <div className="relative flex min-h-screen flex-col justify-between bg-white text-slate-900 transition-colors lg:h-dvh lg:overflow-hidden dark:bg-[#1C191E] dark:text-red-50">
       {/* Full-Width Consistent Top Bar */}
-      <header className="w-full shrink-0 border-b border-rose-200/60 bg-white/95 backdrop-blur-md dark:border-[#3E3743] dark:bg-[#28242B]/95">
+      <header className="w-full shrink-0 border-b border-red-200/60 bg-white/95 backdrop-blur-md dark:border-[#3E3743] dark:bg-[#28242B]/95">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8 lg:py-3">
           <div className="flex items-center gap-2.5 sm:gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#D95D6D] to-[#B63D4E] text-white shadow-sm sm:h-10 sm:w-10 sm:rounded-2xl">
-              <Shield className="h-4 w-4 sm:h-5 sm:w-5" />
-            </div>
+            <img
+              src={clubLogo}
+              alt="Logo Kelab Silat Olahraga Gempur Khas"
+              className="h-9 w-9 shrink-0 object-contain drop-shadow-xs sm:h-10 sm:w-10"
+            />
             <div className="min-w-0">
               <span className="block truncate text-sm font-extrabold tracking-tight text-slate-900 sm:text-base dark:text-white">
                 {meta.name}
               </span>
-              <p className="truncate text-[11px] font-medium text-slate-500 sm:text-xs dark:text-rose-100/65">
+              <p className="truncate text-[11px] font-medium text-slate-500 sm:text-xs dark:text-red-100/65">
                 {meta.branchName}
               </p>
             </div>
@@ -69,7 +71,7 @@ export function LoginPageView({ controller }: { controller: DashboardController 
             onClick={toggleTheme}
             aria-label={isDark ? 'Tukar ke mod cerah' : 'Tukar ke mod gelap'}
             aria-pressed={isDark}
-            className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-rose-200/80 bg-rose-50/75 px-2.5 text-xs font-semibold text-rose-900 transition hover:bg-rose-100 sm:h-10 sm:px-3 dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-100 dark:hover:bg-[#3E3744]"
+            className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-red-200/80 bg-red-50/75 px-2.5 text-xs font-semibold text-red-900 transition hover:bg-red-100 sm:h-10 sm:px-3 dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-100 dark:hover:bg-[#3E3744]"
           >
             {isDark ? (
               <>
@@ -78,7 +80,7 @@ export function LoginPageView({ controller }: { controller: DashboardController 
               </>
             ) : (
               <>
-                <Moon className="h-4 w-4 text-[#C94C5C]" />
+                <Moon className="h-4 w-4 text-[#B91C1C]" />
                 <span className="hidden sm:inline">Gelap</span>
               </>
             )}
@@ -88,17 +90,17 @@ export function LoginPageView({ controller }: { controller: DashboardController 
 
       {/* Main Split Showcase (Desktop) / Compact Mobile-First Login */}
       <main className="mx-auto flex w-full max-w-5xl min-h-0 flex-1 items-start justify-center px-4 py-4 sm:px-6 lg:items-center lg:py-4">
-        <div className="grid w-full max-w-md overflow-hidden bg-white lg:max-w-none lg:grid-cols-[1.05fr_1fr] lg:rounded-[28px] lg:border lg:border-rose-200/70 lg:shadow-[0_18px_50px_rgba(24,15,19,0.08)] dark:bg-[#1C191E] lg:dark:border-[#423A48] lg:dark:bg-[#28242B] lg:dark:shadow-[0_18px_50px_rgba(0,0,0,0.34)]">
+        <div className="grid w-full max-w-md overflow-hidden bg-white lg:max-w-none lg:grid-cols-[1.05fr_1fr] lg:rounded-[28px] lg:border lg:border-red-200/70 lg:shadow-[0_18px_50px_rgba(24,15,19,0.08)] dark:bg-[#1C191E] lg:dark:border-[#423A48] lg:dark:bg-[#28242B] lg:dark:shadow-[0_18px_50px_rgba(0,0,0,0.34)]">
           {/* Left Visual Showcase Panel — Desktop Only */}
-          <div className="hidden flex-col justify-between gap-4 border-r border-rose-100 bg-white p-6 lg:flex xl:p-7 dark:border-[#3E3743] dark:bg-[#28242B]">
+          <div className="hidden flex-col justify-between gap-4 border-r border-red-100 bg-white p-6 lg:flex xl:p-7 dark:border-[#3E3743] dark:bg-[#28242B]">
             <div className="space-y-1.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-200/80 bg-rose-50 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-rose-800 dark:border-rose-400/30 dark:bg-rose-500/20 dark:text-rose-200">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-red-200/80 bg-red-50 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-red-800 dark:border-red-400/30 dark:bg-red-500/20 dark:text-red-200">
                 Seni Warisan Malaysia
               </span>
               <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-slate-900 xl:text-[28px] dark:text-white">
                 Urus Gelanggang Silat dengan Lebih Pantas &amp; Tersusun
               </h2>
-              <p className="text-xs leading-relaxed text-slate-500 xl:text-sm dark:text-rose-100/75">
+              <p className="text-xs leading-relaxed text-slate-500 xl:text-sm dark:text-red-100/75">
                 Rekod kehadiran QR bawah 2 saat, pantau yuran bulanan tanpa kekok, dan jejak kelayakan bengkung setiap pesilat.
               </p>
             </div>
@@ -126,7 +128,7 @@ export function LoginPageView({ controller }: { controller: DashboardController 
                   className="mx-auto h-32 w-full max-w-[260px] object-contain sm:h-36"
                 />
               </div>
-              <span className="mt-2 inline-flex items-center rounded-full border border-rose-200/80 bg-rose-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-800 dark:border-rose-400/30 dark:bg-rose-500/20 dark:text-rose-200">
+              <span className="mt-2 inline-flex items-center rounded-full border border-red-200/80 bg-red-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-red-800 dark:border-red-400/30 dark:bg-red-500/20 dark:text-red-200">
                 Seni Warisan Malaysia
               </span>
             </div>
@@ -135,7 +137,7 @@ export function LoginPageView({ controller }: { controller: DashboardController 
               <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
                 Log Masuk Portal
               </h1>
-              <p className="mt-1 text-xs text-slate-500 sm:text-sm dark:text-rose-100/70">
+              <p className="mt-1 text-xs text-slate-500 sm:text-sm dark:text-red-100/70">
                 Masukkan akaun Jurulatih/Admin atau Pesilat/Ibu Bapa anda.
               </p>
             </div>
@@ -159,12 +161,12 @@ export function LoginPageView({ controller }: { controller: DashboardController 
               <div>
                 <label
                   htmlFor="login-identifier"
-                  className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                  className="block text-xs font-bold text-slate-700 dark:text-red-100"
                 >
                   E-mel atau Kod Ahli
                 </label>
                 <div className="relative mt-1">
-                  <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-rose-100/50" />
+                  <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-red-100/50" />
                   <input
                     id="login-identifier"
                     type="text"
@@ -176,7 +178,7 @@ export function LoginPageView({ controller }: { controller: DashboardController 
                       setErrorMessage(null)
                     }}
                     placeholder="admin@silat.my atau waris@silat.my"
-                    className="h-10 w-full rounded-xl border border-rose-200/80 bg-[#F8F9FA] pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#D95D6D] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-50 dark:placeholder:text-rose-100/45"
+                    className="h-10 w-full rounded-xl border border-red-200/80 bg-[#F8F9FA] pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-50 dark:placeholder:text-red-100/45"
                   />
                 </div>
               </div>
@@ -184,12 +186,12 @@ export function LoginPageView({ controller }: { controller: DashboardController 
               <div>
                 <label
                   htmlFor="login-password"
-                  className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                  className="block text-xs font-bold text-slate-700 dark:text-red-100"
                 >
                   Kata Laluan
                 </label>
                 <div className="relative mt-1">
-                  <KeyRound className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-rose-100/50" />
+                  <KeyRound className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-red-100/50" />
                   <input
                     id="login-password"
                     type={showPassword ? 'text' : 'password'}
@@ -201,13 +203,13 @@ export function LoginPageView({ controller }: { controller: DashboardController 
                       setErrorMessage(null)
                     }}
                     placeholder="••••••••"
-                    className="h-10 w-full rounded-xl border border-rose-200/80 bg-[#F8F9FA] pr-11 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#D95D6D] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-50 dark:placeholder:text-rose-100/45"
+                    className="h-10 w-full rounded-xl border border-red-200/80 bg-[#F8F9FA] pr-11 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-50 dark:placeholder:text-red-100/45"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Sembunyikan kata laluan' : 'Tunjuk kata laluan'}
-                    className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded-lg p-1.5 text-slate-400 transition hover:text-slate-700 dark:text-rose-100/60 dark:hover:text-white"
+                    className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded-lg p-1.5 text-slate-400 transition hover:text-slate-700 dark:text-red-100/60 dark:hover:text-white"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -217,7 +219,7 @@ export function LoginPageView({ controller }: { controller: DashboardController 
               {errorMessage && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 rounded-xl border border-rose-300 bg-rose-50 p-2.5 text-xs font-medium text-rose-800 dark:border-rose-500/40 dark:bg-rose-950/50 dark:text-rose-200"
+                  className="flex items-start gap-2 rounded-xl border border-red-300 bg-red-50 p-2.5 text-xs font-medium text-red-800 dark:border-red-500/40 dark:bg-red-950/50 dark:text-red-200"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{errorMessage}</span>
@@ -236,8 +238,8 @@ export function LoginPageView({ controller }: { controller: DashboardController 
             </form>
 
             {/* Dummy Credentials Quick Reference (2-column compact row on desktop) */}
-            <div className="mt-4 space-y-2 border-t border-rose-100/80 pt-4 dark:border-[#3E3743]">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-rose-100/55">
+            <div className="mt-4 space-y-2 border-t border-red-100/80 pt-4 dark:border-[#3E3743]">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-red-100/55">
                 Akaun Demo (Klik untuk isi)
               </p>
               <div className="grid gap-2 sm:grid-cols-2">
@@ -250,11 +252,11 @@ export function LoginPageView({ controller }: { controller: DashboardController 
                       onClick={() => handleRoleTabChange(cred.role)}
                       className={`flex w-full cursor-pointer items-center gap-2 rounded-xl border p-2.5 text-left transition ${
                         isSelected
-                          ? 'border-[#D95D6D]/70 bg-rose-50/75 dark:border-rose-400/50 dark:bg-[#35242B]'
-                          : 'border-rose-100 bg-[#FFFBFB] hover:border-rose-200 dark:border-[#4A4250] dark:bg-[#332E37]'
+                          ? 'border-[#DC2626]/70 bg-red-50/75 dark:border-red-400/50 dark:bg-[#2C191B]'
+                          : 'border-red-100 bg-[#FAFAFA] hover:border-red-200 dark:border-[#4A4250] dark:bg-[#332E37]'
                       }`}
                     >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-rose-100 text-[#B63D4E] dark:bg-rose-500/20 dark:text-rose-200">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-red-100 text-[#B91C1C] dark:bg-red-500/20 dark:text-red-200">
                         {cred.role === 'admin' ? (
                           <UserCheck className="h-3.5 w-3.5" />
                         ) : (
@@ -265,7 +267,7 @@ export function LoginPageView({ controller }: { controller: DashboardController 
                         <p className="truncate text-xs font-bold text-slate-900 dark:text-white">
                           {cred.label}
                         </p>
-                        <p className="truncate font-mono text-[10px] text-slate-500 dark:text-rose-100/70">
+                        <p className="truncate font-mono text-[10px] text-slate-500 dark:text-red-100/70">
                           {cred.identifier}
                         </p>
                       </div>
@@ -279,9 +281,9 @@ export function LoginPageView({ controller }: { controller: DashboardController 
       </main>
 
       {/* Footer */}
-      <footer className="mx-auto flex w-full max-w-5xl shrink-0 items-center justify-center px-4 py-3 text-xs text-slate-500 sm:px-6 dark:text-rose-100/60">
+      <footer className="mx-auto flex w-full max-w-5xl shrink-0 items-center justify-center px-4 py-3 text-xs text-slate-500 sm:px-6 dark:text-red-100/60">
         <span>
-          {meta.name} · <strong className="text-rose-800 dark:text-rose-200">{meta.brandCredit}</strong>
+          {meta.name} · <strong className="text-red-800 dark:text-red-200">{meta.brandCredit}</strong>
         </span>
       </footer>
     </div>

@@ -66,11 +66,11 @@ export function YuranPageView({ controller }: { controller: DashboardController 
             <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
               Yuran Bulanan
             </h1>
-            <span className="rounded-full border border-rose-200/80 bg-rose-50 px-3 py-0.5 text-xs font-bold text-rose-800 dark:border-rose-400/30 dark:bg-rose-500/20 dark:text-rose-200">
+            <span className="rounded-full border border-red-200/80 bg-red-50 px-3 py-0.5 text-xs font-bold text-red-800 dark:border-red-400/30 dark:bg-red-500/20 dark:text-red-200">
               {meta.currentMonthLabel}
             </span>
           </div>
-          <p className="mt-1 text-xs text-slate-500 sm:text-sm dark:text-rose-100/70">
+          <p className="mt-1 text-xs text-slate-500 sm:text-sm dark:text-red-100/70">
             Semak status bayaran pesilat, hantar peringatan WhatsApp satu klik, dan kemas kini status Lunas.
           </p>
         </div>
@@ -78,24 +78,24 @@ export function YuranPageView({ controller }: { controller: DashboardController 
 
       {/* Yuran Summary KPI Strip */}
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-rose-300/80 bg-rose-50/45 p-4 shadow-[0_1px_3px_rgba(200,75,92,0.05)] dark:border-[#6B3E4B] dark:bg-[#35242B] dark:shadow-[0_4px_16px_rgba(0,0,0,0.22)]">
-          <div className="flex items-center justify-between text-xs font-semibold text-rose-800 dark:text-rose-200">
+        <div className="rounded-2xl border border-red-300/80 bg-red-50/45 p-4 shadow-[0_1px_3px_rgba(220,38,38,0.05)] dark:border-[#7F1D1D] dark:bg-[#2C191B] dark:shadow-[0_4px_16px_rgba(0,0,0,0.22)]">
+          <div className="flex items-center justify-between text-xs font-semibold text-red-800 dark:text-red-200">
             <span>Yuran Tertunggak</span>
-            <Wallet className="h-4 w-4 text-[#D95D6D] dark:text-rose-300" />
+            <Wallet className="h-4 w-4 text-[#DC2626] dark:text-red-300" />
           </div>
           <p className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white">
             RM{metrics.pendingRM}
-            <span className="ml-1.5 text-sm font-semibold text-[#C94C5C] dark:text-rose-300">
+            <span className="ml-1.5 text-sm font-semibold text-[#B91C1C] dark:text-red-300">
               ({metrics.pendingFeeCount} pesilat)
             </span>
           </p>
-          <p className="mt-0.5 text-xs text-rose-700/80 dark:text-rose-100/75">
+          <p className="mt-0.5 text-xs text-red-700/80 dark:text-red-100/75">
             Menunggu pengesahan bayaran
           </p>
         </div>
 
-        <div className="rounded-2xl border border-rose-200/60 bg-white p-4 shadow-[0_1px_3px_rgba(24,15,19,0.03)] dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_16px_rgba(0,0,0,0.22)]">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-rose-100/75">
+        <div className="rounded-2xl border border-red-200/60 bg-white p-4 shadow-[0_1px_3px_rgba(24,15,19,0.03)] dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_16px_rgba(0,0,0,0.22)]">
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-red-100/75">
             <span>Kutipan Lunas</span>
             <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
           </div>
@@ -105,23 +105,23 @@ export function YuranPageView({ controller }: { controller: DashboardController 
               ({metrics.paidFeeCount} pesilat)
             </span>
           </p>
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-rose-100/65">
+          <p className="mt-0.5 text-xs text-slate-500 dark:text-red-100/65">
             Telah disahkan bagi {meta.currentMonthLabel}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-rose-200/60 bg-white p-4 shadow-[0_1px_3px_rgba(24,15,19,0.03)] dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_16px_rgba(0,0,0,0.22)]">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-rose-100/75">
+        <div className="rounded-2xl border border-red-200/60 bg-white p-4 shadow-[0_1px_3px_rgba(24,15,19,0.03)] dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_16px_rgba(0,0,0,0.22)]">
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-red-100/75">
             <span>Kadar Kutipan Bulan Ini</span>
-            <span className="font-bold text-[#C94C5C] dark:text-rose-300">{collectionRate}%</span>
+            <span className="font-bold text-[#B91C1C] dark:text-red-300">{collectionRate}%</span>
           </div>
-          <div className="mt-3.5 h-2.5 w-full overflow-hidden rounded-full bg-rose-100 dark:bg-[#3A3340]">
+          <div className="mt-3.5 h-2.5 w-full overflow-hidden rounded-full bg-red-100 dark:bg-[#3A3340]">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#D95D6D] to-[#EC8E9A] transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-[#DC2626] to-[#F87171] transition-all duration-500"
               style={{ width: `${collectionRate}%` }}
             />
           </div>
-          <p className="mt-2 text-xs text-slate-500 dark:text-rose-100/65">
+          <p className="mt-2 text-xs text-slate-500 dark:text-red-100/65">
             Sasaran bulanan: RM{metrics.collectedRM + metrics.pendingRM}
           </p>
         </div>
@@ -130,9 +130,9 @@ export function YuranPageView({ controller }: { controller: DashboardController 
       {/* Main Yuran List Card */}
       <section
         aria-labelledby="yuran-list-heading"
-        className="rounded-3xl border border-rose-200/60 bg-white p-5 shadow-[0_1px_3px_rgba(24,15,19,0.04)] sm:p-6 dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_20px_rgba(0,0,0,0.22)]"
+        className="rounded-3xl border border-red-200/60 bg-white p-5 shadow-[0_1px_3px_rgba(24,15,19,0.04)] sm:p-6 dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_20px_rgba(0,0,0,0.22)]"
       >
-        <div className="flex flex-col gap-3 border-b border-rose-100/80 pb-4 sm:flex-row sm:items-center sm:justify-between dark:border-[#3E3743]">
+        <div className="flex flex-col gap-3 border-b border-red-100/80 pb-4 sm:flex-row sm:items-center sm:justify-between dark:border-[#3E3743]">
           <div className="flex flex-wrap items-center gap-3">
             <h2 id="yuran-list-heading" className="sr-only">
               Senarai Status Yuran Pesilat
@@ -151,14 +151,14 @@ export function YuranPageView({ controller }: { controller: DashboardController 
           </div>
 
           <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-rose-100/50" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-red-100/50" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Cari nama pesilat atau waris..."
               aria-label="Cari nama pesilat atau waris"
-              className="h-10 w-full rounded-xl border border-rose-200/70 bg-[#F8F9FA] pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-[#D95D6D] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-50 dark:placeholder:text-rose-100/50"
+              className="h-10 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-50 dark:placeholder:text-red-100/50"
             />
           </div>
         </div>
@@ -184,7 +184,7 @@ export function YuranPageView({ controller }: { controller: DashboardController 
               return (
                 <div
                   key={member.id}
-                  className="flex flex-col justify-between gap-3 rounded-2xl border border-rose-200/60 bg-[#FFFBFB] p-4 transition hover:border-rose-300 hover:bg-white dark:border-[#4A4250] dark:bg-[#332E37] dark:hover:border-rose-400/50"
+                  className="flex flex-col justify-between gap-3 rounded-2xl border border-red-200/60 bg-[#FAFAFA] p-4 transition hover:border-red-300 hover:bg-white dark:border-[#4A4250] dark:bg-[#332E37] dark:hover:border-red-400/50"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
@@ -194,9 +194,9 @@ export function YuranPageView({ controller }: { controller: DashboardController 
                         </h3>
                         <BengkungBadge level={member.bengkung} />
                       </div>
-                      <p className="mt-1 text-xs text-slate-500 dark:text-rose-100/70">
+                      <p className="mt-1 text-xs text-slate-500 dark:text-red-100/70">
                         {member.guardianName ? `Waris: ${member.guardianName}` : member.memberCode} ·{' '}
-                        <span className="font-semibold text-slate-800 dark:text-rose-50">
+                        <span className="font-semibold text-slate-800 dark:text-red-50">
                           RM{member.monthlyFeeRM.toFixed(2)}
                         </span>
                       </p>

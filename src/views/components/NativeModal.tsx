@@ -92,21 +92,21 @@ export function NativeModal({
       {...({ closedby: 'any' } as Record<string, string>)}
     >
       {open && (
-        <div className="flex max-h-[88vh] flex-col overflow-hidden rounded-3xl border border-rose-200/80 bg-white shadow-[0_24px_70px_rgba(24,15,19,0.22)] dark:border-[#4A4250] dark:bg-[#28242B]">
-          <div className="flex items-start justify-between gap-4 border-b border-rose-100/90 px-6 py-4 dark:border-[#3E3743]">
+        <div className="flex max-h-[88vh] flex-col overflow-hidden rounded-3xl border border-red-200/80 bg-white shadow-[0_24px_70px_rgba(24,15,19,0.22)] dark:border-[#4A4250] dark:bg-[#28242B]">
+          <div className="flex items-start justify-between gap-4 border-b border-red-100/90 px-6 py-4 dark:border-[#3E3743]">
             <div className="min-w-0">
-              <h1 id={titleId} className="text-lg font-bold tracking-tight text-slate-900 dark:text-rose-50">
+              <h1 id={titleId} className="text-lg font-bold tracking-tight text-slate-900 dark:text-red-50">
                 {title}
               </h1>
               {subtitle && (
-                <p className="mt-0.5 text-sm text-slate-500 dark:text-rose-200/70">{subtitle}</p>
+                <p className="mt-0.5 text-sm text-slate-500 dark:text-red-200/70">{subtitle}</p>
               )}
             </div>
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
               aria-label="Tutup tetingkap"
-              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-rose-200/70 bg-rose-50/70 text-rose-700 transition hover:bg-rose-100 hover:text-rose-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D95D6D] dark:border-[#3A2E33] dark:bg-[#2A2226] dark:text-rose-200 dark:hover:bg-[#352A30]"
+              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-red-200/70 bg-red-50/70 text-red-700 transition hover:bg-red-100 hover:text-red-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626] dark:border-[#3A2E33] dark:bg-[#2A2226] dark:text-red-200 dark:hover:bg-[#352A30]"
             >
               <X className="h-4 w-4" />
             </button>

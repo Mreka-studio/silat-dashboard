@@ -37,8 +37,8 @@ export function DigitalIdModal({ controller }: { controller: DashboardController
           <div
             className={`relative overflow-hidden rounded-3xl p-6 text-white shadow-xl ${
               isJurulatih
-                ? 'bg-gradient-to-br from-[#2B171B] via-[#4A2029] to-[#7D2E3D]'
-                : 'bg-gradient-to-br from-[#C84B5C] via-[#D86675] to-[#E58A96]'
+                ? 'bg-gradient-to-br from-[#18181B] via-[#450A0A] to-[#991B1B]'
+                : 'bg-gradient-to-br from-[#B91C1C] via-[#DC2626] to-[#EF4444]'
             }`}
           >
             <div
@@ -49,7 +49,7 @@ export function DigitalIdModal({ controller }: { controller: DashboardController
             <div className="relative space-y-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-rose-100">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-red-100">
                     {isJurulatih ? 'Kad Jurulatih Rasmi' : 'Kad Ahli Rasmi'}
                   </p>
                   <p className="text-sm font-bold text-white">{meta.branchName}</p>
@@ -67,7 +67,7 @@ export function DigitalIdModal({ controller }: { controller: DashboardController
                   </div>
                   <div className="min-w-0 flex-1 text-center sm:text-left">
                     <h2 className="text-lg font-extrabold text-white">{member.fullName}</h2>
-                    <p className="mt-0.5 font-mono text-xs font-semibold text-rose-100">
+                    <p className="mt-0.5 font-mono text-xs font-semibold text-red-100">
                       {member.memberCode}
                     </p>
                     <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2 sm:justify-start">

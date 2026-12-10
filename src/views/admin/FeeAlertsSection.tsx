@@ -17,35 +17,35 @@ export function FeeAlertsSection({ controller }: { controller: DashboardControll
     <section
       id="seksyen-yuran-tertunggak"
       aria-labelledby="fee-alerts-heading"
-      className="rounded-3xl border border-rose-200/60 bg-white p-5 shadow-[0_1px_3px_rgba(24,15,19,0.04)] sm:p-6 dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_20px_rgba(0,0,0,0.22)]"
+      className="rounded-3xl border border-red-200/60 bg-white p-5 shadow-[0_1px_3px_rgba(24,15,19,0.04)] sm:p-6 dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_20px_rgba(0,0,0,0.22)]"
     >
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-rose-100/80 pb-4 dark:border-[#3E3743]">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-red-100/80 pb-4 dark:border-[#3E3743]">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-50 text-[#D95D6D] dark:bg-rose-500/15 dark:text-rose-300">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-red-50 text-[#DC2626] dark:bg-red-500/15 dark:text-red-300">
               <Wallet className="h-4 w-4" />
             </span>
             <h2
               id="fee-alerts-heading"
-              className="text-lg font-bold tracking-tight text-slate-900 dark:text-rose-50"
+              className="text-lg font-bold tracking-tight text-slate-900 dark:text-red-50"
             >
               Yuran Tertunggak — {meta.currentMonthLabel}
             </h2>
           </div>
-          <p className="mt-1 text-xs text-slate-500 sm:text-sm dark:text-rose-200/65">
+          <p className="mt-1 text-xs text-slate-500 sm:text-sm dark:text-red-200/65">
             Hantar peringatan WhatsApp satu klik atau tandakan bayaran sebagai{' '}
-            <strong className="text-slate-700 dark:text-rose-100">Lunas</strong> serta-merta.
+            <strong className="text-slate-700 dark:text-red-100">Lunas</strong> serta-merta.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="rounded-full border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-bold text-rose-800 dark:border-rose-400/25 dark:bg-rose-500/15 dark:text-rose-200">
+          <span className="rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-bold text-red-800 dark:border-red-400/25 dark:bg-red-500/15 dark:text-red-200">
             {metrics.pendingFeeCount} Tertunggak · RM{metrics.pendingRM}
           </span>
           <button
             type="button"
             onClick={() => setFeeFilter('Tertunggak')}
-            className="cursor-pointer rounded-full border border-slate-200 bg-[#F8F9FA] px-3 py-1 text-xs font-semibold text-slate-700 transition hover:border-rose-200 hover:bg-rose-50/70 hover:text-rose-900 dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-100 dark:hover:bg-[#3E3744]"
+            className="cursor-pointer rounded-full border border-slate-200 bg-[#F8F9FA] px-3 py-1 text-xs font-semibold text-slate-700 transition hover:border-red-200 hover:bg-red-50/70 hover:text-red-900 dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-100 dark:hover:bg-[#3E3744]"
           >
             Tapis dalam Senarai
           </button>
@@ -67,19 +67,19 @@ export function FeeAlertsSection({ controller }: { controller: DashboardControll
           {pendingFeeList.map((member) => (
             <div
               key={member.id}
-              className="flex flex-col justify-between gap-3 rounded-2xl border border-rose-200/60 bg-[#FFFBFB] p-4 transition hover:border-rose-300 hover:bg-white dark:border-[#4A4250] dark:bg-[#332E37] dark:hover:border-rose-400/50"
+              className="flex flex-col justify-between gap-3 rounded-2xl border border-red-200/60 bg-[#FAFAFA] p-4 transition hover:border-red-300 hover:bg-white dark:border-[#4A4250] dark:bg-[#332E37] dark:hover:border-red-400/50"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="truncate text-sm font-bold text-slate-900 dark:text-rose-50">
+                    <h3 className="truncate text-sm font-bold text-slate-900 dark:text-red-50">
                       {member.fullName}
                     </h3>
                     <BengkungBadge level={member.bengkung} />
                   </div>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-rose-200/65">
+                  <p className="mt-1 text-xs text-slate-500 dark:text-red-200/65">
                     {member.guardianName ? `Waris: ${member.guardianName}` : member.memberCode} ·{' '}
-                    <span className="font-semibold text-slate-800 dark:text-rose-100">
+                    <span className="font-semibold text-slate-800 dark:text-red-100">
                       RM{member.monthlyFeeRM.toFixed(2)}
                     </span>
                   </p>

@@ -4,7 +4,7 @@ import type { BengkungLevel, FeeStatus } from '@/models/types'
 const DARK_BENGKUNG_CLASSES: Record<BengkungLevel, string> = {
   Putih: 'dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700',
   Hijau: 'dark:bg-emerald-950/70 dark:text-emerald-200 dark:border-emerald-800/70',
-  Merah: 'dark:bg-rose-950/70 dark:text-rose-200 dark:border-rose-800/70',
+  Merah: 'dark:bg-red-950/70 dark:text-red-200 dark:border-red-800/70',
   Hitam: 'dark:bg-[#141012] dark:text-amber-200 dark:border-amber-500/40',
 }
 
@@ -37,8 +37,8 @@ export function FeeStatusBadge({ status }: { status: FeeStatus }) {
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-800 dark:border-rose-800/70 dark:bg-rose-950/60 dark:text-rose-300">
-      <span className="h-1.5 w-1.5 rounded-full bg-[#D95D6D] dark:bg-rose-400" aria-hidden="true" />
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-800 dark:border-red-800/70 dark:bg-red-950/60 dark:text-red-300">
+      <span className="h-1.5 w-1.5 rounded-full bg-[#DC2626] dark:bg-red-400" aria-hidden="true" />
       Tertunggak
     </span>
   )

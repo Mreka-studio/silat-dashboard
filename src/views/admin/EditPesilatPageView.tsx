@@ -45,8 +45,8 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
 
   if (!editingPesilat) {
     return (
-      <div className="rounded-3xl border border-rose-200/60 bg-white p-8 text-center dark:border-[#423A48] dark:bg-[#28242B]">
-        <p className="text-sm font-semibold text-slate-600 dark:text-rose-100/75">
+      <div className="rounded-3xl border border-red-200/60 bg-white p-8 text-center dark:border-[#423A48] dark:bg-[#28242B]">
+        <p className="text-sm font-semibold text-slate-600 dark:text-red-100/75">
           Rekod pesilat tidak ditemui.
         </p>
         <div className="mt-4">
@@ -94,7 +94,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
   }
 
   const inputClass =
-    'mt-1.5 h-10 w-full rounded-xl border border-rose-200/70 bg-[#F8F9FA] px-3.5 text-sm text-slate-900 focus:border-[#D95D6D] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-50 dark:placeholder:text-rose-100/50'
+    'mt-1.5 h-10 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] px-3.5 text-sm text-slate-900 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-50 dark:placeholder:text-red-100/50'
 
   return (
     <div className="space-y-6">
@@ -127,11 +127,11 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
             <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
               Sunting Maklumat Pesilat
             </h1>
-            <span className="rounded-full border border-rose-200/80 bg-rose-50 px-2.5 py-0.5 font-mono text-xs font-bold text-rose-800 dark:border-rose-400/30 dark:bg-rose-500/20 dark:text-rose-200">
+            <span className="rounded-full border border-red-200/80 bg-red-50 px-2.5 py-0.5 font-mono text-xs font-bold text-red-800 dark:border-red-400/30 dark:bg-red-500/20 dark:text-red-200">
               {editingPesilat.memberCode}
             </span>
           </div>
-          <p className="mt-1 text-xs text-slate-500 sm:text-sm dark:text-rose-100/70">
+          <p className="mt-1 text-xs text-slate-500 sm:text-sm dark:text-red-100/70">
             Kemas kini profil, tahap bengkung, rekod sesi latihan dan maklumat waris.
           </p>
         </div>
@@ -142,13 +142,13 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
         {/* Left: Edit Form */}
         <form
           onSubmit={handleSubmit}
-          className="space-y-6 rounded-3xl border border-rose-200/60 bg-white p-5 shadow-[0_1px_3px_rgba(24,15,19,0.04)] sm:p-6 dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_20px_rgba(0,0,0,0.22)]"
+          className="space-y-6 rounded-3xl border border-red-200/60 bg-white p-5 shadow-[0_1px_3px_rgba(24,15,19,0.04)] sm:p-6 dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_20px_rgba(0,0,0,0.22)]"
         >
           {/* Section 1: Basic Info */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2 border-b border-rose-100/80 pb-3 dark:border-[#3E3743]">
-              <UserCog className="h-4 w-4 text-[#D95D6D] dark:text-rose-300" />
-              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-rose-100">
+            <div className="flex items-center gap-2 border-b border-red-100/80 pb-3 dark:border-[#3E3743]">
+              <UserCog className="h-4 w-4 text-[#DC2626] dark:text-red-300" />
+              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-red-100">
                 Maklumat Asas
               </h2>
             </div>
@@ -157,7 +157,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
               <div className="sm:col-span-2">
                 <label
                   htmlFor="edit-fullname"
-                  className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                  className="block text-xs font-bold text-slate-700 dark:text-red-100"
                 >
                   Nama Penuh *
                 </label>
@@ -174,7 +174,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
               <div>
                 <label
                   htmlFor="edit-category"
-                  className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                  className="block text-xs font-bold text-slate-700 dark:text-red-100"
                 >
                   Kategori Ahli
                 </label>
@@ -193,7 +193,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
               <div>
                 <label
                   htmlFor="edit-status"
-                  className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                  className="block text-xs font-bold text-slate-700 dark:text-red-100"
                 >
                   Status Keahlian
                 </label>
@@ -213,7 +213,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
                 <div>
                   <label
                     htmlFor="edit-guardian"
-                    className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                    className="block text-xs font-bold text-slate-700 dark:text-red-100"
                   >
                     Nama Ibu Bapa / Waris
                   </label>
@@ -231,7 +231,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
               <div>
                 <label
                   htmlFor="edit-phone"
-                  className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                  className="block text-xs font-bold text-slate-700 dark:text-red-100"
                 >
                   No. WhatsApp (Format 601...) *
                 </label>
@@ -249,9 +249,9 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
 
           {/* Section 2: Bengkung & Training Sessions */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2 border-b border-rose-100/80 pb-3 dark:border-[#3E3743]">
-              <Award className="h-4 w-4 text-[#D95D6D] dark:text-rose-300" />
-              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-rose-100">
+            <div className="flex items-center gap-2 border-b border-red-100/80 pb-3 dark:border-[#3E3743]">
+              <Award className="h-4 w-4 text-[#DC2626] dark:text-red-300" />
+              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-red-100">
                 Tahap Bengkung &amp; Latihan
               </h2>
             </div>
@@ -260,7 +260,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
               <div>
                 <label
                   htmlFor="edit-bengkung"
-                  className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                  className="block text-xs font-bold text-slate-700 dark:text-red-100"
                 >
                   Tahap Bengkung
                 </label>
@@ -279,7 +279,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
               <div>
                 <label
                   htmlFor="edit-sessions-grade"
-                  className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                  className="block text-xs font-bold text-slate-700 dark:text-red-100"
                 >
                   Sesi Dalam Bengkung Semasa
                 </label>
@@ -296,7 +296,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
               <div>
                 <label
                   htmlFor="edit-sessions-total"
-                  className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                  className="block text-xs font-bold text-slate-700 dark:text-red-100"
                 >
                   Jumlah Sesi Keseluruhan
                 </label>
@@ -315,8 +315,8 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
           {/* Section 3: Fee Settings (Pesilat only) */}
           {category === 'Pesilat' && (
             <div className="space-y-4">
-              <div className="flex items-center gap-2 border-b border-rose-100/80 pb-3 dark:border-[#3E3743]">
-                <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-rose-100">
+              <div className="flex items-center gap-2 border-b border-red-100/80 pb-3 dark:border-[#3E3743]">
+                <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-red-100">
                   Tetapan Yuran ({editingPesilat.feeMonthLabel})
                 </h2>
               </div>
@@ -325,7 +325,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
                 <div>
                   <label
                     htmlFor="edit-fee-rm"
-                    className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                    className="block text-xs font-bold text-slate-700 dark:text-red-100"
                   >
                     Yuran Bulanan (RM)
                   </label>
@@ -343,7 +343,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
                 <div>
                   <label
                     htmlFor="edit-fee-status"
-                    className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                    className="block text-xs font-bold text-slate-700 dark:text-red-100"
                   >
                     Status Yuran Semasa
                   </label>
@@ -363,13 +363,13 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
           )}
 
           {/* Footer Action Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rose-100/80 pt-5 dark:border-[#3E3743]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-red-100/80 pt-5 dark:border-[#3E3743]">
             <div>
               {!confirmDelete ? (
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(true)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-rose-500/15"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-500/15"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   Padam Pesilat
@@ -379,7 +379,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
                   <button
                     type="button"
                     onClick={() => handleDeletePesilat(editingPesilat.id)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-rose-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-rose-700"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-red-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-red-700"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Sahkan Padam
@@ -387,7 +387,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
                   <button
                     type="button"
                     onClick={() => setConfirmDelete(false)}
-                    className="cursor-pointer rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-rose-200/70"
+                    className="cursor-pointer rounded-xl px-2.5 py-2 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-red-200/70"
                   >
                     Batal
                   </button>
@@ -413,46 +413,46 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
 
         {/* Right: Live Profile & Grading Readiness Preview */}
         <aside className="space-y-4">
-          <div className="rounded-3xl border border-rose-200/60 bg-white p-5 shadow-[0_1px_3px_rgba(24,15,19,0.04)] dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_20px_rgba(0,0,0,0.22)]">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#C94C5C] dark:text-rose-300">
+          <div className="rounded-3xl border border-red-200/60 bg-white p-5 shadow-[0_1px_3px_rgba(24,15,19,0.04)] dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_20px_rgba(0,0,0,0.22)]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#B91C1C] dark:text-red-300">
               Pratonton Profil
             </p>
             <h3 className="mt-2 text-base font-extrabold text-slate-900 dark:text-white">
               {previewMember.fullName}
             </h3>
-            <p className="font-mono text-xs text-slate-500 dark:text-rose-100/65">
+            <p className="font-mono text-xs text-slate-500 dark:text-red-100/65">
               {editingPesilat.memberCode} · Sertai {editingPesilat.joinedDate}
             </p>
 
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <BengkungBadge level={bengkung} />
               {category === 'Pesilat' && <FeeStatusBadge status={feeStatus} />}
-              <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-100">
+              <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-slate-700 dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-100">
                 {status}
               </span>
             </div>
 
-            <div className="mt-4 rounded-2xl border border-rose-100 bg-rose-50/50 p-3.5 dark:border-[#4A4250] dark:bg-[#332E37]">
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-rose-100">
+            <div className="mt-4 rounded-2xl border border-red-100 bg-red-50/50 p-3.5 dark:border-[#4A4250] dark:bg-[#332E37]">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-red-100">
                 <span>Kelayakan Ujian</span>
                 <span>{readiness.sessionProgressPct}%</span>
               </div>
-              <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-rose-100 dark:bg-[#241F27]">
+              <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-red-100 dark:bg-[#241F27]">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#D95D6D] to-[#EC8E9A] transition-all"
+                  className="h-full rounded-full bg-gradient-to-r from-[#DC2626] to-[#F87171] transition-all"
                   style={{ width: `${readiness.sessionProgressPct}%` }}
                 />
               </div>
-              <p className="mt-2 text-xs font-medium text-slate-600 dark:text-rose-100/75">
+              <p className="mt-2 text-xs font-medium text-slate-600 dark:text-red-100/75">
                 {readiness.statusLabel}
               </p>
             </div>
 
-            <div className="mt-4 flex flex-col items-center rounded-2xl border border-rose-100 bg-[#FFFBFB] p-4 dark:border-[#4A4250] dark:bg-[#332E37]">
+            <div className="mt-4 flex flex-col items-center rounded-2xl border border-red-100 bg-[#FAFAFA] p-4 dark:border-[#4A4250] dark:bg-[#332E37]">
               <div className="rounded-xl bg-white p-2 shadow-xs">
                 <QrCodeSvg value={editingPesilat.memberCode} size={112} />
               </div>
-              <p className="mt-2 text-[11px] font-medium text-slate-500 dark:text-rose-100/65">
+              <p className="mt-2 text-[11px] font-medium text-slate-500 dark:text-red-100/65">
                 Kod QR Pengesahan Gelanggang
               </p>
             </div>

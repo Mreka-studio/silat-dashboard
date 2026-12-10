@@ -38,7 +38,7 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
   }
 
   const inputClass =
-    'mt-1.5 h-10 w-full rounded-xl border border-rose-200/70 bg-[#F8F9FA] px-3.5 text-sm text-slate-900 focus:border-[#D95D6D] focus:bg-white focus:outline-none dark:border-[#3A2E33] dark:bg-[#261F23] dark:text-rose-50 dark:placeholder:text-rose-200/45'
+    'mt-1.5 h-10 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] px-3.5 text-sm text-slate-900 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#3A2E33] dark:bg-[#261F23] dark:text-red-50 dark:placeholder:text-red-200/45'
 
   return (
     <NativeModal
@@ -52,7 +52,7 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
         <div>
           <label
             htmlFor="reg-fullname"
-            className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+            className="block text-xs font-bold text-slate-700 dark:text-red-100"
           >
             Nama Penuh *
           </label>
@@ -72,7 +72,7 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
           <div>
             <label
               htmlFor="reg-category"
-              className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+              className="block text-xs font-bold text-slate-700 dark:text-red-100"
             >
               Kategori Ahli
             </label>
@@ -91,7 +91,7 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
           <div>
             <label
               htmlFor="reg-bengkung"
-              className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+              className="block text-xs font-bold text-slate-700 dark:text-red-100"
             >
               Tahap Bengkung Permulaan
             </label>
@@ -112,7 +112,7 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
           <div>
             <label
               htmlFor="reg-guardian"
-              className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+              className="block text-xs font-bold text-slate-700 dark:text-red-100"
             >
               Nama Ibu Bapa / Waris (Pilihan)
             </label>
@@ -131,7 +131,7 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
           <div>
             <label
               htmlFor="reg-phone"
-              className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+              className="block text-xs font-bold text-slate-700 dark:text-red-100"
             >
               No. WhatsApp (Format 601...) *
             </label>
@@ -150,7 +150,7 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
             <div>
               <label
                 htmlFor="reg-fee"
-                className="block text-xs font-bold text-slate-700 dark:text-rose-100"
+                className="block text-xs font-bold text-slate-700 dark:text-red-100"
               >
                 Yuran Bulanan (RM)
               </label>
@@ -167,7 +167,7 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
           )}
         </div>
 
-        <div className="flex items-center justify-end gap-2 border-t border-rose-100/80 pt-4 dark:border-[#2F252A]">
+        <div className="flex items-center justify-end gap-2 border-t border-red-100/80 pt-4 dark:border-[#2F252A]">
           <ActionButton
             type="button"
             variant="outline"

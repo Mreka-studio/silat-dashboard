@@ -37,7 +37,7 @@ export function QuickCheckInModal({ controller }: { controller: DashboardControl
             ]}
           />
 
-          <span className="rounded-full bg-rose-50 px-3 py-1 text-xs font-bold text-rose-800 dark:bg-rose-500/15 dark:text-rose-200">
+          <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-bold text-red-800 dark:bg-red-500/15 dark:text-red-200">
             {metrics.checkedInCount} / {metrics.totalActive} Hadir
           </span>
         </div>
@@ -45,14 +45,14 @@ export function QuickCheckInModal({ controller }: { controller: DashboardControl
         {attendance.mode === 'roll_call' ? (
           <div className="space-y-3">
             <div className="relative">
-              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-rose-200/50" />
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-red-200/50" />
               <input
                 type="search"
                 autoFocus
                 value={attendance.rollSearch}
                 onChange={(e) => attendance.setRollSearch(e.target.value)}
                 placeholder="Cari nama pesilat atau kod ahli..."
-                className="h-11 w-full rounded-xl border border-rose-200/70 bg-[#F8F9FA] pr-4 pl-10 text-sm text-slate-900 focus:border-[#D95D6D] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-50 dark:placeholder:text-rose-100/50"
+                className="h-11 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] pr-4 pl-10 text-sm text-slate-900 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-50 dark:placeholder:text-red-100/50"
               />
             </div>
 
@@ -65,17 +65,17 @@ export function QuickCheckInModal({ controller }: { controller: DashboardControl
                   className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border p-3.5 text-left transition ${
                     member.checkedInTonight
                       ? 'border-emerald-200 bg-emerald-50/70 dark:border-emerald-800/60 dark:bg-emerald-950/35'
-                      : 'border-rose-100 bg-white hover:border-rose-300 hover:bg-rose-50/40 dark:border-[#4A4250] dark:bg-[#332E37] dark:hover:border-rose-400/50'
+                      : 'border-red-100 bg-white hover:border-red-300 hover:bg-red-50/40 dark:border-[#4A4250] dark:bg-[#332E37] dark:hover:border-red-400/50'
                   }`}
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="truncate text-sm font-bold text-slate-900 dark:text-rose-50">
+                      <span className="truncate text-sm font-bold text-slate-900 dark:text-red-50">
                         {member.fullName}
                       </span>
                       <BengkungBadge level={member.bengkung} />
                     </div>
-                    <p className="mt-0.5 text-xs text-slate-500 dark:text-rose-200/60">
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-red-200/60">
                       {member.memberCode}
                       {member.checkedInTonight && member.lastCheckInTime
                         ? ` · Direkod pada ${member.lastCheckInTime}`
@@ -87,7 +87,7 @@ export function QuickCheckInModal({ controller }: { controller: DashboardControl
                     className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold ${
                       member.checkedInTonight
                         ? 'bg-emerald-600 text-white'
-                        : 'bg-rose-50 text-rose-800 dark:bg-rose-500/20 dark:text-rose-200'
+                        : 'bg-red-50 text-red-800 dark:bg-red-500/20 dark:text-red-200'
                     }`}
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" />
@@ -100,14 +100,14 @@ export function QuickCheckInModal({ controller }: { controller: DashboardControl
         ) : (
           <div className="space-y-4">
             {/* Simulated Camera / QR Scanner Frame */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#6E222E] via-[#8E3140] to-[#C84B5C] p-6 text-center text-white">
-              <div className="mx-auto flex h-36 w-36 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-rose-200/70 bg-white/10">
-                <ScanLine className="h-12 w-12 animate-pulse text-rose-100" />
-                <span className="mt-2 text-[11px] font-semibold text-rose-50">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#7F1D1D] via-[#991B1B] to-[#B91C1C] p-6 text-center text-white">
+              <div className="mx-auto flex h-36 w-36 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-red-200/70 bg-white/10">
+                <ScanLine className="h-12 w-12 animate-pulse text-red-100" />
+                <span className="mt-2 text-[11px] font-semibold text-red-50">
                   Sedia Mengimbas QR
                 </span>
               </div>
-              <p className="mt-3 text-xs text-rose-50/90">
+              <p className="mt-3 text-xs text-red-50/90">
                 Halakan kamera ke <strong>Kad Ahli Digital</strong> pesilat atau masukkan kod ahli di bawah.
               </p>
               <div className="mt-4 flex justify-center">
@@ -135,7 +135,7 @@ export function QuickCheckInModal({ controller }: { controller: DashboardControl
                 onChange={(e) => attendance.setQrInput(e.target.value)}
                 placeholder="Masukkan kod ahli cth: SPGS-26-103"
                 aria-label="Kod Ahli Digital"
-                className="h-10 min-w-0 flex-1 rounded-xl border border-rose-200/80 bg-[#F8F9FA] px-4 text-sm uppercase text-slate-900 focus:border-[#D95D6D] focus:bg-white focus:outline-none dark:border-[#3A2E33] dark:bg-[#261F23] dark:text-rose-50"
+                className="h-10 min-w-0 flex-1 rounded-xl border border-red-200/80 bg-[#F8F9FA] px-4 text-sm uppercase text-slate-900 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#3A2E33] dark:bg-[#261F23] dark:text-red-50"
               />
               <ActionButton
                 type="submit"
@@ -154,7 +154,7 @@ export function QuickCheckInModal({ controller }: { controller: DashboardControl
                     ? 'border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200'
                     : attendance.lastScanned.status === 'already'
                       ? 'border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-800/60 dark:bg-sky-950/40 dark:text-sky-200'
-                      : 'border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-800/60 dark:bg-rose-950/40 dark:text-rose-200'
+                      : 'border-red-200 bg-red-50 text-red-900 dark:border-red-800/60 dark:bg-red-950/40 dark:text-red-200'
                 }`}
               >
                 {attendance.lastScanned.message}
