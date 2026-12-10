@@ -37,7 +37,7 @@ export function TonightsSessionHero({ controller }: { controller: DashboardContr
   return (
     <section aria-label="Sesi Malam Ini dan Ringkasan Operasi" className="space-y-4">
       {/* Above-the-fold Red Pastel Hero Card */}
-      <div className="relative overflow-hidden rounded-3xl border border-rose-300/40 bg-gradient-to-br from-[#C84B5C] via-[#D86675] to-[#E58A96] p-6 text-white shadow-[0_18px_42px_rgba(200,75,92,0.2)] sm:p-8 dark:border-rose-400/20 dark:from-[#6E222E] dark:via-[#8A2E3C] dark:to-[#A64251]">
+      <div className="relative overflow-hidden rounded-3xl border border-rose-300/40 bg-gradient-to-br from-[#C84B5C] via-[#D86675] to-[#E58A96] p-4 text-white shadow-[0_18px_42px_rgba(200,75,92,0.2)] sm:p-8 dark:border-rose-400/20 dark:from-[#6E222E] dark:via-[#8A2E3C] dark:to-[#A64251]">
         {/* Soft pastel light highlights */}
         <div
           aria-hidden="true"
@@ -93,10 +93,11 @@ export function TonightsSessionHero({ controller }: { controller: DashboardContr
             </div>
 
             {/* Primary CTA Hierarchy: 1. Rekod Kehadiran, 2. Susulan Yuran Tertunggak, 3. Daftar Pesilat Baharu */}
-            <div className="flex flex-wrap items-center gap-2.5 pt-2">
+            <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5">
               <ActionButton
                 variant="heroPrimary"
                 size="lg"
+                className="w-full sm:w-auto"
                 icon={<QrCode className="h-4 w-4" />}
                 onClick={() => setIsCheckInOpen(true)}
               >
@@ -106,6 +107,7 @@ export function TonightsSessionHero({ controller }: { controller: DashboardContr
               <ActionButton
                 variant="heroGhost"
                 size="lg"
+                className="w-full sm:w-auto"
                 icon={<Wallet className="h-4 w-4" />}
                 onClick={handleFocusPendingFees}
               >
@@ -115,6 +117,7 @@ export function TonightsSessionHero({ controller }: { controller: DashboardContr
               <ActionButton
                 variant="heroGhost"
                 size="lg"
+                className="w-full sm:w-auto"
                 icon={<UserPlus className="h-4 w-4" />}
                 onClick={() => setIsRegisterOpen(true)}
               >

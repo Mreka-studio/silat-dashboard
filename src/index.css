@@ -20,6 +20,7 @@
     font-family: var(--font-sans);
     background-color: var(--canvas-bg);
     color: #181316;
+    overflow-x: clip;
     transition: background-color 180ms ease, color 180ms ease;
   }
 

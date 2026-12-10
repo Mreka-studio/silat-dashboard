@@ -30,7 +30,7 @@ export function AppShell({ controller, children }: AppShellProps) {
 
   return (
     <div
-      className={`flex min-h-screen flex-col bg-[#F8F9FA] text-slate-900 transition-colors dark:bg-[#1C191E] dark:text-rose-50 ${
+      className={`flex min-h-screen w-full flex-col overflow-x-clip bg-[#F8F9FA] text-slate-900 transition-colors dark:bg-[#1C191E] dark:text-rose-50 ${
         isSingleViewport ? 'lg:h-dvh lg:overflow-hidden' : ''
       }`}
     >
@@ -44,12 +44,12 @@ export function AppShell({ controller, children }: AppShellProps) {
       <header className="sticky top-0 z-30 w-full border-b border-rose-200/60 bg-white/95 backdrop-blur-md dark:border-[#3E3743] dark:bg-[#28242B]/95">
         <div className="mx-auto max-w-7xl px-4 py-2.5 sm:px-6 lg:px-8 lg:py-3">
           {/* Desktop: Balanced 3-Zone Header (Brand | Center Actions | Right Utilities) */}
-          <div className="flex items-center justify-between gap-4">
-            {/* Left Zone: Brand Identity */}
+          <div className="flex w-full items-center justify-between gap-2 sm:gap-4">
+            {/* Left Zone: Brand Identity (shrinkable on narrow phones) */}
             <button
               type="button"
               onClick={() => (portal === 'admin' ? handleOpenAdminHome() : navigateToPortal('parent'))}
-              className="flex min-w-0 shrink-0 cursor-pointer items-center gap-2.5 text-left transition hover:opacity-90 sm:gap-3"
+              className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-left transition hover:opacity-90 sm:gap-3 lg:flex-initial"
             >
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#D95D6D] to-[#B63D4E] text-white shadow-sm sm:h-10 sm:w-10 sm:rounded-2xl">
                 <Shield className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -147,11 +147,11 @@ export function AppShell({ controller, children }: AppShellProps) {
 
           {/* Mobile / Tablet Admin Quick Action Bar (clean 3-column strip, zero awkward wrapping) */}
           {portal === 'admin' && (
-            <div className="mt-2.5 grid grid-cols-3 gap-2 border-t border-rose-100/80 pt-2.5 lg:hidden dark:border-[#3E3743]">
+            <div className="mt-2.5 grid grid-cols-3 gap-1.5 border-t border-rose-100/80 pt-2.5 sm:gap-2 lg:hidden dark:border-[#3E3743]">
               <ActionButton
                 variant={adminPage === 'utama' ? 'primary' : 'soft'}
                 size="sm"
-                className="w-full"
+                className="w-full px-2"
                 icon={<QrCode className="h-3.5 w-3.5" />}
                 onClick={() => setIsCheckInOpen(true)}
               >
@@ -161,7 +161,7 @@ export function AppShell({ controller, children }: AppShellProps) {
               <ActionButton
                 variant={adminPage === 'yuran' ? 'primary' : 'soft'}
                 size="sm"
-                className="w-full"
+                className="w-full px-2"
                 icon={<Wallet className="h-3.5 w-3.5" />}
                 onClick={adminPage === 'yuran' ? handleOpenAdminHome : handleFocusPendingFees}
                 aria-current={adminPage === 'yuran' ? 'page' : undefined}
@@ -172,7 +172,7 @@ export function AppShell({ controller, children }: AppShellProps) {
               <ActionButton
                 variant="outline"
                 size="sm"
-                className="w-full"
+                className="w-full px-2"
                 icon={<UserPlus className="h-3.5 w-3.5" />}
                 onClick={() => setIsRegisterOpen(true)}
               >
