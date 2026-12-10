@@ -128,8 +128,8 @@ export function PesilatParentView({ controller }: { controller: DashboardControl
               <div className="flex flex-col gap-2 sm:flex-row">
                 <ActionButton
                   variant="heroPrimary"
-                  size="sm"
-                  className="h-9 w-full flex-1 text-xs sm:w-auto"
+                  size="md"
+                  className="h-10 w-full text-xs sm:h-9 sm:w-auto sm:flex-1"
                   icon={<CheckCircle2 className="h-3.5 w-3.5" />}
                   onClick={() => handleToggleCheckIn(activeParentPesilat.id)}
                 >
@@ -139,8 +139,8 @@ export function PesilatParentView({ controller }: { controller: DashboardControl
                 </ActionButton>
                 <ActionButton
                   variant="heroGhost"
-                  size="sm"
-                  className="h-9 w-full text-xs sm:w-auto"
+                  size="md"
+                  className="h-10 w-full text-xs sm:h-9 sm:w-auto"
                   icon={<CreditCard className="h-3.5 w-3.5" />}
                   onClick={() => setActiveDigitalIdMember(activeParentPesilat)}
                 >
