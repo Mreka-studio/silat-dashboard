@@ -4,7 +4,7 @@ import type { DashboardController } from '@/controllers/useDashboardController'
 import { formatMalayDateLabel, resolveAnnouncementDate } from '@/models/eventDateModel'
 import type { Announcement } from '@/models/types'
 import { NativeModal } from '@/views/components/NativeModal'
-import { ActionButton } from '@/views/components/UiControls'
+import { ActionButton, StyledSelect } from '@/views/components/UiControls'
 
 const EVENT_TYPES: Announcement['type'][] = [
   'Ujian Bengkung',
@@ -113,18 +113,13 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
           >
             Kategori Acara
           </label>
-          <select
+          <StyledSelect<Announcement['type']>
             id="ev-type"
             value={type}
-            onChange={(e) => setType(e.target.value as Announcement['type'])}
-            className={inputClass}
-          >
-            {EVENT_TYPES.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
+            onChange={setType}
+            className="mt-1.5"
+            options={EVENT_TYPES.map((t) => ({ value: t, label: t }))}
+          />
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">

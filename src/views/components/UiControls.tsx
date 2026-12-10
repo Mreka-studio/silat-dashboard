@@ -1,4 +1,5 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react'
+import { Check, ChevronDown } from 'lucide-react'
 
 export type ButtonVariant = 'primary' | 'soft' | 'outline' | 'dark' | 'heroPrimary' | 'heroGhost'
 export type ButtonSize = 'sm' | 'md' | 'lg'
@@ -98,6 +99,117 @@ export function SegmentedTabs<T extends string>({
           </button>
         )
       })}
+    </div>
+  )
+}
+
+export interface SelectOption<T extends string> {
+  value: T
+  label: string
+}
+
+interface StyledSelectProps<T extends string> {
+  id?: string
+  value: T
+  onChange: (value: T) => void
+  options: SelectOption<T>[]
+  size?: 'sm' | 'md'
+  className?: string
+  ariaLabel?: string
+}
+
+export function StyledSelect<T extends string>({
+  id,
+  value,
+  onChange,
+  options,
+  size = 'md',
+  className = '',
+  ariaLabel,
+}: StyledSelectProps<T>) {
+  const [open, setOpen] = useState(false)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const listboxId = useId()
+
+  const selectedOption = options.find((opt) => opt.value === value) ?? options[0]
+
+  useEffect(() => {
+    if (!open) return
+    const handlePointerDown = (e: PointerEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false)
+      }
+    }
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation()
+        setOpen(false)
+      }
+    }
+    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [open])
+
+  return (
+    <div ref={containerRef} className={`relative ${className}`}>
+      <button
+        id={id}
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listboxId}
+        aria-label={ariaLabel}
+        onClick={() => setOpen((prev) => !prev)}
+        className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-rose-200/80 bg-[#F8F9FA] text-left font-medium text-slate-900 transition hover:border-rose-300 hover:bg-white focus-visible:border-[#D95D6D] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#D95D6D]/40 dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-50 dark:hover:border-rose-400/50 dark:hover:bg-[#3A3440] ${
+          size === 'sm' ? 'h-9 px-3 text-xs' : 'h-10 px-3.5 text-sm'
+        } ${open ? 'border-[#D95D6D] bg-white ring-2 ring-[#D95D6D]/15 dark:border-rose-400' : ''}`}
+      >
+        <span className="truncate">{selectedOption?.label}</span>
+        <ChevronDown
+          className={`h-4 w-4 shrink-0 text-rose-500 transition-transform duration-150 dark:text-rose-300 ${
+            open ? 'rotate-180' : ''
+          }`}
+        />
+      </button>
+
+      {open && (
+        <ul
+          id={listboxId}
+          role="listbox"
+          className="absolute right-0 left-0 z-50 mt-1.5 max-h-60 overflow-y-auto rounded-2xl border border-rose-200/80 bg-white p-1.5 shadow-[0_14px_36px_rgba(24,15,19,0.14)] dark:border-[#4A4250] dark:bg-[#28242B] dark:shadow-[0_14px_36px_rgba(0,0,0,0.45)]"
+        >
+          {options.map((opt) => {
+            const isSelected = opt.value === value
+            return (
+              <li key={opt.value} role="option" aria-selected={isSelected}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onChange(opt.value)
+                    setOpen(false)
+                  }}
+                  className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2 text-left transition ${
+                    size === 'sm' ? 'text-xs' : 'text-sm'
+                  } ${
+                    isSelected
+                      ? 'bg-rose-50 font-bold text-[#9F2B3B] dark:bg-rose-500/20 dark:text-rose-100'
+                      : 'font-medium text-slate-700 hover:bg-rose-50/60 hover:text-slate-900 dark:text-rose-100/85 dark:hover:bg-[#332E37] dark:hover:text-white'
+                  }`}
+                >
+                  <span className="truncate">{opt.label}</span>
+                  {isSelected && (
+                    <Check className="h-4 w-4 shrink-0 text-[#D95D6D] dark:text-rose-300" />
+                  )}
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
     </div>
   )
 }

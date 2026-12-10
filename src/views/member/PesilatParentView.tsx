@@ -14,7 +14,7 @@ import { BENGKUNG_ORDER, BENGKUNG_SPECS, computeGradingReadiness } from '@/model
 import type { BengkungLevel } from '@/models/types'
 import { BengkungBadge, FeeStatusBadge } from '@/views/components/BengkungBadge'
 import { QrCodeSvg } from '@/views/components/QrCodeSvg'
-import { ActionButton } from '@/views/components/UiControls'
+import { ActionButton, StyledSelect } from '@/views/components/UiControls'
 
 const BENGKUNG_SYLLABUS: Record<BengkungLevel, string[]> = {
   Putih: ['Bunga Sembah', 'Langkah Asas & Kekuda', 'Tangkisan & Elakan'],
@@ -61,18 +61,17 @@ export function PesilatParentView({ controller }: { controller: DashboardControl
           >
             Profil:
           </label>
-          <select
+          <StyledSelect<string>
             id="parent-pesilat-select"
+            size="sm"
             value={selectedParentPesilatId}
-            onChange={(e) => setSelectedParentPesilatId(e.target.value)}
-            className="h-9 min-w-0 flex-1 rounded-xl border border-rose-200/80 bg-rose-50/60 px-2.5 text-xs font-semibold text-slate-800 focus:border-[#D95D6D] focus:bg-white focus:outline-none sm:h-8 sm:flex-initial dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-100"
-          >
-            {pesilatOnlyList.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.fullName} ({p.bengkung} · {p.feeStatus})
-              </option>
-            ))}
-          </select>
+            onChange={setSelectedParentPesilatId}
+            className="min-w-0 flex-1 sm:w-64 sm:flex-initial"
+            options={pesilatOnlyList.map((p) => ({
+              value: p.id,
+              label: `${p.fullName} (${p.bengkung} · ${p.feeStatus})`,
+            }))}
+          />
         </div>
       </div>
 

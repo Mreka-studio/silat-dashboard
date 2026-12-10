@@ -4,7 +4,7 @@ import type { DashboardController } from '@/controllers/useDashboardController'
 import { BENGKUNG_ORDER } from '@/models/bengkungModel'
 import type { BengkungLevel, MemberCategory } from '@/models/types'
 import { NativeModal } from '@/views/components/NativeModal'
-import { ActionButton } from '@/views/components/UiControls'
+import { ActionButton, StyledSelect } from '@/views/components/UiControls'
 
 export function RegisterPesilatModal({ controller }: { controller: DashboardController }) {
   const { meta, isRegisterOpen, setIsRegisterOpen, handleRegisterPesilat } = controller
@@ -76,15 +76,16 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
             >
               Kategori Ahli
             </label>
-            <select
+            <StyledSelect<MemberCategory>
               id="reg-category"
               value={category}
-              onChange={(e) => setCategory(e.target.value as MemberCategory)}
-              className={inputClass}
-            >
-              <option value="Pesilat">Pesilat</option>
-              <option value="Jurulatih">Jurulatih</option>
-            </select>
+              onChange={setCategory}
+              className="mt-1.5"
+              options={[
+                { value: 'Pesilat', label: 'Pesilat' },
+                { value: 'Jurulatih', label: 'Jurulatih' },
+              ]}
+            />
           </div>
 
           <div>
@@ -94,18 +95,16 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
             >
               Tahap Bengkung Permulaan
             </label>
-            <select
+            <StyledSelect<BengkungLevel>
               id="reg-bengkung"
               value={bengkung}
-              onChange={(e) => setBengkung(e.target.value as BengkungLevel)}
-              className={inputClass}
-            >
-              {BENGKUNG_ORDER.map((level) => (
-                <option key={level} value={level}>
-                  Bengkung {level}
-                </option>
-              ))}
-            </select>
+              onChange={setBengkung}
+              className="mt-1.5"
+              options={BENGKUNG_ORDER.map((level) => ({
+                value: level,
+                label: `Bengkung ${level}`,
+              }))}
+            />
           </div>
         </div>
 

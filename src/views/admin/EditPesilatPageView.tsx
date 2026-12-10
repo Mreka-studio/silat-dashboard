@@ -5,7 +5,7 @@ import { BENGKUNG_ORDER, computeGradingReadiness } from '@/models/bengkungModel'
 import type { BengkungLevel, FeeStatus, MemberCategory } from '@/models/types'
 import { BengkungBadge, FeeStatusBadge } from '@/views/components/BengkungBadge'
 import { QrCodeSvg } from '@/views/components/QrCodeSvg'
-import { ActionButton } from '@/views/components/UiControls'
+import { ActionButton, StyledSelect } from '@/views/components/UiControls'
 
 export function EditPesilatPageView({ controller }: { controller: DashboardController }) {
   const {
@@ -178,15 +178,16 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
                 >
                   Kategori Ahli
                 </label>
-                <select
+                <StyledSelect<MemberCategory>
                   id="edit-category"
                   value={category}
-                  onChange={(e) => setCategory(e.target.value as MemberCategory)}
-                  className={inputClass}
-                >
-                  <option value="Pesilat">Pesilat</option>
-                  <option value="Jurulatih">Jurulatih</option>
-                </select>
+                  onChange={setCategory}
+                  className="mt-1.5"
+                  options={[
+                    { value: 'Pesilat', label: 'Pesilat' },
+                    { value: 'Jurulatih', label: 'Jurulatih' },
+                  ]}
+                />
               </div>
 
               <div>
@@ -196,15 +197,16 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
                 >
                   Status Keahlian
                 </label>
-                <select
+                <StyledSelect<'Aktif' | 'Cuti'>
                   id="edit-status"
                   value={status}
-                  onChange={(e) => setStatus(e.target.value as 'Aktif' | 'Cuti')}
-                  className={inputClass}
-                >
-                  <option value="Aktif">Aktif</option>
-                  <option value="Cuti">Cuti</option>
-                </select>
+                  onChange={setStatus}
+                  className="mt-1.5"
+                  options={[
+                    { value: 'Aktif', label: 'Aktif' },
+                    { value: 'Cuti', label: 'Cuti' },
+                  ]}
+                />
               </div>
 
               {category === 'Pesilat' && (
@@ -262,18 +264,16 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
                 >
                   Tahap Bengkung
                 </label>
-                <select
+                <StyledSelect<BengkungLevel>
                   id="edit-bengkung"
                   value={bengkung}
-                  onChange={(e) => setBengkung(e.target.value as BengkungLevel)}
-                  className={inputClass}
-                >
-                  {BENGKUNG_ORDER.map((level) => (
-                    <option key={level} value={level}>
-                      Bengkung {level}
-                    </option>
-                  ))}
-                </select>
+                  onChange={setBengkung}
+                  className="mt-1.5"
+                  options={BENGKUNG_ORDER.map((level) => ({
+                    value: level,
+                    label: `Bengkung ${level}`,
+                  }))}
+                />
               </div>
 
               <div>
@@ -347,15 +347,16 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
                   >
                     Status Yuran Semasa
                   </label>
-                  <select
+                  <StyledSelect<FeeStatus>
                     id="edit-fee-status"
                     value={feeStatus}
-                    onChange={(e) => setFeeStatus(e.target.value as FeeStatus)}
-                    className={inputClass}
-                  >
-                    <option value="Lunas">Lunas</option>
-                    <option value="Tertunggak">Tertunggak</option>
-                  </select>
+                    onChange={setFeeStatus}
+                    className="mt-1.5"
+                    options={[
+                      { value: 'Lunas', label: 'Lunas' },
+                      { value: 'Tertunggak', label: 'Tertunggak' },
+                    ]}
+                  />
                 </div>
               </div>
             </div>
