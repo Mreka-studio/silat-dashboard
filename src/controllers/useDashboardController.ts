@@ -26,8 +26,23 @@ export type FeeFilter = 'Semua' | FeeStatus
 export type PortalRoute = 'login' | 'admin' | 'parent'
 export type AdminPage = 'utama' | 'yuran' | 'edit_pesilat'
 
+const BASE_PATH = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '')
+
+function stripBase(pathname: string): string {
+  if (BASE_PATH && pathname.toLowerCase().startsWith(BASE_PATH.toLowerCase())) {
+    const rest = pathname.slice(BASE_PATH.length)
+    return rest || '/'
+  }
+  return pathname || '/'
+}
+
+function withBase(subPath: string): string {
+  const normalized = subPath.startsWith('/') ? subPath : `/${subPath}`
+  return `${BASE_PATH}${normalized}`
+}
+
 function parsePortalFromPath(pathname: string): PortalRoute {
-  const clean = pathname.replace(/\/+$/, '').toLowerCase()
+  const clean = stripBase(pathname).replace(/\/+$/, '').toLowerCase()
   if (clean.startsWith('/admin')) return 'admin'
   if (clean.startsWith('/parent')) return 'parent'
   return 'login'
@@ -54,7 +69,7 @@ export function useDashboardController() {
   })
   const [adminPage, setAdminPage] = useState<AdminPage>(() => {
     if (typeof window === 'undefined') return 'utama'
-    return window.location.pathname.startsWith('/admin/yuran') ? 'yuran' : 'utama'
+    return stripBase(window.location.pathname).startsWith('/admin/yuran') ? 'yuran' : 'utama'
   })
   const [editingPesilatId, setEditingPesilatId] = useState<string | null>(null)
   const [selectedParentPesilatId, setSelectedParentPesilatId] = useState<string>(() => {
@@ -66,14 +81,15 @@ export function useDashboardController() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return
+    const currentSubPath = stripBase(window.location.pathname)
     const targetInitial =
       !authSession
-        ? '/login'
+        ? withBase('/login')
         : portal === 'admin'
-          ? window.location.pathname.startsWith('/admin')
+          ? currentSubPath.startsWith('/admin')
             ? window.location.pathname
-            : '/admin'
-          : '/parent'
+            : withBase('/admin')
+          : withBase('/parent')
 
     if (window.location.pathname !== targetInitial) {
       window.history.replaceState(null, '', targetInitial)
@@ -88,12 +104,14 @@ export function useDashboardController() {
       const nextPortal = parsePortalFromPath(window.location.pathname)
       if (nextPortal === 'login' || nextPortal !== currentSession.role) {
         setPortal(currentSession.role)
-        window.history.replaceState(null, '', `/${currentSession.role}`)
+        window.history.replaceState(null, '', withBase(`/${currentSession.role}`))
         return
       }
       setPortal(nextPortal)
       if (nextPortal === 'admin') {
-        setAdminPage(window.location.pathname.startsWith('/admin/yuran') ? 'yuran' : 'utama')
+        setAdminPage(
+          stripBase(window.location.pathname).startsWith('/admin/yuran') ? 'yuran' : 'utama',
+        )
       }
     }
     window.addEventListener('popstate', handlePopState)
@@ -107,7 +125,7 @@ export function useDashboardController() {
       setEditingPesilatId(null)
     }
     if (typeof window !== 'undefined') {
-      const targetPath = nextPortal === 'login' ? '/login' : `/${nextPortal}`
+      const targetPath = withBase(nextPortal === 'login' ? '/login' : `/${nextPortal}`)
       if (window.location.pathname !== targetPath) {
         window.history.pushState(null, '', targetPath)
       }
@@ -326,7 +344,7 @@ export function useDashboardController() {
     setEditingPesilatId(member.id)
     setAdminPage('edit_pesilat')
     if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', `/admin/pesilat/${member.id}`)
+      window.history.pushState(null, '', withBase(`/admin/pesilat/${member.id}`))
     }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
@@ -340,7 +358,7 @@ export function useDashboardController() {
     setAdminPage('utama')
     setEditingPesilatId(null)
     if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', '/admin')
+      window.history.pushState(null, '', withBase('/admin'))
     }
     window.scrollTo({ top: 0, behavior: 'smooth' })
     return updated
@@ -354,7 +372,7 @@ export function useDashboardController() {
     setAdminPage('utama')
     setEditingPesilatId(null)
     if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', '/admin')
+      window.history.pushState(null, '', withBase('/admin'))
     }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [store.pesilatList])
@@ -363,7 +381,7 @@ export function useDashboardController() {
     setPortal('admin')
     setAdminPage('yuran')
     if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', '/admin/yuran')
+      window.history.pushState(null, '', withBase('/admin/yuran'))
     }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
@@ -373,7 +391,7 @@ export function useDashboardController() {
     setAdminPage('utama')
     setEditingPesilatId(null)
     if (typeof window !== 'undefined') {
-      window.history.pushState(null, '', '/admin')
+      window.history.pushState(null, '', withBase('/admin'))
     }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
