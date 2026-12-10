@@ -195,11 +195,11 @@ export function PesilatParentView({ controller }: { controller: DashboardControl
           </div>
 
           {/* Row 2: Next Training Session + Nearest Event Side-by-Side */}
-          <div className="grid gap-3.5 md:grid-cols-2">
-            <div className="flex flex-col justify-between rounded-3xl border border-rose-200/60 bg-white p-4 shadow-[0_1px_3px_rgba(24,15,19,0.04)] dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_18px_rgba(0,0,0,0.22)]">
-              <div className="flex items-center justify-between gap-2">
+          <div className="grid min-w-0 grid-cols-1 gap-3.5 md:grid-cols-2">
+            <div className="flex min-w-0 flex-col justify-between rounded-3xl border border-rose-200/60 bg-white p-4 shadow-[0_1px_3px_rgba(24,15,19,0.04)] dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_18px_rgba(0,0,0,0.22)]">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-bold text-rose-800 dark:bg-rose-500/15 dark:text-rose-200">
-                  <Clock className="h-3 w-3" />
+                  <Clock className="h-3 w-3 shrink-0" />
                   Sesi Latihan Seterusnya
                 </span>
                 <span className="text-[11px] font-semibold text-slate-500 dark:text-rose-200/60">
@@ -209,26 +209,26 @@ export function PesilatParentView({ controller }: { controller: DashboardControl
               <h3 className="mt-2 text-sm font-extrabold leading-snug text-slate-900 sm:text-base dark:text-rose-50">
                 {tonightsSession.timeRange} — {tonightsSession.focusTopic}
               </h3>
-              <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-rose-200/65">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#D95D6D] dark:text-rose-300" />
-                <span className="truncate">{tonightsSession.location}</span>
+              <p className="mt-1.5 flex items-start gap-1.5 text-xs font-medium text-slate-500 dark:text-rose-200/65">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D95D6D] dark:text-rose-300" />
+                <span>{tonightsSession.location}</span>
               </p>
             </div>
 
             {nearestEvent && (
-              <div className="flex flex-col justify-between rounded-3xl border border-rose-200/80 bg-rose-50/55 p-4 dark:border-[#6B3E4B] dark:bg-[#35242B]">
+              <div className="flex min-w-0 flex-col justify-between rounded-3xl border border-rose-200/80 bg-rose-50/55 p-4 dark:border-[#6B3E4B] dark:bg-[#35242B]">
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#C94C5C] dark:text-rose-300">
                     Acara Terdekat · {nearestEvent.event.type}
                   </span>
-                  <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-[#9F2B3B] dark:bg-[#28242B] dark:text-rose-200">
+                  <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-extrabold text-[#9F2B3B] dark:bg-[#28242B] dark:text-rose-200">
                     {nearestEvent.countdownLabel}
                   </span>
                 </div>
                 <p className="mt-2 text-sm font-extrabold leading-snug text-slate-900 sm:text-base dark:text-rose-50">
                   {nearestEvent.event.title}
                 </p>
-                <p className="mt-1.5 truncate text-xs font-medium text-slate-600 dark:text-rose-200/75">
+                <p className="mt-1.5 text-xs leading-relaxed font-medium text-slate-600 dark:text-rose-200/75">
                   {nearestEvent.event.dateLabel} · {nearestEvent.event.location}
                 </p>
               </div>
