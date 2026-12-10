@@ -4,7 +4,7 @@ import type { DashboardController } from '@/controllers/useDashboardController'
 import { formatMalayDateLabel, resolveAnnouncementDate } from '@/models/eventDateModel'
 import type { Announcement } from '@/models/types'
 import { NativeModal } from '@/views/components/NativeModal'
-import { ActionButton, StyledSelect } from '@/views/components/UiControls'
+import { ActionButton, StyledDatePicker, StyledSelect } from '@/views/components/UiControls'
 
 const EVENT_TYPES: Announcement['type'][] = [
   'Ujian Bengkung',
@@ -130,13 +130,11 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
             >
               Tarikh Acara *
             </label>
-            <input
+            <StyledDatePicker
               id="ev-date"
-              type="date"
-              required
               value={eventDate}
-              onChange={(e) => setEventDate(e.target.value)}
-              className={inputClass}
+              onChange={setEventDate}
+              className="mt-1.5"
             />
           </div>
 
