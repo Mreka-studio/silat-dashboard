@@ -43,29 +43,29 @@ export function PesilatParentView({ controller }: { controller: DashboardControl
   const currentBeltIndex = BENGKUNG_ORDER.indexOf(activeParentPesilat.bengkung)
 
   return (
-    <div className="flex h-full flex-col gap-3.5 lg:gap-4">
+    <div className="flex h-full min-w-0 flex-col gap-3.5 lg:gap-4">
       {/* Compact Welcome & Profile Selector Bar */}
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-rose-200/60 bg-white px-4 py-2.5 dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_16px_rgba(0,0,0,0.2)]">
-        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-          <span className="text-[11px] font-bold uppercase tracking-wide text-[#C94C5C] dark:text-rose-300">
+      <div className="flex shrink-0 flex-col gap-2.5 rounded-2xl border border-rose-200/60 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:py-2.5 dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_16px_rgba(0,0,0,0.2)]">
+        <div className="min-w-0">
+          <span className="block text-[11px] font-bold uppercase tracking-wide text-[#C94C5C] dark:text-rose-300">
             Paparan Pesilat / Ibu Bapa
           </span>
-          <span className="text-sm font-bold text-slate-900 dark:text-rose-50">
+          <span className="block truncate text-sm font-bold text-slate-900 dark:text-rose-50">
             Selamat kembali, {activeParentPesilat.guardianName ?? activeParentPesilat.fullName}
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex w-full items-center gap-2 sm:w-auto">
           <label
             htmlFor="parent-pesilat-select"
-            className="text-xs font-semibold text-slate-500 dark:text-rose-200/65"
+            className="shrink-0 text-xs font-semibold text-slate-500 dark:text-rose-200/65"
           >
-            Profil Pesilat:
+            Profil:
           </label>
           <select
             id="parent-pesilat-select"
             value={selectedParentPesilatId}
             onChange={(e) => setSelectedParentPesilatId(e.target.value)}
-            className="h-8 rounded-xl border border-rose-200/80 bg-rose-50/60 px-2.5 text-xs font-semibold text-slate-800 focus:border-[#D95D6D] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-100"
+            className="h-9 min-w-0 flex-1 rounded-xl border border-rose-200/80 bg-rose-50/60 px-2.5 text-xs font-semibold text-slate-800 focus:border-[#D95D6D] focus:bg-white focus:outline-none sm:h-8 sm:flex-initial dark:border-[#4A4250] dark:bg-[#332E37] dark:text-rose-100"
           >
             {pesilatOnlyList.map((p) => (
               <option key={p.id} value={p.id}>
@@ -76,10 +76,10 @@ export function PesilatParentView({ controller }: { controller: DashboardControl
         </div>
       </div>
 
-      {/* Main 2-Column Zero-Scroll Desktop Grid */}
-      <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[360px_minmax(0,1fr)]">
+      {/* Main 2-Column Zero-Scroll Desktop Grid (Strict grid-cols-1 min-w-0 on iPhone) */}
+      <div className="grid min-h-0 min-w-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-[360px_minmax(0,1fr)]">
         {/* Priority 1: Kad Ahli Digital (QR) ready for entrance check-in */}
-        <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-rose-300/40 bg-gradient-to-br from-[#C84B5C] via-[#D86675] to-[#E58A96] p-5 text-white shadow-[0_18px_42px_rgba(200,75,92,0.22)] dark:border-rose-400/20 dark:from-[#6E222E] dark:via-[#8A2E3C] dark:to-[#A64251]">
+        <div className="relative flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl border border-rose-300/40 bg-gradient-to-br from-[#C84B5C] via-[#D86675] to-[#E58A96] p-4 text-white shadow-[0_18px_42px_rgba(200,75,92,0.22)] sm:p-5 dark:border-rose-400/20 dark:from-[#6E222E] dark:via-[#8A2E3C] dark:to-[#A64251]">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-16 -right-12 h-52 w-52 rounded-full bg-rose-200/30 blur-3xl dark:bg-rose-300/15"
@@ -125,11 +125,11 @@ export function PesilatParentView({ controller }: { controller: DashboardControl
                 <BengkungBadge level={activeParentPesilat.bengkung} />
               </div>
 
-              <div className="flex gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row">
                 <ActionButton
                   variant="heroPrimary"
                   size="sm"
-                  className="h-9 flex-1 text-xs"
+                  className="h-9 w-full flex-1 text-xs sm:w-auto"
                   icon={<CheckCircle2 className="h-3.5 w-3.5" />}
                   onClick={() => handleToggleCheckIn(activeParentPesilat.id)}
                 >
@@ -140,7 +140,7 @@ export function PesilatParentView({ controller }: { controller: DashboardControl
                 <ActionButton
                   variant="heroGhost"
                   size="sm"
-                  className="h-9 text-xs"
+                  className="h-9 w-full text-xs sm:w-auto"
                   icon={<CreditCard className="h-3.5 w-3.5" />}
                   onClick={() => setActiveDigitalIdMember(activeParentPesilat)}
                 >
@@ -152,7 +152,7 @@ export function PesilatParentView({ controller }: { controller: DashboardControl
         </div>
 
         {/* Right Column: Compact 3-Row Stack (Fee + 2-Col Session/Event + Belt Progression) */}
-        <div className="flex min-h-0 flex-col justify-between gap-3.5">
+        <div className="flex min-h-0 min-w-0 flex-col justify-between gap-3.5">
           {/* Row 1: Current Fee Status & Inline Payment Confirmation */}
           <div className="rounded-3xl border border-rose-200/60 bg-white p-4 shadow-[0_1px_3px_rgba(24,15,19,0.04)] sm:px-5 dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_18px_rgba(0,0,0,0.22)]">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
@@ -257,7 +257,7 @@ export function PesilatParentView({ controller }: { controller: DashboardControl
             </div>
 
             {/* Belt Ladder */}
-            <div className="mt-3 grid grid-cols-4 gap-2">
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {BENGKUNG_ORDER.map((level, idx) => {
                 const spec = BENGKUNG_SPECS[level]
                 const achieved = idx <= currentBeltIndex
