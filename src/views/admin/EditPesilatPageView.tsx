@@ -1,11 +1,25 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { ArrowLeft, Award, CreditCard, Save, Trash2, UserCog } from 'lucide-react'
+import {
+  ArrowLeft,
+  Award,
+  CreditCard,
+  HeartPulse,
+  MapPin,
+  Save,
+  Trash2,
+  UserCog,
+} from 'lucide-react'
 import type { DashboardController } from '@/controllers/useDashboardController'
 import { BENGKUNG_ORDER, computeGradingReadiness } from '@/models/bengkungModel'
+import {
+  GELANGGANG_LIST,
+  getGelanggangInfo,
+  type GelanggangId,
+} from '@/models/gelanggangModel'
 import type { BengkungLevel, FeeStatus, MemberCategory } from '@/models/types'
 import { BengkungBadge, FeeStatusBadge } from '@/views/components/BengkungBadge'
 import { QrCodeSvg } from '@/views/components/QrCodeSvg'
-import { ActionButton, StyledSelect } from '@/views/components/UiControls'
+import { ActionButton, StyledDatePicker, StyledSelect } from '@/views/components/UiControls'
 
 export function EditPesilatPageView({ controller }: { controller: DashboardController }) {
   const {
@@ -17,8 +31,14 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
   } = controller
 
   const [fullName, setFullName] = useState('')
+  const [icNumber, setIcNumber] = useState('')
+  const [dateOfBirth, setDateOfBirth] = useState('2014-01-01')
+  const [gelanggang, setGelanggang] = useState<GelanggangId>('gempur_khas')
   const [guardianName, setGuardianName] = useState('')
   const [phone, setPhone] = useState('')
+  const [secondaryPhone, setSecondaryPhone] = useState('')
+  const [homeAddress, setHomeAddress] = useState('')
+  const [medicalConditions, setMedicalConditions] = useState('')
   const [category, setCategory] = useState<MemberCategory>('Pesilat')
   const [bengkung, setBengkung] = useState<BengkungLevel>('Putih')
   const [status, setStatus] = useState<'Aktif' | 'Cuti'>('Aktif')
@@ -31,8 +51,14 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
   useEffect(() => {
     if (!editingPesilat) return
     setFullName(editingPesilat.fullName)
+    setIcNumber(editingPesilat.icNumber ?? '')
+    setDateOfBirth(editingPesilat.dateOfBirth ?? '2014-01-01')
+    setGelanggang(editingPesilat.gelanggang ?? 'gempur_khas')
     setGuardianName(editingPesilat.guardianName ?? '')
     setPhone(editingPesilat.phone)
+    setSecondaryPhone(editingPesilat.secondaryPhone ?? '')
+    setHomeAddress(editingPesilat.homeAddress ?? '')
+    setMedicalConditions(editingPesilat.medicalConditions ?? 'Tiada')
     setCategory(editingPesilat.category)
     setBengkung(editingPesilat.bengkung)
     setStatus(editingPesilat.status)
@@ -56,7 +82,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
             icon={<ArrowLeft className="h-4 w-4" />}
             onClick={handleOpenAdminHome}
           >
-            Kembali ke Utama
+            Kembali ke Papan Pemuka
           </ActionButton>
         </div>
       </div>
@@ -66,6 +92,10 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
   const previewMember = {
     ...editingPesilat,
     fullName: fullName || editingPesilat.fullName,
+    icNumber,
+    dateOfBirth,
+    gelanggang,
+    medicalConditions,
     category,
     bengkung,
     status,
@@ -74,6 +104,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
     totalSessions,
   }
   const readiness = computeGradingReadiness(previewMember)
+  const gelanggangInfo = getGelanggangInfo(gelanggang)
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
@@ -81,8 +112,14 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
 
     handleUpdatePesilat(editingPesilat.id, {
       fullName,
+      icNumber,
+      dateOfBirth,
+      homeAddress,
+      medicalConditions,
+      gelanggang,
       guardianName,
       phone,
+      secondaryPhone,
       category,
       bengkung,
       status,
@@ -132,7 +169,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
             </span>
           </div>
           <p className="mt-1 text-xs text-slate-500 sm:text-sm dark:text-red-100/70">
-            Kemas kini profil, tahap bengkung, rekod sesi latihan dan maklumat waris.
+            Kemas kini profil, gelanggang, no. I/C, alamat rumah, kesihatan, dan tahap bengkung.
           </p>
         </div>
       </div>
@@ -144,17 +181,36 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
           onSubmit={handleSubmit}
           className="space-y-6 rounded-3xl border border-red-200/60 bg-white p-5 shadow-[0_1px_3px_rgba(24,15,19,0.04)] sm:p-6 dark:border-[#423A48] dark:bg-[#28242B] dark:shadow-[0_4px_20px_rgba(0,0,0,0.22)]"
         >
-          {/* Section 1: Basic Info */}
+          {/* Section 1: Basic Info & Gelanggang */}
           <div className="space-y-4">
             <div className="flex items-center gap-2 border-b border-red-100/80 pb-3 dark:border-[#3E3743]">
               <UserCog className="h-4 w-4 text-[#DC2626] dark:text-red-300" />
               <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-red-100">
-                Maklumat Asas
+                Maklumat Asas &amp; Gelanggang
               </h2>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
+                <label
+                  htmlFor="edit-gelanggang"
+                  className="block text-xs font-bold text-slate-700 dark:text-red-100"
+                >
+                  Gelanggang *
+                </label>
+                <StyledSelect<GelanggangId>
+                  id="edit-gelanggang"
+                  value={gelanggang}
+                  onChange={setGelanggang}
+                  className="mt-1.5"
+                  options={GELANGGANG_LIST.map((g) => ({
+                    value: g.id,
+                    label: g.fullLabel,
+                  }))}
+                />
+              </div>
+
+              <div>
                 <label
                   htmlFor="edit-fullname"
                   className="block text-xs font-bold text-slate-700 dark:text-red-100"
@@ -168,6 +224,38 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   className={inputClass}
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="edit-ic"
+                  className="block text-xs font-bold text-slate-700 dark:text-red-100"
+                >
+                  No. I/C Pesilat
+                </label>
+                <input
+                  id="edit-ic"
+                  type="text"
+                  value={icNumber}
+                  onChange={(e) => setIcNumber(e.target.value)}
+                  placeholder="cth: 130418-10-0823"
+                  className={inputClass}
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="edit-dob"
+                  className="block text-xs font-bold text-slate-700 dark:text-red-100"
+                >
+                  Tarikh Lahir
+                </label>
+                <StyledDatePicker
+                  id="edit-dob"
+                  value={dateOfBirth}
+                  onChange={setDateOfBirth}
+                  className="mt-1.5"
                 />
               </div>
 
@@ -233,7 +321,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
                   htmlFor="edit-phone"
                   className="block text-xs font-bold text-slate-700 dark:text-red-100"
                 >
-                  No. WhatsApp (Format 601...) *
+                  No. Telefon Utama / WhatsApp *
                 </label>
                 <input
                   id="edit-phone"
@@ -241,6 +329,57 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="edit-phone2"
+                  className="block text-xs font-bold text-slate-700 dark:text-red-100"
+                >
+                  No. Telefon Kedua (Kecemasan / Waris)
+                </label>
+                <input
+                  id="edit-phone2"
+                  type="tel"
+                  value={secondaryPhone}
+                  onChange={(e) => setSecondaryPhone(e.target.value)}
+                  placeholder="60198765432"
+                  className={inputClass}
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label
+                  htmlFor="edit-address"
+                  className="block text-xs font-bold text-slate-700 dark:text-red-100"
+                >
+                  Alamat Rumah
+                </label>
+                <textarea
+                  id="edit-address"
+                  rows={2}
+                  value={homeAddress}
+                  onChange={(e) => setHomeAddress(e.target.value)}
+                  placeholder="Alamat lengkap kediaman..."
+                  className="mt-1.5 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] p-3 text-sm text-slate-900 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-50 dark:placeholder:text-red-100/50"
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label
+                  htmlFor="edit-medical"
+                  className="block text-xs font-bold text-slate-700 dark:text-red-100"
+                >
+                  Penyakit / Alahan (Maklumat Kesihatan)
+                </label>
+                <input
+                  id="edit-medical"
+                  type="text"
+                  value={medicalConditions}
+                  onChange={(e) => setMedicalConditions(e.target.value)}
+                  placeholder="cth: Tiada / Asma ringan (bawa inhaler)"
                   className={inputClass}
                 />
               </div>
@@ -421,8 +560,28 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
               {previewMember.fullName}
             </h3>
             <p className="font-mono text-xs text-slate-500 dark:text-red-100/65">
-              {editingPesilat.memberCode} · Sertai {editingPesilat.joinedDate}
+              {editingPesilat.memberCode}
+              {icNumber ? ` · I/C: ${icNumber}` : ''}
             </p>
+
+            {/* Gelanggang & Health Summary */}
+            <div className="mt-3 space-y-1.5 rounded-2xl border border-red-100 bg-[#FAFAFA] p-3 text-xs dark:border-[#4A4250] dark:bg-[#332E37]">
+              <div className="flex items-start gap-2 text-slate-700 dark:text-red-100">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#DC2626] dark:text-red-300" />
+                <div>
+                  <p className="font-bold">{gelanggangInfo.name}</p>
+                  <p className="text-[11px] text-slate-500 dark:text-red-100/65">
+                    {gelanggangInfo.location}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-2 border-t border-red-100/70 pt-1.5 text-slate-700 dark:border-[#423A48] dark:text-red-100">
+                <HeartPulse className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#DC2626] dark:text-red-300" />
+                <span>
+                  Kesihatan: <strong>{medicalConditions || 'Tiada'}</strong>
+                </span>
+              </div>
+            </div>
 
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <BengkungBadge level={bengkung} />

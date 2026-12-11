@@ -8,6 +8,7 @@ import {
 } from '@/models/authModel'
 import { computeGradingReadiness } from '@/models/bengkungModel'
 import { getNearestUpcomingEvent, sortAnnouncementsByDate } from '@/models/eventDateModel'
+import type { GelanggangId } from '@/models/gelanggangModel'
 import { silatRepository } from '@/models/silatRepository'
 import { notify } from '@/views/components/ToastHost'
 import type {
@@ -22,6 +23,7 @@ import type {
 } from '@/models/types'
 
 export type BeltFilter = 'Semua' | BengkungLevel
+export type GelanggangFilter = 'Semua' | GelanggangId
 export type FeeFilter = 'Semua' | FeeStatus
 export type PortalRoute = 'login' | 'admin' | 'parent'
 export type AdminPage = 'utama' | 'yuran' | 'edit_pesilat'
@@ -170,6 +172,7 @@ export function useDashboardController() {
     [navigateToPortal],
   )
   const [beltFilter, setBeltFilter] = useState<BeltFilter>('Semua')
+  const [gelanggangFilter, setGelanggangFilter] = useState<GelanggangFilter>('Semua')
   const [feeFilter, setFeeFilter] = useState<FeeFilter>('Semua')
   const [searchQuery, setSearchQuery] = useState<string>('')
 
@@ -221,14 +224,16 @@ export function useDashboardController() {
     const q = searchQuery.trim().toLowerCase()
     return store.pesilatList.filter((member) => {
       if (beltFilter !== 'Semua' && member.bengkung !== beltFilter) return false
+      if (gelanggangFilter !== 'Semua' && member.gelanggang !== gelanggangFilter) return false
       if (!q) return true
       return (
         member.fullName.toLowerCase().includes(q) ||
         member.memberCode.toLowerCase().includes(q) ||
+        (member.icNumber?.toLowerCase().includes(q) ?? false) ||
         (member.guardianName?.toLowerCase().includes(q) ?? false)
       )
     })
-  }, [store.pesilatList, beltFilter, searchQuery])
+  }, [store.pesilatList, beltFilter, gelanggangFilter, searchQuery])
 
   const pesilatOnlyList = useMemo(
     () => store.pesilatList.filter((m) => m.category === 'Pesilat'),
@@ -442,6 +447,8 @@ export function useDashboardController() {
     setSelectedParentPesilatId,
     beltFilter,
     setBeltFilter,
+    gelanggangFilter,
+    setGelanggangFilter,
     feeFilter,
     setFeeFilter,
     searchQuery,

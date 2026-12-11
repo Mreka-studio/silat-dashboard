@@ -2,20 +2,29 @@ import {
   Award,
   CheckCircle2,
   CreditCard,
+  HeartPulse,
+  MapPin,
   Pencil,
   Search,
   Users,
 } from 'lucide-react'
-import type { BeltFilter, DashboardController } from '@/controllers/useDashboardController'
+import type {
+  BeltFilter,
+  DashboardController,
+  GelanggangFilter,
+} from '@/controllers/useDashboardController'
 import { computeGradingReadiness } from '@/models/bengkungModel'
+import { GELANGGANG_LIST, getGelanggangInfo } from '@/models/gelanggangModel'
 import { BengkungBadge } from '@/views/components/BengkungBadge'
-import { ActionButton, SegmentedTabs } from '@/views/components/UiControls'
+import { ActionButton, SegmentedTabs, StyledSelect } from '@/views/components/UiControls'
 
 export function MemberRosterSection({ controller }: { controller: DashboardController }) {
   const {
     filteredRoster,
     beltFilter,
     setBeltFilter,
+    gelanggangFilter,
+    setGelanggangFilter,
     searchQuery,
     setSearchQuery,
     handleToggleCheckIn,
@@ -54,26 +63,43 @@ export function MemberRosterSection({ controller }: { controller: DashboardContr
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari nama pesilat, kod atau waris..."
-              aria-label="Cari nama pesilat, kod atau waris"
+              placeholder="Cari nama, kod ahli, no. I/C atau waris..."
+              aria-label="Cari nama, kod ahli, no. I/C atau waris"
               className="h-10 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-50 dark:placeholder:text-red-100/50 dark:focus:border-red-400 dark:focus:bg-[#28242B]"
             />
           </div>
         </div>
 
-        {/* Belt Filter Row */}
-        <div className="overflow-x-auto pb-1">
-          <SegmentedTabs<BeltFilter>
-            ariaLabel="Tapis mengikut tahap bengkung"
+        {/* Belt Filter & Gelanggang Filter Row */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="overflow-x-auto pb-1">
+            <SegmentedTabs<BeltFilter>
+              ariaLabel="Tapis mengikut tahap bengkung"
+              size="sm"
+              value={beltFilter}
+              onChange={setBeltFilter}
+              options={[
+                { value: 'Semua', label: 'Semua' },
+                { value: 'Putih', label: 'Putih' },
+                { value: 'Hijau', label: 'Hijau' },
+                { value: 'Merah', label: 'Merah' },
+                { value: 'Hitam', label: 'Hitam' },
+              ]}
+            />
+          </div>
+
+          <StyledSelect<GelanggangFilter>
+            ariaLabel="Tapis mengikut gelanggang"
             size="sm"
-            value={beltFilter}
-            onChange={setBeltFilter}
+            value={gelanggangFilter}
+            onChange={setGelanggangFilter}
+            className="w-full sm:w-64"
             options={[
-              { value: 'Semua', label: 'Semua' },
-              { value: 'Putih', label: 'Putih' },
-              { value: 'Hijau', label: 'Hijau' },
-              { value: 'Merah', label: 'Merah' },
-              { value: 'Hitam', label: 'Hitam' },
+              { value: 'Semua', label: 'Semua Gelanggang (2)' },
+              ...GELANGGANG_LIST.map((g) => ({
+                value: g.id,
+                label: g.shortName,
+              })),
             ]}
           />
         </div>
@@ -123,6 +149,10 @@ export function MemberRosterSection({ controller }: { controller: DashboardContr
             ) : (
               filteredRoster.map((member) => {
                 const readiness = computeGradingReadiness(member)
+                const gelanggangInfo = getGelanggangInfo(member.gelanggang)
+                const hasMedicalNote =
+                  Boolean(member.medicalConditions) &&
+                  member.medicalConditions!.trim().toLowerCase() !== 'tiada'
                 return (
                   <tr
                     key={member.id}
@@ -148,7 +178,7 @@ export function MemberRosterSection({ controller }: { controller: DashboardContr
                             .toUpperCase()}
                         </div>
                         <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
+                          <div className="flex flex-wrap items-center gap-1.5">
                             <span className="truncate font-bold text-slate-900 dark:text-red-50">
                               {member.fullName}
                             </span>
@@ -157,10 +187,23 @@ export function MemberRosterSection({ controller }: { controller: DashboardContr
                                 Jurulatih
                               </span>
                             )}
+                            {hasMedicalNote && (
+                              <span
+                                title={`Kesihatan: ${member.medicalConditions}`}
+                                className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 border border-amber-200 dark:bg-amber-500/15 dark:text-amber-200 dark:border-amber-400/30"
+                              >
+                                <HeartPulse className="h-2.5 w-2.5" />
+                                Kesihatan
+                              </span>
+                            )}
                           </div>
                           <p className="text-xs text-slate-500 dark:text-red-200/60">
                             {member.memberCode}
-                            {member.guardianName ? ` · Waris: ${member.guardianName}` : ''}
+                            {member.icNumber ? ` · I/C: ${member.icNumber}` : ''}
+                          </p>
+                          <p className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-red-200/65">
+                            <MapPin className="h-3 w-3 shrink-0 text-[#DC2626] dark:text-red-300" />
+                            <span className="truncate">{gelanggangInfo.shortName}</span>
                           </p>
                         </div>
                       </div>

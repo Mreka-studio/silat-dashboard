@@ -68,9 +68,6 @@ export function AppShell({ controller, children }: AppShellProps) {
                     </span>
                   )}
                 </div>
-                <p className="truncate text-[11px] font-medium text-slate-500 sm:text-xs dark:text-red-200/65">
-                  {meta.branchName} · {meta.currentMonthLabel}
-                </p>
               </div>
             </button>
 

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import clubLogo from '@/assets/club-logo.png'
 import silatLoginImg from '@/assets/silat_login.gif'
+import silatLoginDarkImg from '@/assets/silat_login_dark.gif'
 import type { DashboardController } from '@/controllers/useDashboardController'
 import { DUMMY_CREDENTIALS, type AuthPortalRole } from '@/models/authModel'
 import { ActionButton, SegmentedTabs } from '@/views/components/UiControls'
@@ -25,6 +26,8 @@ export function LoginPageView({ controller }: { controller: DashboardController 
   const [password, setPassword] = useState('admin123')
   const [showPassword, setShowPassword] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+
+  const activeLoginGif = isDark ? silatLoginDarkImg : silatLoginImg
 
   const handleRoleTabChange = (nextRole: AuthPortalRole) => {
     setSelectedRole(nextRole)
@@ -46,7 +49,7 @@ export function LoginPageView({ controller }: { controller: DashboardController 
   }
 
   return (
-    <div className="relative flex min-h-screen flex-col justify-between bg-white text-slate-900 transition-colors lg:h-dvh lg:overflow-hidden dark:bg-[#1C191E] dark:text-red-50">
+    <div className="relative flex min-h-screen flex-col justify-between bg-white text-slate-900 transition-colors lg:h-dvh lg:overflow-hidden dark:bg-[#1F1D24] dark:text-red-50">
       {/* Full-Width Consistent Top Bar */}
       <header className="w-full shrink-0 border-b border-red-200/60 bg-white/95 backdrop-blur-md dark:border-[#3E3743] dark:bg-[#28242B]/95">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8 lg:py-3">
@@ -60,9 +63,6 @@ export function LoginPageView({ controller }: { controller: DashboardController 
               <span className="block truncate text-sm font-extrabold tracking-tight text-slate-900 sm:text-base dark:text-white">
                 {meta.name}
               </span>
-              <p className="truncate text-[11px] font-medium text-slate-500 sm:text-xs dark:text-red-100/65">
-                {meta.branchName}
-              </p>
             </div>
           </div>
 
@@ -90,7 +90,7 @@ export function LoginPageView({ controller }: { controller: DashboardController 
 
       {/* Main Split Showcase (Desktop) / Compact Mobile-First Login */}
       <main className="mx-auto flex w-full max-w-5xl min-h-0 flex-1 items-start justify-center px-4 py-4 sm:px-6 lg:items-center lg:py-4">
-        <div className="grid w-full max-w-md overflow-hidden bg-white lg:max-w-none lg:grid-cols-[1.05fr_1fr] lg:rounded-[28px] lg:border lg:border-red-200/70 lg:shadow-[0_18px_50px_rgba(24,15,19,0.08)] dark:bg-[#1C191E] lg:dark:border-[#423A48] lg:dark:bg-[#28242B] lg:dark:shadow-[0_18px_50px_rgba(0,0,0,0.34)]">
+        <div className="grid w-full max-w-md overflow-hidden bg-white lg:max-w-none lg:grid-cols-[1.05fr_1fr] lg:rounded-[28px] lg:border lg:border-red-200/70 lg:shadow-[0_18px_50px_rgba(24,15,19,0.08)] dark:bg-[#1F1D24] lg:dark:border-[#423A48] lg:dark:bg-[#28242B] lg:dark:shadow-[0_18px_50px_rgba(0,0,0,0.34)]">
           {/* Left Visual Showcase Panel — Desktop Only */}
           <div className="hidden flex-col justify-between gap-4 border-r border-red-100 bg-white p-6 lg:flex xl:p-7 dark:border-[#3E3743] dark:bg-[#28242B]">
             <div className="space-y-1.5">
@@ -105,10 +105,10 @@ export function LoginPageView({ controller }: { controller: DashboardController 
               </p>
             </div>
 
-            {/* Seamless White Pixel-Art Showcase */}
-            <div className="flex flex-1 items-center justify-center rounded-2xl bg-white px-3 py-2">
+            {/* Seamless Light / Dark Pixel-Art Showcase */}
+            <div className="flex flex-1 items-center justify-center overflow-hidden rounded-2xl bg-white p-0 dark:bg-[#1F1D24]">
               <img
-                src={silatLoginImg}
+                src={activeLoginGif}
                 alt="Animasi pixel art pesilat lelaki dan perempuan"
                 style={{ imageRendering: 'pixelated' }}
                 className="h-52 w-full object-contain xl:h-60"
@@ -120,12 +120,12 @@ export function LoginPageView({ controller }: { controller: DashboardController 
           <div className="flex flex-col justify-center py-2 sm:p-6 lg:p-6 xl:p-8">
             {/* Compact Mobile Animated GIF Header */}
             <div className="mb-3 flex flex-col items-center lg:hidden">
-              <div className="w-full overflow-hidden rounded-2xl bg-white px-2 py-1">
+              <div className="w-full overflow-hidden rounded-2xl bg-white p-0 dark:bg-[#1F1D24]">
                 <img
-                  src={silatLoginImg}
+                  src={activeLoginGif}
                   alt="Animasi pixel art pesilat lelaki dan perempuan"
                   style={{ imageRendering: 'pixelated' }}
-                  className="mx-auto h-32 w-full max-w-[260px] object-contain sm:h-36"
+                  className="mx-auto h-32 w-full max-w-[260px] object-contain sm:h-36 dark:[mask-image:radial-gradient(ellipse_90%_90%_at_50%_50%,black_72%,transparent_100%)]"
                 />
               </div>
               <span className="mt-2 inline-flex items-center rounded-full border border-red-200/80 bg-red-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-red-800 dark:border-red-400/30 dark:bg-red-500/20 dark:text-red-200">

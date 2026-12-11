@@ -2,16 +2,23 @@ import { useState, type FormEvent } from 'react'
 import { UserPlus } from 'lucide-react'
 import type { DashboardController } from '@/controllers/useDashboardController'
 import { BENGKUNG_ORDER } from '@/models/bengkungModel'
+import { GELANGGANG_LIST, type GelanggangId } from '@/models/gelanggangModel'
 import type { BengkungLevel, MemberCategory } from '@/models/types'
 import { NativeModal } from '@/views/components/NativeModal'
-import { ActionButton, StyledSelect } from '@/views/components/UiControls'
+import { ActionButton, StyledDatePicker, StyledSelect } from '@/views/components/UiControls'
 
 export function RegisterPesilatModal({ controller }: { controller: DashboardController }) {
   const { meta, isRegisterOpen, setIsRegisterOpen, handleRegisterPesilat } = controller
 
   const [fullName, setFullName] = useState('')
+  const [icNumber, setIcNumber] = useState('')
+  const [dateOfBirth, setDateOfBirth] = useState('2014-01-01')
+  const [gelanggang, setGelanggang] = useState<GelanggangId>('gempur_khas')
   const [guardianName, setGuardianName] = useState('')
   const [phone, setPhone] = useState('601')
+  const [secondaryPhone, setSecondaryPhone] = useState('')
+  const [homeAddress, setHomeAddress] = useState('')
+  const [medicalConditions, setMedicalConditions] = useState('')
   const [category, setCategory] = useState<MemberCategory>('Pesilat')
   const [bengkung, setBengkung] = useState<BengkungLevel>('Putih')
   const [monthlyFeeRM, setMonthlyFeeRM] = useState<number>(meta.defaultMonthlyFeeRM)
@@ -22,16 +29,28 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
 
     handleRegisterPesilat({
       fullName,
+      icNumber,
+      dateOfBirth,
+      homeAddress,
+      medicalConditions,
+      gelanggang,
       guardianName: category === 'Pesilat' ? guardianName : undefined,
       phone,
+      secondaryPhone,
       category,
       bengkung,
       monthlyFeeRM,
     })
 
     setFullName('')
+    setIcNumber('')
+    setDateOfBirth('2014-01-01')
+    setGelanggang('gempur_khas')
     setGuardianName('')
     setPhone('601')
+    setSecondaryPhone('')
+    setHomeAddress('')
+    setMedicalConditions('')
     setCategory('Pesilat')
     setBengkung('Putih')
     setMonthlyFeeRM(meta.defaultMonthlyFeeRM)
@@ -46,29 +65,86 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
       onClose={() => setIsRegisterOpen(false)}
       title="Daftar Pesilat Baharu"
       subtitle="Kad Ahli Digital & kod QR akan dijana secara automatik selepas pendaftaran."
-      maxWidthClass="max-w-lg"
+      maxWidthClass="max-w-2xl"
     >
       <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Gelanggang Selection */}
         <div>
           <label
-            htmlFor="reg-fullname"
+            htmlFor="reg-gelanggang"
             className="block text-xs font-bold text-slate-700 dark:text-red-100"
           >
-            Nama Penuh *
+            Gelanggang *
           </label>
-          <input
-            id="reg-fullname"
-            type="text"
-            required
-            autoFocus
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            placeholder="cth: Muhammad Amirul Hakim"
-            className={inputClass}
+          <StyledSelect<GelanggangId>
+            id="reg-gelanggang"
+            value={gelanggang}
+            onChange={setGelanggang}
+            className="mt-1.5"
+            options={GELANGGANG_LIST.map((g) => ({
+              value: g.id,
+              label: g.fullLabel,
+            }))}
           />
         </div>
 
+        {/* Name & IC */}
         <div className="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="reg-fullname"
+              className="block text-xs font-bold text-slate-700 dark:text-red-100"
+            >
+              Nama Penuh *
+            </label>
+            <input
+              id="reg-fullname"
+              type="text"
+              required
+              autoFocus
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              placeholder="cth: Muhammad Amirul Hakim"
+              className={inputClass}
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="reg-ic"
+              className="block text-xs font-bold text-slate-700 dark:text-red-100"
+            >
+              No. I/C Pesilat *
+            </label>
+            <input
+              id="reg-ic"
+              type="text"
+              required
+              value={icNumber}
+              onChange={(e) => setIcNumber(e.target.value)}
+              placeholder="cth: 140518-10-0823"
+              className={inputClass}
+            />
+          </div>
+        </div>
+
+        {/* DOB, Category, Bengkung */}
+        <div className="grid gap-3 sm:grid-cols-3">
+          <div>
+            <label
+              htmlFor="reg-dob"
+              className="block text-xs font-bold text-slate-700 dark:text-red-100"
+            >
+              Tarikh Lahir *
+            </label>
+            <StyledDatePicker
+              id="reg-dob"
+              value={dateOfBirth}
+              onChange={setDateOfBirth}
+              className="mt-1.5"
+            />
+          </div>
+
           <div>
             <label
               htmlFor="reg-category"
@@ -93,7 +169,7 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
               htmlFor="reg-bengkung"
               className="block text-xs font-bold text-slate-700 dark:text-red-100"
             >
-              Tahap Bengkung Permulaan
+              Bengkung Permulaan
             </label>
             <StyledSelect<BengkungLevel>
               id="reg-bengkung"
@@ -108,45 +184,26 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
           </div>
         </div>
 
+        {/* Guardian & Monthly Fee */}
         {category === 'Pesilat' && (
-          <div>
-            <label
-              htmlFor="reg-guardian"
-              className="block text-xs font-bold text-slate-700 dark:text-red-100"
-            >
-              Nama Ibu Bapa / Waris (Pilihan)
-            </label>
-            <input
-              id="reg-guardian"
-              type="text"
-              value={guardianName}
-              onChange={(e) => setGuardianName(e.target.value)}
-              placeholder="cth: Encik Azhar bin Ismail"
-              className={inputClass}
-            />
-          </div>
-        )}
+          <div className="grid gap-3 sm:grid-cols-[1fr_160px]">
+            <div>
+              <label
+                htmlFor="reg-guardian"
+                className="block text-xs font-bold text-slate-700 dark:text-red-100"
+              >
+                Nama Ibu Bapa / Waris
+              </label>
+              <input
+                id="reg-guardian"
+                type="text"
+                value={guardianName}
+                onChange={(e) => setGuardianName(e.target.value)}
+                placeholder="cth: Encik Azhar bin Ismail"
+                className={inputClass}
+              />
+            </div>
 
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="reg-phone"
-              className="block text-xs font-bold text-slate-700 dark:text-red-100"
-            >
-              No. WhatsApp (Format 601...) *
-            </label>
-            <input
-              id="reg-phone"
-              type="tel"
-              required
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="60123456789"
-              className={inputClass}
-            />
-          </div>
-
-          {category === 'Pesilat' && (
             <div>
               <label
                 htmlFor="reg-fee"
@@ -164,7 +221,81 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
                 className={inputClass}
               />
             </div>
-          )}
+          </div>
+        )}
+
+        {/* Primary & Secondary Phone */}
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="reg-phone"
+              className="block text-xs font-bold text-slate-700 dark:text-red-100"
+            >
+              No. Telefon Utama / WhatsApp *
+            </label>
+            <input
+              id="reg-phone"
+              type="tel"
+              required
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="60123456789"
+              className={inputClass}
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="reg-phone2"
+              className="block text-xs font-bold text-slate-700 dark:text-red-100"
+            >
+              No. Telefon Kedua (Kecemasan / Waris)
+            </label>
+            <input
+              id="reg-phone2"
+              type="tel"
+              value={secondaryPhone}
+              onChange={(e) => setSecondaryPhone(e.target.value)}
+              placeholder="60198765432"
+              className={inputClass}
+            />
+          </div>
+        </div>
+
+        {/* Home Address */}
+        <div>
+          <label
+            htmlFor="reg-address"
+            className="block text-xs font-bold text-slate-700 dark:text-red-100"
+          >
+            Alamat Rumah
+          </label>
+          <textarea
+            id="reg-address"
+            rows={2}
+            value={homeAddress}
+            onChange={(e) => setHomeAddress(e.target.value)}
+            placeholder="No. rumah, jalan, taman, poskod & bandar..."
+            className="mt-1.5 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] p-3 text-sm text-slate-900 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#3A2E33] dark:bg-[#261F23] dark:text-red-50 dark:placeholder:text-red-200/45"
+          />
+        </div>
+
+        {/* Medical Conditions */}
+        <div>
+          <label
+            htmlFor="reg-medical"
+            className="block text-xs font-bold text-slate-700 dark:text-red-100"
+          >
+            Penyakit / Alahan (Maklumat Kesihatan)
+          </label>
+          <input
+            id="reg-medical"
+            type="text"
+            value={medicalConditions}
+            onChange={(e) => setMedicalConditions(e.target.value)}
+            placeholder="cth: Tiada / Asma ringan (bawa inhaler) / Alahan..."
+            className={inputClass}
+          />
         </div>
 
         <div className="flex items-center justify-end gap-2 border-t border-red-100/80 pt-4 dark:border-[#2F252A]">

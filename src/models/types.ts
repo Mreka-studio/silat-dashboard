@@ -1,3 +1,5 @@
+import type { GelanggangId } from './gelanggangModel'
+
 export type UserRole = 'jurulatih_admin' | 'pesilat_parent'
 
 export type BengkungLevel = 'Putih' | 'Hijau' | 'Merah' | 'Hitam'
@@ -10,8 +12,14 @@ export interface Pesilat {
   id: string
   memberCode: string
   fullName: string
+  icNumber?: string
+  dateOfBirth?: string // ISO YYYY-MM-DD
+  homeAddress?: string
+  medicalConditions?: string
+  gelanggang: GelanggangId
   guardianName?: string
   phone: string // Malaysian format e.g. 60123456789
+  secondaryPhone?: string
   category: MemberCategory
   bengkung: BengkungLevel
   joinedDate: string // ISO date
@@ -61,8 +69,14 @@ export interface GelanggangMeta {
 
 export interface NewPesilatPayload {
   fullName: string
+  icNumber?: string
+  dateOfBirth?: string
+  homeAddress?: string
+  medicalConditions?: string
+  gelanggang: GelanggangId
   guardianName?: string
   phone: string
+  secondaryPhone?: string
   category: MemberCategory
   bengkung: BengkungLevel
   monthlyFeeRM: number
@@ -70,8 +84,14 @@ export interface NewPesilatPayload {
 
 export interface UpdatePesilatPayload {
   fullName: string
+  icNumber?: string
+  dateOfBirth?: string
+  homeAddress?: string
+  medicalConditions?: string
+  gelanggang: GelanggangId
   guardianName?: string
   phone: string
+  secondaryPhone?: string
   category: MemberCategory
   bengkung: BengkungLevel
   status: 'Aktif' | 'Cuti'

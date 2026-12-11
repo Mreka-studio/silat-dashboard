@@ -1,6 +1,7 @@
 import { Copy, Printer, ShieldCheck } from 'lucide-react'
 import type { DashboardController } from '@/controllers/useDashboardController'
 import { computeGradingReadiness } from '@/models/bengkungModel'
+import { getGelanggangInfo } from '@/models/gelanggangModel'
 import { BengkungBadge, FeeStatusBadge } from '@/views/components/BengkungBadge'
 import { NativeModal } from '@/views/components/NativeModal'
 import { QrCodeSvg } from '@/views/components/QrCodeSvg'
@@ -13,6 +14,7 @@ export function DigitalIdModal({ controller }: { controller: DashboardController
 
   const isJurulatih = member?.category === 'Jurulatih'
   const readiness = member ? computeGradingReadiness(member) : null
+  const gelanggangInfo = member ? getGelanggangInfo(member.gelanggang) : null
 
   const handleCopyCode = async () => {
     if (!member) return
@@ -52,7 +54,12 @@ export function DigitalIdModal({ controller }: { controller: DashboardController
                   <p className="text-[11px] font-bold uppercase tracking-widest text-red-100">
                     {isJurulatih ? 'Kad Jurulatih Rasmi' : 'Kad Ahli Rasmi'}
                   </p>
-                  <p className="text-sm font-bold text-white">{meta.branchName}</p>
+                  <p className="text-sm font-bold text-white">
+                    {gelanggangInfo?.name ?? meta.branchName}
+                  </p>
+                  {gelanggangInfo && (
+                    <p className="text-[11px] text-red-100/85">{gelanggangInfo.location}</p>
+                  )}
                 </div>
                 <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-1 text-xs font-bold text-white">
                   <ShieldCheck className="h-3.5 w-3.5 text-emerald-200" />
