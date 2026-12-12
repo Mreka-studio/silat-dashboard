@@ -14,6 +14,7 @@ import type { DashboardController } from '@/controllers/useDashboardController'
 import { BENGKUNG_ORDER, BENGKUNG_SPECS, computeGradingReadiness } from '@/models/bengkungModel'
 import { getGelanggangInfo } from '@/models/gelanggangModel'
 import type { BengkungLevel } from '@/models/types'
+import { RankingSection } from '@/views/admin/RankingSection'
 import { BengkungBadge, FeeStatusBadge } from '@/views/components/BengkungBadge'
 import { MemberAvatar } from '@/views/components/MemberAvatar'
 import { QrCodeSvg } from '@/views/components/QrCodeSvg'
@@ -415,6 +416,13 @@ export function PesilatParentView({ controller }: { controller: DashboardControl
           </div>
         </div>
       </div>
+
+      {/* Read-only Monthly Ranking Board for Pesilat / Ibu Bapa */}
+      <RankingSection
+        controller={controller}
+        readOnly
+        highlightPesilatId={activeParentPesilat.id}
+      />
     </div>
   )
 }

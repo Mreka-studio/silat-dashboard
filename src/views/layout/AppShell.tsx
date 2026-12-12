@@ -27,7 +27,7 @@ export function AppShell({ controller, children }: AppShellProps) {
     handleResetDemo,
   } = controller
 
-  const isSingleViewport = portal === 'parent'
+  const isSingleViewport = false
 
   return (
     <div

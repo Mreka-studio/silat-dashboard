@@ -40,6 +40,7 @@ interface RankingCardProps {
   accentClass: string
   ids: [string | null, string | null, string | null]
   memberMap: Map<string, Pesilat>
+  highlightPesilatId?: string
 }
 
 function RankingCard({
@@ -49,6 +50,7 @@ function RankingCard({
   accentClass,
   ids,
   memberMap,
+  highlightPesilatId,
 }: RankingCardProps) {
   return (
     <div className="flex flex-col rounded-2xl border border-red-100/90 bg-white p-4 shadow-xs dark:border-[#4A4250] dark:bg-[#2F2A33]">
@@ -73,11 +75,14 @@ function RankingCard({
           const id = ids[idx]
           const member = id ? memberMap.get(id) : undefined
           const gelanggang = member ? getGelanggangInfo(member.gelanggang) : null
+          const isHighlighted = Boolean(highlightPesilatId && member?.id === highlightPesilatId)
 
           return (
             <li
               key={style.rank}
-              className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 transition ${style.rowClass}`}
+              className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 transition ${style.rowClass} ${
+                isHighlighted ? 'ring-2 ring-[#DC2626]/60 dark:ring-red-400/70' : ''
+              }`}
             >
               <span
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${style.badgeClass}`}
@@ -94,9 +99,16 @@ function RankingCard({
                     size="sm"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-bold text-slate-900 dark:text-white">
-                      {member.fullName}
-                    </p>
+                    <div className="flex items-center gap-1.5">
+                      <p className="truncate text-xs font-bold text-slate-900 dark:text-white">
+                        {member.fullName}
+                      </p>
+                      {isHighlighted && (
+                        <span className="shrink-0 rounded-full bg-[#DC2626] px-1.5 py-0.5 text-[9px] font-extrabold text-white">
+                          Anda
+                        </span>
+                      )}
+                    </div>
                     <p className="truncate text-[10px] font-medium text-slate-500 dark:text-red-100/65">
                       {gelanggang?.shortName} · {member.totalSessions} sesi
                     </p>
@@ -116,7 +128,17 @@ function RankingCard({
   )
 }
 
-export function RankingSection({ controller }: { controller: DashboardController }) {
+interface RankingSectionProps {
+  controller: DashboardController
+  readOnly?: boolean
+  highlightPesilatId?: string
+}
+
+export function RankingSection({
+  controller,
+  readOnly = false,
+  highlightPesilatId,
+}: RankingSectionProps) {
   const { rankings, pesilatList, setIsEditRankingOpen } = controller
 
   const memberMap = new Map<string, Pesilat>()
@@ -152,14 +174,16 @@ export function RankingSection({ controller }: { controller: DashboardController
           </div>
         </div>
 
-        <ActionButton
-          variant="soft"
-          size="sm"
-          icon={<Pencil className="h-3.5 w-3.5" />}
-          onClick={() => setIsEditRankingOpen(true)}
-        >
-          Sunting Ranking
-        </ActionButton>
+        {!readOnly && (
+          <ActionButton
+            variant="soft"
+            size="sm"
+            icon={<Pencil className="h-3.5 w-3.5" />}
+            onClick={() => setIsEditRankingOpen(true)}
+          >
+            Sunting Ranking
+          </ActionButton>
+        )}
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
@@ -170,6 +194,7 @@ export function RankingSection({ controller }: { controller: DashboardController
           accentClass="bg-red-50 text-[#DC2626] dark:bg-red-500/15 dark:text-red-300"
           ids={rankings.bestKanakKanak}
           memberMap={memberMap}
+          highlightPesilatId={highlightPesilatId}
         />
 
         <RankingCard
@@ -179,6 +204,7 @@ export function RankingSection({ controller }: { controller: DashboardController
           accentClass="bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
           ids={rankings.bestRemajaDewasa}
           memberMap={memberMap}
+          highlightPesilatId={highlightPesilatId}
         />
 
         <RankingCard
@@ -188,6 +214,7 @@ export function RankingSection({ controller }: { controller: DashboardController
           accentClass="bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
           ids={rankings.bestAdab}
           memberMap={memberMap}
+          highlightPesilatId={highlightPesilatId}
         />
       </div>
     </section>
