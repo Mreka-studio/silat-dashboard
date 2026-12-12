@@ -12,6 +12,7 @@ export interface Pesilat {
   id: string
   memberCode: string
   fullName: string
+  avatarUrl?: string
   icNumber?: string
   dateOfBirth?: string // ISO YYYY-MM-DD
   homeAddress?: string
@@ -69,6 +70,7 @@ export interface GelanggangMeta {
 
 export interface NewPesilatPayload {
   fullName: string
+  avatarUrl?: string
   icNumber?: string
   dateOfBirth?: string
   homeAddress?: string
@@ -84,6 +86,7 @@ export interface NewPesilatPayload {
 
 export interface UpdatePesilatPayload {
   fullName: string
+  avatarUrl?: string
   icNumber?: string
   dateOfBirth?: string
   homeAddress?: string
@@ -110,4 +113,16 @@ export interface NewAnnouncementPayload {
   location: string
   summary: string
   highlight?: boolean
+}
+
+export type AgeCategory = 'kanak_kanak' | 'remaja_dewasa'
+
+export interface MonthlyRankings {
+  monthLabel: string
+  /** Pesilat Bulanan Terbaik — Kategori Kanak-Kanak (Rank 1, 2, 3 pesilat IDs) */
+  bestKanakKanak: [string | null, string | null, string | null]
+  /** Pesilat Bulanan Terbaik — Kategori Remaja / Dewasa (Rank 1, 2, 3 pesilat IDs) */
+  bestRemajaDewasa: [string | null, string | null, string | null]
+  /** Pesilat Bulanan Adab yang Baik — Tiada Kategori (Rank 1, 2, 3 pesilat IDs) */
+  bestAdab: [string | null, string | null, string | null]
 }

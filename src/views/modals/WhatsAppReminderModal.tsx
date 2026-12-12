@@ -65,7 +65,7 @@ export function WhatsAppReminderModal({ controller }: { controller: DashboardCon
               rows={9}
               value={draftText}
               onChange={(e) => setDraftText(e.target.value)}
-              className="mt-1.5 w-full rounded-2xl border border-red-200/70 bg-[#F8F9FA] p-3.5 text-sm leading-relaxed text-slate-900 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#3A2E33] dark:bg-[#261F23] dark:text-red-50"
+              className="mt-1.5 w-full rounded-2xl border border-red-200/70 bg-[#F8F9FA] p-3.5 text-sm leading-relaxed text-slate-900 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#52485B] dark:bg-[#1C1820] dark:text-white dark:focus:border-red-400 dark:focus:bg-[#18141B]"
             />
           </div>
 

@@ -1,6 +1,8 @@
 import type {
+  AgeCategory,
   Announcement,
   GelanggangMeta,
+  MonthlyRankings,
   NewAnnouncementPayload,
   NewPesilatPayload,
   Pesilat,
@@ -8,13 +10,31 @@ import type {
   UpdatePesilatPayload,
 } from './types'
 
-const STORAGE_KEY = 'spgs_mreka_state_v2'
+const STORAGE_KEY = 'spgs_mreka_state_v3'
+
+export function getMemberAge(dateOfBirth?: string, now: Date = new Date()): number | null {
+  if (!dateOfBirth || !/^\d{4}-\d{2}-\d{2}$/.test(dateOfBirth)) return null
+  const [y, m, d] = dateOfBirth.split('-').map(Number)
+  let age = now.getFullYear() - y
+  const monthDiff = now.getMonth() + 1 - m
+  if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < d)) {
+    age -= 1
+  }
+  return Math.max(0, age)
+}
+
+export function getPesilatAgeCategory(pesilat: Pesilat): AgeCategory {
+  const age = getMemberAge(pesilat.dateOfBirth)
+  if (age !== null && age <= 12) return 'kanak_kanak'
+  return 'remaja_dewasa'
+}
 
 export interface SilatStoreState {
   meta: GelanggangMeta
   tonightsSession: TrainingSession
   pesilatList: Pesilat[]
   announcements: Announcement[]
+  rankings: MonthlyRankings
 }
 
 const INITIAL_STATE: SilatStoreState = {
@@ -300,6 +320,12 @@ const INITIAL_STATE: SilatStoreState = {
       summary: 'Semua pesilat baharu dan ibu bapa dijemput hadir dengan pakaian silat lengkap.',
     },
   ],
+  rankings: {
+    monthLabel: 'Disember 2026',
+    bestKanakKanak: ['pes-004', 'pes-003', 'pes-006'],
+    bestRemajaDewasa: ['pes-005', 'pes-002', 'pes-001'],
+    bestAdab: ['pes-002', 'pes-001', 'pes-006'],
+  },
 }
 
 type Listener = () => void
@@ -319,6 +345,9 @@ class SilatRepository {
       if (!raw) return INITIAL_STATE
       const parsed = JSON.parse(raw) as SilatStoreState
       if (!parsed || !Array.isArray(parsed.pesilatList)) return INITIAL_STATE
+      if (!parsed.rankings) {
+        return { ...parsed, rankings: INITIAL_STATE.rankings }
+      }
       return parsed
     } catch {
       return INITIAL_STATE
@@ -442,6 +471,7 @@ class SilatRepository {
       id: `${payload.category === 'Jurulatih' ? 'jur' : 'pes'}-${Date.now()}`,
       memberCode: `${prefix}-${seq}`,
       fullName: payload.fullName.trim(),
+      avatarUrl: payload.avatarUrl || undefined,
       icNumber: payload.icNumber?.trim() || undefined,
       dateOfBirth: payload.dateOfBirth || undefined,
       homeAddress: payload.homeAddress?.trim() || undefined,
@@ -482,6 +512,7 @@ class SilatRepository {
       updatedMember = {
         ...member,
         fullName: payload.fullName.trim(),
+        avatarUrl: payload.avatarUrl === undefined ? member.avatarUrl : payload.avatarUrl || undefined,
         icNumber: payload.icNumber?.trim() || undefined,
         dateOfBirth: payload.dateOfBirth || undefined,
         homeAddress: payload.homeAddress?.trim() || undefined,
@@ -592,6 +623,14 @@ class SilatRepository {
     }
     this.persistAndNotify()
     return updatedItem
+  }
+
+  updateRankings(nextRankings: MonthlyRankings) {
+    this.state = {
+      ...this.state,
+      rankings: nextRankings,
+    }
+    this.persistAndNotify()
   }
 
   deleteAnnouncement(id: string) {

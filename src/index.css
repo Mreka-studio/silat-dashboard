@@ -147,3 +147,26 @@ dialog.silat-dialog::backdrop {
     color: #b5a1aa;
   }
 }
+
+/* Clean light-mode PDF / Print support even when Dark Mode is active */
+@media print {
+  :root,
+  :root.dark,
+  body,
+  .dark body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  dialog.silat-dialog::backdrop {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+  }
+
+  dialog.silat-dialog {
+    max-width: 100% !important;
+    box-shadow: none !important;
+  }
+}

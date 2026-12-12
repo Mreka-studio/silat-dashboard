@@ -178,7 +178,7 @@ export function LoginPageView({ controller }: { controller: DashboardController 
                       setErrorMessage(null)
                     }}
                     placeholder="admin@silat.my atau waris@silat.my"
-                    className="h-10 w-full rounded-xl border border-red-200/80 bg-[#F8F9FA] pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-50 dark:placeholder:text-red-100/45"
+                    className="h-10 w-full rounded-xl border border-red-200/80 bg-[#F8F9FA] pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#52485B] dark:bg-[#1C1820] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-red-400 dark:focus:bg-[#18141B]"
                   />
                 </div>
               </div>
@@ -203,7 +203,7 @@ export function LoginPageView({ controller }: { controller: DashboardController 
                       setErrorMessage(null)
                     }}
                     placeholder="••••••••"
-                    className="h-10 w-full rounded-xl border border-red-200/80 bg-[#F8F9FA] pr-11 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-50 dark:placeholder:text-red-100/45"
+                    className="h-10 w-full rounded-xl border border-red-200/80 bg-[#F8F9FA] pr-11 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#52485B] dark:bg-[#1C1820] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-red-400 dark:focus:bg-[#18141B]"
                   />
                   <button
                     type="button"

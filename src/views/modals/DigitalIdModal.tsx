@@ -3,6 +3,7 @@ import type { DashboardController } from '@/controllers/useDashboardController'
 import { computeGradingReadiness } from '@/models/bengkungModel'
 import { getGelanggangInfo } from '@/models/gelanggangModel'
 import { BengkungBadge, FeeStatusBadge } from '@/views/components/BengkungBadge'
+import { MemberAvatar } from '@/views/components/MemberAvatar'
 import { NativeModal } from '@/views/components/NativeModal'
 import { QrCodeSvg } from '@/views/components/QrCodeSvg'
 import { notify } from '@/views/components/ToastHost'
@@ -37,7 +38,8 @@ export function DigitalIdModal({ controller }: { controller: DashboardController
       {member && readiness && (
         <div className="space-y-4">
           <div
-            className={`relative overflow-hidden rounded-3xl p-6 text-white shadow-xl ${
+            id="printable-digital-id"
+            className={`relative overflow-hidden rounded-3xl p-6 text-white shadow-xl print:shadow-none ${
               isJurulatih
                 ? 'bg-gradient-to-br from-[#18181B] via-[#450A0A] to-[#991B1B]'
                 : 'bg-gradient-to-br from-[#B91C1C] via-[#DC2626] to-[#EF4444]'
@@ -73,10 +75,21 @@ export function DigitalIdModal({ controller }: { controller: DashboardController
                     <QrCodeSvg value={member.memberCode} size={116} />
                   </div>
                   <div className="min-w-0 flex-1 text-center sm:text-left">
-                    <h2 className="text-lg font-extrabold text-white">{member.fullName}</h2>
-                    <p className="mt-0.5 font-mono text-xs font-semibold text-red-100">
-                      {member.memberCode}
-                    </p>
+                    <div className="flex flex-col items-center gap-2 sm:flex-row">
+                      <MemberAvatar
+                        fullName={member.fullName}
+                        avatarUrl={member.avatarUrl}
+                        category={member.category}
+                        size="lg"
+                        className="ring-white/60"
+                      />
+                      <div className="min-w-0">
+                        <h2 className="text-lg font-extrabold text-white">{member.fullName}</h2>
+                        <p className="font-mono text-xs font-semibold text-red-100">
+                          {member.memberCode}
+                        </p>
+                      </div>
+                    </div>
                     <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
                       <BengkungBadge level={member.bengkung} />
                       {!isJurulatih && <FeeStatusBadge status={member.feeStatus} />}
@@ -95,7 +108,7 @@ export function DigitalIdModal({ controller }: { controller: DashboardController
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2 print:hidden">
             <ActionButton
               variant="outline"
               size="md"

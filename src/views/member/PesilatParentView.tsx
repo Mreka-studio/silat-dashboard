@@ -7,6 +7,7 @@ import {
   CreditCard,
   MapPin,
   ShieldCheck,
+  Trophy,
   Wallet,
 } from 'lucide-react'
 import type { DashboardController } from '@/controllers/useDashboardController'
@@ -14,6 +15,7 @@ import { BENGKUNG_ORDER, BENGKUNG_SPECS, computeGradingReadiness } from '@/model
 import { getGelanggangInfo } from '@/models/gelanggangModel'
 import type { BengkungLevel } from '@/models/types'
 import { BengkungBadge, FeeStatusBadge } from '@/views/components/BengkungBadge'
+import { MemberAvatar } from '@/views/components/MemberAvatar'
 import { QrCodeSvg } from '@/views/components/QrCodeSvg'
 import { ActionButton, StyledSelect } from '@/views/components/UiControls'
 
@@ -36,6 +38,7 @@ export function PesilatParentView({ controller }: { controller: DashboardControl
     handleMarkFeePaid,
     setActiveDigitalIdMember,
     nearestEvent,
+    rankings,
   } = controller
 
   if (!activeParentPesilat) return null
@@ -43,6 +46,15 @@ export function PesilatParentView({ controller }: { controller: DashboardControl
   const readiness = computeGradingReadiness(activeParentPesilat)
   const currentBeltIndex = BENGKUNG_ORDER.indexOf(activeParentPesilat.bengkung)
   const gelanggangInfo = getGelanggangInfo(activeParentPesilat.gelanggang)
+
+  // Check if this pesilat holds any Top 3 monthly ranking
+  const memberHonors: string[] = []
+  const kkIdx = rankings.bestKanakKanak.indexOf(activeParentPesilat.id)
+  if (kkIdx !== -1) memberHonors.push(`#${kkIdx + 1} Terbaik Kanak-Kanak`)
+  const rdIdx = rankings.bestRemajaDewasa.indexOf(activeParentPesilat.id)
+  if (rdIdx !== -1) memberHonors.push(`#${rdIdx + 1} Terbaik Remaja/Dewasa`)
+  const adabIdx = rankings.bestAdab.indexOf(activeParentPesilat.id)
+  if (adabIdx !== -1) memberHonors.push(`#${adabIdx + 1} Adab Terbaik`)
 
   return (
     <div className="flex h-full min-w-0 flex-col gap-3.5 lg:gap-4">
@@ -115,14 +127,37 @@ export function PesilatParentView({ controller }: { controller: DashboardControl
             </div>
 
             <div className="space-y-2.5">
-              <div className="flex items-center justify-between border-t border-white/20 pt-2.5">
-                <div className="min-w-0">
-                  <h2 className="truncate text-base font-extrabold text-white">
-                    {activeParentPesilat.fullName}
-                  </h2>
-                  <p className="text-xs text-red-50/85">
-                    Bengkung {activeParentPesilat.bengkung} · {activeParentPesilat.totalSessions} sesi selesai
-                  </p>
+              {memberHonors.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {memberHonors.map((honor) => (
+                    <span
+                      key={honor}
+                      className="inline-flex items-center gap-1 rounded-full bg-amber-300/95 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-950 shadow-xs"
+                    >
+                      <Trophy className="h-3 w-3" />
+                      {honor}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <div className="flex items-center justify-between gap-2 border-t border-white/20 pt-2.5">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <MemberAvatar
+                    fullName={activeParentPesilat.fullName}
+                    avatarUrl={activeParentPesilat.avatarUrl}
+                    category={activeParentPesilat.category}
+                    size="md"
+                    className="ring-white/60"
+                  />
+                  <div className="min-w-0">
+                    <h2 className="truncate text-base font-extrabold text-white">
+                      {activeParentPesilat.fullName}
+                    </h2>
+                    <p className="text-xs text-red-50/85">
+                      Bengkung {activeParentPesilat.bengkung} · {activeParentPesilat.totalSessions} sesi selesai
+                    </p>
+                  </div>
                 </div>
                 <BengkungBadge level={activeParentPesilat.bengkung} />
               </div>

@@ -18,6 +18,8 @@ import {
 } from '@/models/gelanggangModel'
 import type { BengkungLevel, FeeStatus, MemberCategory } from '@/models/types'
 import { BengkungBadge, FeeStatusBadge } from '@/views/components/BengkungBadge'
+import { MemberAvatar } from '@/views/components/MemberAvatar'
+import { ProfilePhotoUploader } from '@/views/components/ProfilePhotoUploader'
 import { QrCodeSvg } from '@/views/components/QrCodeSvg'
 import { ActionButton, StyledDatePicker, StyledSelect } from '@/views/components/UiControls'
 
@@ -31,6 +33,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
   } = controller
 
   const [fullName, setFullName] = useState('')
+  const [avatarUrl, setAvatarUrl] = useState<string | undefined>(undefined)
   const [icNumber, setIcNumber] = useState('')
   const [dateOfBirth, setDateOfBirth] = useState('2014-01-01')
   const [gelanggang, setGelanggang] = useState<GelanggangId>('gempur_khas')
@@ -51,6 +54,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
   useEffect(() => {
     if (!editingPesilat) return
     setFullName(editingPesilat.fullName)
+    setAvatarUrl(editingPesilat.avatarUrl)
     setIcNumber(editingPesilat.icNumber ?? '')
     setDateOfBirth(editingPesilat.dateOfBirth ?? '2014-01-01')
     setGelanggang(editingPesilat.gelanggang ?? 'gempur_khas')
@@ -112,6 +116,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
 
     handleUpdatePesilat(editingPesilat.id, {
       fullName,
+      avatarUrl: avatarUrl ?? '',
       icNumber,
       dateOfBirth,
       homeAddress,
@@ -131,7 +136,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
   }
 
   const inputClass =
-    'mt-1.5 h-10 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] px-3.5 text-sm text-slate-900 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-50 dark:placeholder:text-red-100/50'
+    'mt-1.5 h-10 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#52485B] dark:bg-[#1C1820] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-red-400 dark:focus:bg-[#18141B]'
 
   return (
     <div className="space-y-6">
@@ -189,6 +194,13 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
                 Maklumat Asas &amp; Gelanggang
               </h2>
             </div>
+
+            <ProfilePhotoUploader
+              fullName={fullName}
+              category={category}
+              avatarUrl={avatarUrl}
+              onChange={setAvatarUrl}
+            />
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
@@ -363,7 +375,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
                   value={homeAddress}
                   onChange={(e) => setHomeAddress(e.target.value)}
                   placeholder="Alamat lengkap kediaman..."
-                  className="mt-1.5 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] p-3 text-sm text-slate-900 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-50 dark:placeholder:text-red-100/50"
+                  className="mt-1.5 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#52485B] dark:bg-[#1C1820] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-red-400 dark:focus:bg-[#18141B]"
                 />
               </div>
 
@@ -460,7 +472,14 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
                 </h2>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <ProfilePhotoUploader
+              fullName={fullName}
+              category={category}
+              avatarUrl={avatarUrl}
+              onChange={setAvatarUrl}
+            />
+
+            <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="edit-fee-rm"
@@ -556,13 +575,23 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
             <p className="text-xs font-bold uppercase tracking-wider text-[#B91C1C] dark:text-red-300">
               Pratonton Profil
             </p>
-            <h3 className="mt-2 text-base font-extrabold text-slate-900 dark:text-white">
-              {previewMember.fullName}
-            </h3>
-            <p className="font-mono text-xs text-slate-500 dark:text-red-100/65">
-              {editingPesilat.memberCode}
-              {icNumber ? ` · I/C: ${icNumber}` : ''}
-            </p>
+            <div className="mt-3 flex items-center gap-3">
+              <MemberAvatar
+                fullName={previewMember.fullName}
+                avatarUrl={avatarUrl}
+                category={category}
+                size="lg"
+              />
+              <div className="min-w-0">
+                <h3 className="truncate text-base font-extrabold text-slate-900 dark:text-white">
+                  {previewMember.fullName}
+                </h3>
+                <p className="font-mono text-xs text-slate-500 dark:text-red-100/65">
+                  {editingPesilat.memberCode}
+                  {icNumber ? ` · I/C: ${icNumber}` : ''}
+                </p>
+              </div>
+            </div>
 
             {/* Gelanggang & Health Summary */}
             <div className="mt-3 space-y-1.5 rounded-2xl border border-red-100 bg-[#FAFAFA] p-3 text-xs dark:border-[#4A4250] dark:bg-[#332E37]">

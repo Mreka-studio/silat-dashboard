@@ -16,6 +16,7 @@ import type {
 import { computeGradingReadiness } from '@/models/bengkungModel'
 import { GELANGGANG_LIST, getGelanggangInfo } from '@/models/gelanggangModel'
 import { BengkungBadge } from '@/views/components/BengkungBadge'
+import { MemberAvatar } from '@/views/components/MemberAvatar'
 import { ActionButton, SegmentedTabs, StyledSelect } from '@/views/components/UiControls'
 
 export function MemberRosterSection({ controller }: { controller: DashboardController }) {
@@ -65,7 +66,7 @@ export function MemberRosterSection({ controller }: { controller: DashboardContr
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari nama, kod ahli, no. I/C atau waris..."
               aria-label="Cari nama, kod ahli, no. I/C atau waris"
-              className="h-10 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-50 dark:placeholder:text-red-100/50 dark:focus:border-red-400 dark:focus:bg-[#28242B]"
+              className="h-10 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#52485B] dark:bg-[#1C1820] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-red-400 dark:focus:bg-[#18141B]"
             />
           </div>
         </div>
@@ -163,20 +164,12 @@ export function MemberRosterSection({ controller }: { controller: DashboardContr
                       className="bg-white px-4 py-3.5 font-normal dark:bg-[#28242B]"
                     >
                       <div className="flex items-center gap-3">
-                        <div
-                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                            member.category === 'Jurulatih'
-                              ? 'bg-[#18181B] text-red-200 dark:bg-red-200 dark:text-[#18181B]'
-                              : 'bg-red-100/80 text-red-800 dark:bg-red-500/20 dark:text-red-200'
-                          }`}
-                        >
-                          {member.fullName
-                            .split(' ')
-                            .slice(0, 2)
-                            .map((part) => part[0])
-                            .join('')
-                            .toUpperCase()}
-                        </div>
+                        <MemberAvatar
+                          fullName={member.fullName}
+                          avatarUrl={member.avatarUrl}
+                          category={member.category}
+                          size="md"
+                        />
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <span className="truncate font-bold text-slate-900 dark:text-red-50">

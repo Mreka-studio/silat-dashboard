@@ -91,7 +91,7 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
   }
 
   const inputClass =
-    'mt-1.5 h-10 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] px-3.5 text-sm text-slate-900 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-50 dark:placeholder:text-red-100/50'
+    'mt-1.5 h-10 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#52485B] dark:bg-[#1C1820] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-red-400 dark:focus:bg-[#18141B]'
 
   return (
     <NativeModal
@@ -206,7 +206,7 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
             value={summary}
             onChange={(e) => setSummary(e.target.value)}
             placeholder="Nyatakan syarat penyertaan, pakaian atau nota penting untuk pesilat & ibu bapa..."
-            className="mt-1.5 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] p-3.5 text-sm text-slate-900 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-50 dark:placeholder:text-red-100/50"
+            className="mt-1.5 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#52485B] dark:bg-[#1C1820] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-red-400 dark:focus:bg-[#18141B]"
           />
         </div>
 

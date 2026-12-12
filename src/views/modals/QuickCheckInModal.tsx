@@ -52,7 +52,7 @@ export function QuickCheckInModal({ controller }: { controller: DashboardControl
                 value={attendance.rollSearch}
                 onChange={(e) => attendance.setRollSearch(e.target.value)}
                 placeholder="Cari nama pesilat atau kod ahli..."
-                className="h-11 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] pr-4 pl-10 text-sm text-slate-900 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-50 dark:placeholder:text-red-100/50"
+                className="h-11 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#52485B] dark:bg-[#1C1820] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-red-400 dark:focus:bg-[#18141B]"
               />
             </div>
 
@@ -135,7 +135,7 @@ export function QuickCheckInModal({ controller }: { controller: DashboardControl
                 onChange={(e) => attendance.setQrInput(e.target.value)}
                 placeholder="Masukkan kod ahli cth: SPGS-26-103"
                 aria-label="Kod Ahli Digital"
-                className="h-10 min-w-0 flex-1 rounded-xl border border-red-200/80 bg-[#F8F9FA] px-4 text-sm uppercase text-slate-900 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#3A2E33] dark:bg-[#261F23] dark:text-red-50"
+                className="h-10 min-w-0 flex-1 rounded-xl border border-red-200/80 bg-[#F8F9FA] px-4 text-sm uppercase text-slate-900 placeholder:text-slate-400 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#52485B] dark:bg-[#1C1820] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-red-400 dark:focus:bg-[#18141B]"
               />
               <ActionButton
                 type="submit"

@@ -5,12 +5,14 @@ import { BENGKUNG_ORDER } from '@/models/bengkungModel'
 import { GELANGGANG_LIST, type GelanggangId } from '@/models/gelanggangModel'
 import type { BengkungLevel, MemberCategory } from '@/models/types'
 import { NativeModal } from '@/views/components/NativeModal'
+import { ProfilePhotoUploader } from '@/views/components/ProfilePhotoUploader'
 import { ActionButton, StyledDatePicker, StyledSelect } from '@/views/components/UiControls'
 
 export function RegisterPesilatModal({ controller }: { controller: DashboardController }) {
   const { meta, isRegisterOpen, setIsRegisterOpen, handleRegisterPesilat } = controller
 
   const [fullName, setFullName] = useState('')
+  const [avatarUrl, setAvatarUrl] = useState<string | undefined>(undefined)
   const [icNumber, setIcNumber] = useState('')
   const [dateOfBirth, setDateOfBirth] = useState('2014-01-01')
   const [gelanggang, setGelanggang] = useState<GelanggangId>('gempur_khas')
@@ -29,6 +31,7 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
 
     handleRegisterPesilat({
       fullName,
+      avatarUrl,
       icNumber,
       dateOfBirth,
       homeAddress,
@@ -43,6 +46,7 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
     })
 
     setFullName('')
+    setAvatarUrl(undefined)
     setIcNumber('')
     setDateOfBirth('2014-01-01')
     setGelanggang('gempur_khas')
@@ -57,7 +61,7 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
   }
 
   const inputClass =
-    'mt-1.5 h-10 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] px-3.5 text-sm text-slate-900 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#3A2E33] dark:bg-[#261F23] dark:text-red-50 dark:placeholder:text-red-200/45'
+    'mt-1.5 h-10 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#52485B] dark:bg-[#1C1820] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-red-400 dark:focus:bg-[#18141B]'
 
   return (
     <NativeModal
@@ -68,6 +72,14 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
       maxWidthClass="max-w-2xl"
     >
       <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Profile Photo Upload */}
+        <ProfilePhotoUploader
+          fullName={fullName}
+          category={category}
+          avatarUrl={avatarUrl}
+          onChange={setAvatarUrl}
+        />
+
         {/* Gelanggang Selection */}
         <div>
           <label
@@ -276,7 +288,7 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
             value={homeAddress}
             onChange={(e) => setHomeAddress(e.target.value)}
             placeholder="No. rumah, jalan, taman, poskod & bandar..."
-            className="mt-1.5 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] p-3 text-sm text-slate-900 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#3A2E33] dark:bg-[#261F23] dark:text-red-50 dark:placeholder:text-red-200/45"
+            className="mt-1.5 w-full rounded-xl border border-red-200/70 bg-[#F8F9FA] p-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#DC2626] focus:bg-white focus:outline-none dark:border-[#52485B] dark:bg-[#1C1820] dark:text-white dark:placeholder:text-slate-400 dark:focus:border-red-400 dark:focus:bg-[#18141B]"
           />
         </div>
 

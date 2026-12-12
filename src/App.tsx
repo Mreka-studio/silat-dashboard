@@ -2,6 +2,7 @@ import { useDashboardController } from '@/controllers/useDashboardController'
 import { AnnouncementsSection } from '@/views/admin/AnnouncementsSection'
 import { EditPesilatPageView } from '@/views/admin/EditPesilatPageView'
 import { MemberRosterSection } from '@/views/admin/MemberRosterSection'
+import { RankingSection } from '@/views/admin/RankingSection'
 import { TonightsSessionHero } from '@/views/admin/TonightsSessionHero'
 import { YuranPageView } from '@/views/admin/YuranPageView'
 import { LoginPageView } from '@/views/auth/LoginPageView'
@@ -10,6 +11,7 @@ import { AppShell } from '@/views/layout/AppShell'
 import { PesilatParentView } from '@/views/member/PesilatParentView'
 import { CreateAnnouncementModal } from '@/views/modals/CreateAnnouncementModal'
 import { DigitalIdModal } from '@/views/modals/DigitalIdModal'
+import { EditRankingModal } from '@/views/modals/EditRankingModal'
 import { QuickCheckInModal } from '@/views/modals/QuickCheckInModal'
 import { RegisterPesilatModal } from '@/views/modals/RegisterPesilatModal'
 import { WhatsAppReminderModal } from '@/views/modals/WhatsAppReminderModal'
@@ -35,6 +37,9 @@ export function App() {
                 {/* Priority 1: Nearest Event / Session Hero & Live Attendance */}
                 <TonightsSessionHero controller={controller} />
 
+                {/* Monthly Ranking Board (Terbaik Kanak-Kanak/Remaja & Adab Terbaik) */}
+                <RankingSection controller={controller} />
+
                 {/* Active Member Roster with Belt Filter & Instant Digital ID */}
                 <MemberRosterSection controller={controller} />
 
@@ -54,6 +59,7 @@ export function App() {
       <WhatsAppReminderModal controller={controller} />
       <RegisterPesilatModal controller={controller} />
       <CreateAnnouncementModal controller={controller} />
+      <EditRankingModal controller={controller} />
     </>
   )
 }

@@ -15,6 +15,7 @@ import type {
   Announcement,
   BengkungLevel,
   FeeStatus,
+  MonthlyRankings,
   NewAnnouncementPayload,
   NewPesilatPayload,
   Pesilat,
@@ -180,6 +181,7 @@ export function useDashboardController() {
   const [isCheckInOpen, setIsCheckInOpen] = useState(false)
   const [isRegisterOpen, setIsRegisterOpen] = useState(false)
   const [isCreateEventOpen, setIsCreateEventOpen] = useState(false)
+  const [isEditRankingOpen, setIsEditRankingOpen] = useState(false)
   const [editingAnnouncement, setEditingAnnouncement] = useState<Announcement | null>(null)
   const [activeDigitalIdMember, setActiveDigitalIdMember] = useState<Pesilat | null>(null)
   const [activeWhatsAppMember, setActiveWhatsAppMember] = useState<Pesilat | null>(null)
@@ -301,6 +303,14 @@ export function useDashboardController() {
       description: `Kod Ahli: ${created.memberCode} · Bengkung ${created.bengkung}`,
     })
     return created
+  }, [])
+
+  const handleUpdateRankings = useCallback((nextRankings: MonthlyRankings) => {
+    silatRepository.updateRankings(nextRankings)
+    setIsEditRankingOpen(false)
+    notify.success('Carta Ranking Bulanan berjaya dikemas kini', {
+      description: nextRankings.monthLabel,
+    })
   }, [])
 
   const handleOpenCreateAnnouncement = useCallback(() => {
@@ -426,6 +436,7 @@ export function useDashboardController() {
     pesilatList: store.pesilatList,
     pesilatOnlyList,
     announcements: sortedAnnouncements,
+    rankings: store.rankings,
     nearestEvent,
     metrics,
     pendingFeeList,
@@ -461,6 +472,8 @@ export function useDashboardController() {
     setIsRegisterOpen,
     isCreateEventOpen,
     setIsCreateEventOpen,
+    isEditRankingOpen,
+    setIsEditRankingOpen,
     editingAnnouncement,
     activeDigitalIdMember,
     setActiveDigitalIdMember,
@@ -475,6 +488,7 @@ export function useDashboardController() {
     handleOpenEditPesilat,
     handleUpdatePesilat,
     handleDeletePesilat,
+    handleUpdateRankings,
     handleOpenCreateAnnouncement,
     handleOpenEditAnnouncement,
     handleCloseAnnouncementModal,
