@@ -34,3 +34,43 @@ export function getGelanggangInfo(id?: GelanggangId): GelanggangInfo {
   if (id && GELANGGANG_MAP[id]) return GELANGGANG_MAP[id]
   return GELANGGANG_MAP.gempur_khas
 }
+
+export function getMemberGelanggangIds(member: {
+  gelanggang?: GelanggangId
+  gelanggangList?: GelanggangId[]
+  category?: string
+}): GelanggangId[] {
+  if (member.category === 'Jurulatih' && member.gelanggangList && member.gelanggangList.length > 0) {
+    const unique = Array.from(new Set(member.gelanggangList.filter((id) => Boolean(GELANGGANG_MAP[id]))))
+    if (unique.length > 0) return unique
+  }
+  return [member.gelanggang && GELANGGANG_MAP[member.gelanggang] ? member.gelanggang : 'gempur_khas']
+}
+
+export function formatMemberGelanggangShort(member: {
+  gelanggang?: GelanggangId
+  gelanggangList?: GelanggangId[]
+  category?: string
+}): string {
+  const ids = getMemberGelanggangIds(member)
+  return ids.map((id) => getGelanggangInfo(id).shortName).join(' & ')
+}
+
+export function formatMemberGelanggangHeader(member: {
+  gelanggang?: GelanggangId
+  gelanggangList?: GelanggangId[]
+  category?: string
+}): { title: string; subtitle: string } {
+  const ids = getMemberGelanggangIds(member)
+  if (ids.length > 1) {
+    return {
+      title: ids.map((id) => getGelanggangInfo(id).shortName).join(' & '),
+      subtitle: 'Mengajar di 2 Gelanggang · Salak Tinggi & Bangi',
+    }
+  }
+  const info = getGelanggangInfo(ids[0])
+  return {
+    title: info.name,
+    subtitle: info.location,
+  }
+}

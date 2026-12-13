@@ -8,7 +8,7 @@ import {
 } from '@/models/authModel'
 import { computeGradingReadiness } from '@/models/bengkungModel'
 import { getNearestUpcomingEvent, sortAnnouncementsByDate } from '@/models/eventDateModel'
-import type { GelanggangId } from '@/models/gelanggangModel'
+import { getMemberGelanggangIds, type GelanggangId } from '@/models/gelanggangModel'
 import { silatRepository } from '@/models/silatRepository'
 import { notify } from '@/views/components/ToastHost'
 import type {
@@ -226,7 +226,12 @@ export function useDashboardController() {
     const q = searchQuery.trim().toLowerCase()
     return store.pesilatList.filter((member) => {
       if (beltFilter !== 'Semua' && member.bengkung !== beltFilter) return false
-      if (gelanggangFilter !== 'Semua' && member.gelanggang !== gelanggangFilter) return false
+      if (
+        gelanggangFilter !== 'Semua' &&
+        !getMemberGelanggangIds(member).includes(gelanggangFilter)
+      ) {
+        return false
+      }
       if (!q) return true
       return (
         member.fullName.toLowerCase().includes(q) ||

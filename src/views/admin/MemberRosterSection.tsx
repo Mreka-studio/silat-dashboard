@@ -14,7 +14,7 @@ import type {
   GelanggangFilter,
 } from '@/controllers/useDashboardController'
 import { computeGradingReadiness } from '@/models/bengkungModel'
-import { GELANGGANG_LIST, getGelanggangInfo } from '@/models/gelanggangModel'
+import { formatMemberGelanggangShort, GELANGGANG_LIST } from '@/models/gelanggangModel'
 import { BengkungBadge } from '@/views/components/BengkungBadge'
 import { MemberAvatar } from '@/views/components/MemberAvatar'
 import { ActionButton, SegmentedTabs, StyledSelect } from '@/views/components/UiControls'
@@ -150,7 +150,7 @@ export function MemberRosterSection({ controller }: { controller: DashboardContr
             ) : (
               filteredRoster.map((member) => {
                 const readiness = computeGradingReadiness(member)
-                const gelanggangInfo = getGelanggangInfo(member.gelanggang)
+                const gelanggangShortLabel = formatMemberGelanggangShort(member)
                 const hasMedicalNote =
                   Boolean(member.medicalConditions) &&
                   member.medicalConditions!.trim().toLowerCase() !== 'tiada'
@@ -196,7 +196,7 @@ export function MemberRosterSection({ controller }: { controller: DashboardContr
                           </p>
                           <p className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-red-200/65">
                             <MapPin className="h-3 w-3 shrink-0 text-[#DC2626] dark:text-red-300" />
-                            <span className="truncate">{gelanggangInfo.shortName}</span>
+                            <span className="truncate">{gelanggangShortLabel}</span>
                           </p>
                         </div>
                       </div>

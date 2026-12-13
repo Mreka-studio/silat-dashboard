@@ -1,6 +1,6 @@
 import clubLogoUrl from '@/assets/club-logo.png'
 import { BENGKUNG_SPECS, computeGradingReadiness } from './bengkungModel'
-import { getGelanggangInfo } from './gelanggangModel'
+import { formatMemberGelanggangHeader } from './gelanggangModel'
 import { buildQrMatrix } from './qrMatrix'
 import type { GelanggangMeta, Pesilat } from './types'
 
@@ -107,7 +107,7 @@ export async function exportDigitalCardImage(
 
   const isJurulatih = member.category === 'Jurulatih'
   const readiness = computeGradingReadiness(member)
-  const gelanggang = getGelanggangInfo(member.gelanggang)
+  const gelanggangHeader = formatMemberGelanggangHeader(member)
   const bengkungSpec = BENGKUNG_SPECS[member.bengkung]
 
   // Clip to rounded card for PNG (transparent outside corners) or full-bleed for JPEG
@@ -161,11 +161,11 @@ export async function exportDigitalCardImage(
 
   ctx.font = '800 22px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif'
   ctx.fillStyle = '#FFFFFF'
-  ctx.fillText(gelanggang.name, titleX, headerY + 24)
+  ctx.fillText(gelanggangHeader.title, titleX, headerY + 24)
 
   ctx.font = '500 16px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif'
   ctx.fillStyle = 'rgba(254, 226, 226, 0.88)'
-  ctx.fillText(gelanggang.location, titleX, headerY + 52)
+  ctx.fillText(gelanggangHeader.subtitle, titleX, headerY + 52)
 
   // Top-right Status Pill
   const statusPillText = member.status

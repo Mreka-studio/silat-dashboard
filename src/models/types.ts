@@ -18,6 +18,7 @@ export interface Pesilat {
   homeAddress?: string
   medicalConditions?: string
   gelanggang: GelanggangId
+  gelanggangList?: GelanggangId[]
   guardianName?: string
   phone: string // Malaysian format e.g. 60123456789
   secondaryPhone?: string
@@ -77,11 +78,13 @@ export interface NewPesilatPayload {
   homeAddress?: string
   medicalConditions?: string
   gelanggang: GelanggangId
+  gelanggangList?: GelanggangId[]
   guardianName?: string
   phone: string
   secondaryPhone?: string
   category: MemberCategory
   bengkung: BengkungLevel
+  joinedDate?: string
   monthlyFeeRM: number
 }
 
@@ -93,11 +96,13 @@ export interface UpdatePesilatPayload {
   homeAddress?: string
   medicalConditions?: string
   gelanggang: GelanggangId
+  gelanggangList?: GelanggangId[]
   guardianName?: string
   phone: string
   secondaryPhone?: string
   category: MemberCategory
   bengkung: BengkungLevel
+  joinedDate?: string
   status: 'Aktif' | 'Cuti'
   monthlyFeeRM: number
   feeStatus: FeeStatus

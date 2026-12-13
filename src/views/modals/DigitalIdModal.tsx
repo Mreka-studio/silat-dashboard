@@ -3,7 +3,7 @@ import { Copy, Download, Image as ImageIcon, ShieldCheck } from 'lucide-react'
 import type { DashboardController } from '@/controllers/useDashboardController'
 import { computeGradingReadiness } from '@/models/bengkungModel'
 import { exportDigitalCardImage, type CardExportFormat } from '@/models/cardImageExporter'
-import { getGelanggangInfo } from '@/models/gelanggangModel'
+import { formatMemberGelanggangHeader } from '@/models/gelanggangModel'
 import { BengkungBadge, FeeStatusBadge } from '@/views/components/BengkungBadge'
 import { MemberAvatar } from '@/views/components/MemberAvatar'
 import { NativeModal } from '@/views/components/NativeModal'
@@ -17,7 +17,7 @@ export function DigitalIdModal({ controller }: { controller: DashboardController
 
   const isJurulatih = member?.category === 'Jurulatih'
   const readiness = member ? computeGradingReadiness(member) : null
-  const gelanggangInfo = member ? getGelanggangInfo(member.gelanggang) : null
+  const gelanggangHeader = member ? formatMemberGelanggangHeader(member) : null
   const [exporting, setExporting] = useState<CardExportFormat | null>(null)
 
   const handleCopyCode = async () => {
@@ -75,10 +75,10 @@ export function DigitalIdModal({ controller }: { controller: DashboardController
                     {isJurulatih ? 'Kad Jurulatih Rasmi' : 'Kad Ahli Rasmi'}
                   </p>
                   <p className="text-sm font-bold text-white">
-                    {gelanggangInfo?.name ?? meta.branchName}
+                    {gelanggangHeader?.title ?? meta.branchName}
                   </p>
-                  {gelanggangInfo && (
-                    <p className="text-[11px] text-red-100/85">{gelanggangInfo.location}</p>
+                  {gelanggangHeader && (
+                    <p className="text-[11px] text-red-100/85">{gelanggangHeader.subtitle}</p>
                   )}
                 </div>
                 <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-1 text-xs font-bold text-white">

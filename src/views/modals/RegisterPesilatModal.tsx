@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { UserPlus } from 'lucide-react'
+import { Check, MapPin, UserPlus } from 'lucide-react'
 import type { DashboardController } from '@/controllers/useDashboardController'
 import { BENGKUNG_ORDER } from '@/models/bengkungModel'
 import { GELANGGANG_LIST, type GelanggangId } from '@/models/gelanggangModel'
@@ -15,7 +15,9 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
   const [avatarUrl, setAvatarUrl] = useState<string | undefined>(undefined)
   const [icNumber, setIcNumber] = useState('')
   const [dateOfBirth, setDateOfBirth] = useState('2014-01-01')
+  const [joinedDate, setJoinedDate] = useState(() => new Date().toISOString().slice(0, 10))
   const [gelanggang, setGelanggang] = useState<GelanggangId>('gempur_khas')
+  const [gelanggangList, setGelanggangList] = useState<GelanggangId[]>(['gempur_khas'])
   const [guardianName, setGuardianName] = useState('')
   const [phone, setPhone] = useState('601')
   const [secondaryPhone, setSecondaryPhone] = useState('')
@@ -25,10 +27,32 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
   const [bengkung, setBengkung] = useState<BengkungLevel>('Putih')
   const [monthlyFeeRM, setMonthlyFeeRM] = useState<number>(meta.defaultMonthlyFeeRM)
 
+  const handleToggleJurulatihGelanggang = (id: GelanggangId) => {
+    setGelanggangList((prev) => {
+      if (prev.includes(id)) {
+        if (prev.length === 1) return prev // Keep at least 1 gelanggang selected
+        const next = prev.filter((item) => item !== id)
+        setGelanggang(next[0])
+        return next
+      }
+      const next = [...prev, id]
+      setGelanggang(next[0])
+      return next
+    })
+  }
+
+  const handleCategoryChange = (nextCategory: MemberCategory) => {
+    setCategory(nextCategory)
+    if (nextCategory === 'Jurulatih' && !gelanggangList.includes(gelanggang)) {
+      setGelanggangList([gelanggang])
+    }
+  }
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
     if (!fullName.trim() || !phone.trim()) return
 
+    const activeList = category === 'Jurulatih' ? (gelanggangList.length > 0 ? gelanggangList : [gelanggang]) : undefined
     handleRegisterPesilat({
       fullName,
       avatarUrl,
@@ -36,12 +60,14 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
       dateOfBirth,
       homeAddress,
       medicalConditions,
-      gelanggang,
+      gelanggang: activeList ? activeList[0] : gelanggang,
+      gelanggangList: activeList,
       guardianName: category === 'Pesilat' ? guardianName : undefined,
       phone,
       secondaryPhone,
       category,
       bengkung,
+      joinedDate,
       monthlyFeeRM,
     })
 
@@ -49,7 +75,9 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
     setAvatarUrl(undefined)
     setIcNumber('')
     setDateOfBirth('2014-01-01')
+    setJoinedDate(new Date().toISOString().slice(0, 10))
     setGelanggang('gempur_khas')
+    setGelanggangList(['gempur_khas'])
     setGuardianName('')
     setPhone('601')
     setSecondaryPhone('')
@@ -86,18 +114,61 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
             htmlFor="reg-gelanggang"
             className="block text-xs font-bold text-slate-700 dark:text-red-100"
           >
-            Gelanggang *
+            {category === 'Jurulatih'
+              ? 'Gelanggang Mengajar * (Boleh pilih 1 atau kedua-dua gelanggang)'
+              : 'Gelanggang *'}
           </label>
-          <StyledSelect<GelanggangId>
-            id="reg-gelanggang"
-            value={gelanggang}
-            onChange={setGelanggang}
-            className="mt-1.5"
-            options={GELANGGANG_LIST.map((g) => ({
-              value: g.id,
-              label: g.fullLabel,
-            }))}
-          />
+          {category === 'Jurulatih' ? (
+            <div className="mt-1.5 grid gap-2 sm:grid-cols-2">
+              {GELANGGANG_LIST.map((g) => {
+                const selected = gelanggangList.includes(g.id)
+                return (
+                  <button
+                    key={g.id}
+                    type="button"
+                    onClick={() => handleToggleJurulatihGelanggang(g.id)}
+                    aria-pressed={selected}
+                    className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 text-left transition ${
+                      selected
+                        ? 'border-[#DC2626] bg-red-50/75 dark:border-red-400 dark:bg-red-500/15'
+                        : 'border-red-200/70 bg-[#F8F9FA] hover:border-red-300 dark:border-[#52485B] dark:bg-[#1C1820] dark:hover:border-red-400/50'
+                    }`}
+                  >
+                    <span
+                      className={`mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-md border transition ${
+                        selected
+                          ? 'border-[#DC2626] bg-[#DC2626] text-white'
+                          : 'border-slate-300 bg-white dark:border-[#52485B] dark:bg-[#28242B]'
+                      }`}
+                    >
+                      {selected && <Check className="h-3 w-3 stroke-[3]" />}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-slate-900 dark:text-white">{g.name}</p>
+                      <p className="mt-0.5 flex items-center gap-1 text-[11px] text-slate-500 dark:text-red-200/70">
+                        <MapPin className="h-3 w-3 shrink-0 text-[#DC2626] dark:text-red-300" />
+                        <span>{g.location}</span>
+                      </p>
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+          ) : (
+            <StyledSelect<GelanggangId>
+              id="reg-gelanggang"
+              value={gelanggang}
+              onChange={(val) => {
+                setGelanggang(val)
+                setGelanggangList([val])
+              }}
+              className="mt-1.5"
+              options={GELANGGANG_LIST.map((g) => ({
+                value: g.id,
+                label: g.fullLabel,
+              }))}
+            />
+          )}
         </div>
 
         {/* Name & IC */}
@@ -140,8 +211,8 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
           </div>
         </div>
 
-        {/* DOB, Category, Bengkung */}
-        <div className="grid gap-3 sm:grid-cols-3">
+        {/* DOB, Joined Date, Category, Bengkung */}
+        <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label
               htmlFor="reg-dob"
@@ -159,6 +230,21 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
 
           <div>
             <label
+              htmlFor="reg-joined-date"
+              className="block text-xs font-bold text-slate-700 dark:text-red-100"
+            >
+              Tarikh Sertai *
+            </label>
+            <StyledDatePicker
+              id="reg-joined-date"
+              value={joinedDate}
+              onChange={setJoinedDate}
+              className="mt-1.5"
+            />
+          </div>
+
+          <div>
+            <label
               htmlFor="reg-category"
               className="block text-xs font-bold text-slate-700 dark:text-red-100"
             >
@@ -167,7 +253,7 @@ export function RegisterPesilatModal({ controller }: { controller: DashboardCont
             <StyledSelect<MemberCategory>
               id="reg-category"
               value={category}
-              onChange={setCategory}
+              onChange={handleCategoryChange}
               className="mt-1.5"
               options={[
                 { value: 'Pesilat', label: 'Pesilat' },

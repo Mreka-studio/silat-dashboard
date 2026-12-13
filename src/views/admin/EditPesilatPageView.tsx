@@ -2,6 +2,8 @@ import { useEffect, useState, type FormEvent } from 'react'
 import {
   ArrowLeft,
   Award,
+  Calendar,
+  Check,
   CreditCard,
   HeartPulse,
   MapPin,
@@ -12,8 +14,9 @@ import {
 import type { DashboardController } from '@/controllers/useDashboardController'
 import { BENGKUNG_ORDER, computeGradingReadiness } from '@/models/bengkungModel'
 import {
+  formatMemberGelanggangHeader,
   GELANGGANG_LIST,
-  getGelanggangInfo,
+  getMemberGelanggangIds,
   type GelanggangId,
 } from '@/models/gelanggangModel'
 import type { BengkungLevel, FeeStatus, MemberCategory } from '@/models/types'
@@ -36,7 +39,9 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
   const [avatarUrl, setAvatarUrl] = useState<string | undefined>(undefined)
   const [icNumber, setIcNumber] = useState('')
   const [dateOfBirth, setDateOfBirth] = useState('2014-01-01')
+  const [joinedDate, setJoinedDate] = useState('')
   const [gelanggang, setGelanggang] = useState<GelanggangId>('gempur_khas')
+  const [gelanggangList, setGelanggangList] = useState<GelanggangId[]>(['gempur_khas'])
   const [guardianName, setGuardianName] = useState('')
   const [phone, setPhone] = useState('')
   const [secondaryPhone, setSecondaryPhone] = useState('')
@@ -57,7 +62,10 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
     setAvatarUrl(editingPesilat.avatarUrl)
     setIcNumber(editingPesilat.icNumber ?? '')
     setDateOfBirth(editingPesilat.dateOfBirth ?? '2014-01-01')
-    setGelanggang(editingPesilat.gelanggang ?? 'gempur_khas')
+    setJoinedDate(editingPesilat.joinedDate ?? new Date().toISOString().slice(0, 10))
+    const initialGelanggangIds = getMemberGelanggangIds(editingPesilat)
+    setGelanggang(initialGelanggangIds[0])
+    setGelanggangList(initialGelanggangIds)
     setGuardianName(editingPesilat.guardianName ?? '')
     setPhone(editingPesilat.phone)
     setSecondaryPhone(editingPesilat.secondaryPhone ?? '')
@@ -93,12 +101,34 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
     )
   }
 
+  const handleToggleJurulatihGelanggang = (id: GelanggangId) => {
+    setGelanggangList((prev) => {
+      if (prev.includes(id)) {
+        if (prev.length === 1) return prev
+        const next = prev.filter((item) => item !== id)
+        setGelanggang(next[0])
+        return next
+      }
+      const next = [...prev, id]
+      setGelanggang(next[0])
+      return next
+    })
+  }
+
+  const activeGelanggangList =
+    category === 'Jurulatih'
+      ? gelanggangList.length > 0
+        ? gelanggangList
+        : [gelanggang]
+      : undefined
+
   const previewMember = {
     ...editingPesilat,
     fullName: fullName || editingPesilat.fullName,
     icNumber,
     dateOfBirth,
-    gelanggang,
+    gelanggang: activeGelanggangList ? activeGelanggangList[0] : gelanggang,
+    gelanggangList: activeGelanggangList,
     medicalConditions,
     category,
     bengkung,
@@ -108,7 +138,7 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
     totalSessions,
   }
   const readiness = computeGradingReadiness(previewMember)
-  const gelanggangInfo = getGelanggangInfo(gelanggang)
+  const gelanggangHeader = formatMemberGelanggangHeader(previewMember)
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
@@ -121,12 +151,14 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
       dateOfBirth,
       homeAddress,
       medicalConditions,
-      gelanggang,
+      gelanggang: activeGelanggangList ? activeGelanggangList[0] : gelanggang,
+      gelanggangList: activeGelanggangList,
       guardianName,
       phone,
       secondaryPhone,
       category,
       bengkung,
+      joinedDate,
       status,
       monthlyFeeRM,
       feeStatus,
@@ -208,18 +240,63 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
                   htmlFor="edit-gelanggang"
                   className="block text-xs font-bold text-slate-700 dark:text-red-100"
                 >
-                  Gelanggang *
+                  {category === 'Jurulatih'
+                    ? 'Gelanggang Mengajar * (Boleh pilih 1 atau kedua-dua gelanggang)'
+                    : 'Gelanggang *'}
                 </label>
-                <StyledSelect<GelanggangId>
-                  id="edit-gelanggang"
-                  value={gelanggang}
-                  onChange={setGelanggang}
-                  className="mt-1.5"
-                  options={GELANGGANG_LIST.map((g) => ({
-                    value: g.id,
-                    label: g.fullLabel,
-                  }))}
-                />
+                {category === 'Jurulatih' ? (
+                  <div className="mt-1.5 grid gap-2 sm:grid-cols-2">
+                    {GELANGGANG_LIST.map((g) => {
+                      const selected = gelanggangList.includes(g.id)
+                      return (
+                        <button
+                          key={g.id}
+                          type="button"
+                          onClick={() => handleToggleJurulatihGelanggang(g.id)}
+                          aria-pressed={selected}
+                          className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 text-left transition ${
+                            selected
+                              ? 'border-[#DC2626] bg-red-50/75 dark:border-red-400 dark:bg-red-500/15'
+                              : 'border-red-200/70 bg-[#F8F9FA] hover:border-red-300 dark:border-[#52485B] dark:bg-[#1C1820] dark:hover:border-red-400/50'
+                          }`}
+                        >
+                          <span
+                            className={`mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-md border transition ${
+                              selected
+                                ? 'border-[#DC2626] bg-[#DC2626] text-white'
+                                : 'border-slate-300 bg-white dark:border-[#52485B] dark:bg-[#28242B]'
+                            }`}
+                          >
+                            {selected && <Check className="h-3 w-3 stroke-[3]" />}
+                          </span>
+                          <div className="min-w-0">
+                            <p className="text-xs font-bold text-slate-900 dark:text-white">
+                              {g.name}
+                            </p>
+                            <p className="mt-0.5 flex items-center gap-1 text-[11px] text-slate-500 dark:text-red-200/70">
+                              <MapPin className="h-3 w-3 shrink-0 text-[#DC2626] dark:text-red-300" />
+                              <span>{g.location}</span>
+                            </p>
+                          </div>
+                        </button>
+                      )
+                    })}
+                  </div>
+                ) : (
+                  <StyledSelect<GelanggangId>
+                    id="edit-gelanggang"
+                    value={gelanggang}
+                    onChange={(val) => {
+                      setGelanggang(val)
+                      setGelanggangList([val])
+                    }}
+                    className="mt-1.5"
+                    options={GELANGGANG_LIST.map((g) => ({
+                      value: g.id,
+                      label: g.fullLabel,
+                    }))}
+                  />
+                )}
               </div>
 
               <div>
@@ -267,6 +344,21 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
                   id="edit-dob"
                   value={dateOfBirth}
                   onChange={setDateOfBirth}
+                  className="mt-1.5"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="edit-joined-date"
+                  className="block text-xs font-bold text-slate-700 dark:text-red-100"
+                >
+                  Tarikh Sertai
+                </label>
+                <StyledDatePicker
+                  id="edit-joined-date"
+                  value={joinedDate}
+                  onChange={setJoinedDate}
                   className="mt-1.5"
                 />
               </div>
@@ -598,11 +690,17 @@ export function EditPesilatPageView({ controller }: { controller: DashboardContr
               <div className="flex items-start gap-2 text-slate-700 dark:text-red-100">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#DC2626] dark:text-red-300" />
                 <div>
-                  <p className="font-bold">{gelanggangInfo.name}</p>
+                  <p className="font-bold">{gelanggangHeader.title}</p>
                   <p className="text-[11px] text-slate-500 dark:text-red-100/65">
-                    {gelanggangInfo.location}
+                    {gelanggangHeader.subtitle}
                   </p>
                 </div>
+              </div>
+              <div className="flex items-start gap-2 border-t border-red-100/70 pt-1.5 text-slate-700 dark:border-[#423A48] dark:text-red-100">
+                <Calendar className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#DC2626] dark:text-red-300" />
+                <span>
+                  Tarikh Sertai: <strong>{joinedDate || editingPesilat.joinedDate}</strong>
+                </span>
               </div>
               <div className="flex items-start gap-2 border-t border-red-100/70 pt-1.5 text-slate-700 dark:border-[#423A48] dark:text-red-100">
                 <HeartPulse className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#DC2626] dark:text-red-300" />

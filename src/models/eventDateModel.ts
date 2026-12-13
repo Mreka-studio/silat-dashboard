@@ -2,17 +2,72 @@ import type { Announcement } from './types'
 
 const MALAY_MONTHS: Record<string, number> = {
   januari: 0,
+  jan: 0,
   februari: 1,
+  feb: 1,
   mac: 2,
+  mar: 2,
   april: 3,
+  apr: 3,
   mei: 4,
+  may: 4,
   jun: 5,
   julai: 6,
+  jul: 6,
   ogos: 7,
+  ogo: 7,
+  aug: 7,
   september: 8,
+  sep: 8,
+  sept: 8,
   oktober: 9,
+  okt: 9,
+  oct: 9,
   november: 10,
+  nov: 10,
   disember: 11,
+  dis: 11,
+  dec: 11,
+}
+
+/**
+ * Parses a user-typed date string (e.g. "19/12/2026", "19-12-2026", "2026-12-19",
+ * "19 Disember 2026", "19 Dis 2026") into ISO YYYY-MM-DD for nearest-event sorting.
+ */
+export function parseTypedEventDate(input: string): string | null {
+  const raw = input.trim()
+  if (!raw) return null
+
+  const isoMatch = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/)
+  if (isoMatch) {
+    const [, y, m, d] = isoMatch
+    return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`
+  }
+
+  const dmyMatch = raw.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$/)
+  if (dmyMatch) {
+    const day = Number(dmyMatch[1])
+    const month = Number(dmyMatch[2])
+    let year = Number(dmyMatch[3])
+    if (year < 100) year += 2000
+    if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+      return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+    }
+  }
+
+  const textMatch = raw
+    .toLowerCase()
+    .match(/(\d{1,2})\s*(?:[-–]\s*\d{1,2}\s*)?(januari|jan|februari|feb|mac|mar|april|apr|mei|may|jun|julai|jul|ogos|ogo|aug|september|sept|sep|oktober|okt|oct|november|nov|disember|dis|dec)\s+(\d{4})/)
+  if (textMatch) {
+    const day = Number(textMatch[1])
+    const monthIndex = MALAY_MONTHS[textMatch[2]]
+    const year = Number(textMatch[3])
+    if (monthIndex !== undefined && day >= 1 && day <= 31) {
+      return `${year}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+    }
+  }
+
+  return null
 }
 
 /**
@@ -20,34 +75,34 @@ const MALAY_MONTHS: Record<string, number> = {
  * Supports ISO `eventDate` (YYYY-MM-DD) and falls back to parsing Malay date labels.
  */
 export function resolveAnnouncementDate(item: Announcement): Date | null {
-  if (item.eventDate && /^\d{4}-\d{2}-\d{2}$/.test(item.eventDate)) {
-    const [y, m, d] = item.eventDate.split('-').map(Number)
-    return new Date(y, m - 1, d)
-  }
-
-  const match = item.dateLabel
-    .toLowerCase()
-    .match(/(\d{1,2})\s*(?:–\s*\d{1,2}\s*)?(januari|februari|mac|april|mei|jun|julai|ogos|september|oktober|november|disember)\s+(\d{4})/)
-  if (!match) return null
-
-  const day = Number(match[1])
-  const monthIndex = MALAY_MONTHS[match[2]]
-  const year = Number(match[3])
-  return new Date(year, monthIndex, day)
+  const parsed = parseTypedEventDate(item.eventDate || '') || parseTypedEventDate(item.dateLabel || '')
+  if (!parsed) return null
+  const [y, m, d] = parsed.split('-').map(Number)
+  return new Date(y, m - 1, d)
 }
 
-export function formatMalayDateLabel(isoDate: string, timeLabel?: string): string {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return timeLabel ? `${isoDate} · ${timeLabel}` : isoDate
-  const [y, m, d] = isoDate.split('-').map(Number)
-  const date = new Date(y, m - 1, d)
-  const formatted = date.toLocaleDateString('ms-MY', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  })
+export function formatMalayDateLabel(dateInput: string, timeLabel?: string): string {
+  const cleanInput = dateInput.trim()
   const cleanTime = timeLabel?.trim()
-  return cleanTime ? `${formatted} · ${cleanTime}` : formatted
+
+  // If the user typed a pure ISO or DD/MM/YYYY date, format into friendly Malay date
+  const isPureNumeric = /^\d{4}-\d{1,2}-\d{1,2}$/.test(cleanInput) || /^\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}$/.test(cleanInput)
+  if (isPureNumeric) {
+    const iso = parseTypedEventDate(cleanInput)
+    if (iso) {
+      const [y, m, d] = iso.split('-').map(Number)
+      const date = new Date(y, m - 1, d)
+      const formatted = date.toLocaleDateString('ms-MY', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      })
+      return cleanTime ? `${formatted} · ${cleanTime}` : formatted
+    }
+  }
+
+  return cleanTime ? `${cleanInput} · ${cleanTime}` : cleanInput
 }
 
 export type SessionPeriodLabel = 'Sesi Pagi' | 'Sesi Petang' | 'Sesi Malam'

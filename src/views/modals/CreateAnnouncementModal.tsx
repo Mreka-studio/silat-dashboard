@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from 'react'
 import { CalendarPlus, ImagePlus, RefreshCw, Save, Trash2 } from 'lucide-react'
 import type { DashboardController } from '@/controllers/useDashboardController'
-import { formatMalayDateLabel, resolveAnnouncementDate } from '@/models/eventDateModel'
+import { formatMalayDateLabel, parseTypedEventDate } from '@/models/eventDateModel'
 import { processPosterImageFile } from '@/models/imageUtils'
 import type { Announcement } from '@/models/types'
 import { NativeModal } from '@/views/components/NativeModal'
-import { ActionButton, StyledDatePicker, StyledSelect } from '@/views/components/UiControls'
+import { ActionButton, StyledSelect } from '@/views/components/UiControls'
 
 const EVENT_TYPES: Announcement['type'][] = [
   'Ujian Bengkung',
@@ -14,11 +14,12 @@ const EVENT_TYPES: Announcement['type'][] = [
   'Notis Gelanggang',
 ]
 
-function toIsoDate(date: Date): string {
-  const y = date.getFullYear()
-  const m = String(date.getMonth() + 1).padStart(2, '0')
-  const d = String(date.getDate()).padStart(2, '0')
-  return `${y}-${m}-${d}`
+function formatDefaultTodayText(): string {
+  return new Date().toLocaleDateString('ms-MY', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
 }
 
 export function CreateAnnouncementModal({ controller }: { controller: DashboardController }) {
@@ -34,7 +35,7 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
 
   const [type, setType] = useState<Announcement['type']>('Ujian Bengkung')
   const [title, setTitle] = useState('')
-  const [eventDate, setEventDate] = useState(() => toIsoDate(new Date()))
+  const [dateInput, setDateInput] = useState(() => formatDefaultTodayText())
   const [timeLabel, setTimeLabel] = useState('8:30 MLM')
   const [location, setLocation] = useState('')
   const [summary, setSummary] = useState('')
@@ -50,11 +51,12 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
     setPosterError(null)
     setIsDraggingPoster(false)
     if (editingAnnouncement) {
-      const resolved = resolveAnnouncementDate(editingAnnouncement)
       setType(editingAnnouncement.type)
       setTitle(editingAnnouncement.title)
-      setEventDate(
-        editingAnnouncement.eventDate || (resolved ? toIsoDate(resolved) : toIsoDate(new Date())),
+      setDateInput(
+        editingAnnouncement.dateLabel.split('·')[0]?.trim() ||
+          editingAnnouncement.eventDate ||
+          formatDefaultTodayText(),
       )
       setTimeLabel(
         editingAnnouncement.timeLabel ??
@@ -68,7 +70,7 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
     } else {
       setType('Ujian Bengkung')
       setTitle('')
-      setEventDate(toIsoDate(new Date()))
+      setDateInput(formatDefaultTodayText())
       setTimeLabel('8:30 MLM')
       setLocation('')
       setSummary('')
@@ -112,13 +114,14 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
-    if (!title.trim() || !eventDate || !location.trim()) return
+    if (!title.trim() || !dateInput.trim() || !location.trim()) return
 
-    const dateLabel = formatMalayDateLabel(eventDate, timeLabel)
+    const parsedIso = parseTypedEventDate(dateInput) ?? dateInput.trim()
+    const dateLabel = formatMalayDateLabel(dateInput, timeLabel)
     const payload = {
       type,
       title,
-      eventDate,
+      eventDate: parsedIso,
       timeLabel,
       dateLabel,
       location,
@@ -174,11 +177,14 @@ export function CreateAnnouncementModal({ controller }: { controller: DashboardC
             >
               Tarikh Acara *
             </label>
-            <StyledDatePicker
+            <input
               id="ev-date"
-              value={eventDate}
-              onChange={setEventDate}
-              className="mt-1.5"
+              type="text"
+              required
+              value={dateInput}
+              onChange={(e) => setDateInput(e.target.value)}
+              placeholder="cth: 19 Disember 2026 atau 19/12/2026"
+              className={inputClass}
             />
           </div>
 

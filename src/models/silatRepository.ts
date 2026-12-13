@@ -467,8 +467,14 @@ class SilatRepository {
     const todayIso = new Date().toISOString().slice(0, 10)
     const seq = 100 + this.state.pesilatList.length + 1
     const prefix = payload.category === 'Jurulatih' ? 'SPGS-JR' : 'SPGS-26'
+    const isJurulatih = payload.category === 'Jurulatih'
+    const normalizedGelanggangList =
+      isJurulatih && payload.gelanggangList && payload.gelanggangList.length > 0
+        ? Array.from(new Set(payload.gelanggangList))
+        : undefined
+    const primaryGelanggang = normalizedGelanggangList?.[0] ?? payload.gelanggang
     const newMember: Pesilat = {
-      id: `${payload.category === 'Jurulatih' ? 'jur' : 'pes'}-${Date.now()}`,
+      id: `${isJurulatih ? 'jur' : 'pes'}-${Date.now()}`,
       memberCode: `${prefix}-${seq}`,
       fullName: payload.fullName.trim(),
       avatarUrl: payload.avatarUrl || undefined,
@@ -476,14 +482,15 @@ class SilatRepository {
       dateOfBirth: payload.dateOfBirth || undefined,
       homeAddress: payload.homeAddress?.trim() || undefined,
       medicalConditions: payload.medicalConditions?.trim() || 'Tiada',
-      gelanggang: payload.gelanggang,
+      gelanggang: primaryGelanggang,
+      gelanggangList: normalizedGelanggangList,
       guardianName: payload.guardianName?.trim() || undefined,
       phone: payload.phone.replace(/[^\d]/g, ''),
       secondaryPhone: payload.secondaryPhone?.replace(/[^\d]/g, '') || undefined,
       category: payload.category,
       bengkung: payload.bengkung,
-      joinedDate: todayIso,
-      bengkungSince: todayIso,
+      joinedDate: payload.joinedDate?.trim() || todayIso,
+      bengkungSince: payload.joinedDate?.trim() || todayIso,
       sessionsCompletedInGrade: 0,
       totalSessions: 0,
       feeStatus: payload.category === 'Jurulatih' ? 'Lunas' : 'Tertunggak',
@@ -509,6 +516,11 @@ class SilatRepository {
       if (member.id !== pesilatId) return member
       const bengkungChanged = member.bengkung !== payload.bengkung
       const isJurulatih = payload.category === 'Jurulatih'
+      const normalizedGelanggangList =
+        isJurulatih && payload.gelanggangList && payload.gelanggangList.length > 0
+          ? Array.from(new Set(payload.gelanggangList))
+          : undefined
+      const primaryGelanggang = normalizedGelanggangList?.[0] ?? payload.gelanggang
       updatedMember = {
         ...member,
         fullName: payload.fullName.trim(),
@@ -517,12 +529,14 @@ class SilatRepository {
         dateOfBirth: payload.dateOfBirth || undefined,
         homeAddress: payload.homeAddress?.trim() || undefined,
         medicalConditions: payload.medicalConditions?.trim() || 'Tiada',
-        gelanggang: payload.gelanggang,
+        gelanggang: primaryGelanggang,
+        gelanggangList: normalizedGelanggangList,
         guardianName: isJurulatih ? undefined : payload.guardianName?.trim() || undefined,
         phone: payload.phone.replace(/[^\d]/g, ''),
         secondaryPhone: payload.secondaryPhone?.replace(/[^\d]/g, '') || undefined,
         category: payload.category,
         bengkung: payload.bengkung,
+        joinedDate: payload.joinedDate?.trim() || member.joinedDate,
         bengkungSince: bengkungChanged ? todayIso : member.bengkungSince,
         status: payload.status,
         monthlyFeeRM: isJurulatih ? 0 : Math.max(0, payload.monthlyFeeRM),
