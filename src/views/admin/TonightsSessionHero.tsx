@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import {
   Award,
   CheckCircle2,
   Clock,
+  Image as ImageIcon,
   MapPin,
   QrCode,
   Sparkles,
@@ -11,6 +13,7 @@ import {
 } from 'lucide-react'
 import type { DashboardController } from '@/controllers/useDashboardController'
 import { ActionButton } from '@/views/components/UiControls'
+import { PosterPreviewModal } from '@/views/modals/PosterPreviewModal'
 
 export function TonightsSessionHero({ controller }: { controller: DashboardController }) {
   const {
@@ -33,6 +36,7 @@ export function TonightsSessionHero({ controller }: { controller: DashboardContr
   const heroSessionPeriod = nearestEvent ? nearestEvent.sessionPeriodLabel : 'Sesi Malam'
   const heroEventType = nearestEvent ? nearestEvent.event.type : null
   const heroCountdown = nearestEvent ? nearestEvent.countdownLabel : null
+  const [isPosterOpen, setIsPosterOpen] = useState(false)
 
   return (
     <section aria-label="Sesi Malam Ini dan Ringkasan Operasi" className="space-y-4">
@@ -90,6 +94,16 @@ export function TonightsSessionHero({ controller }: { controller: DashboardContr
                 <Sparkles className="h-3.5 w-3.5 text-red-100" />
                 Latihan Malam Ini: {tonightsSession.timeRange}
               </span>
+              {nearestEvent?.event.posterUrl && (
+                <button
+                  type="button"
+                  onClick={() => setIsPosterOpen(true)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-3 py-1 text-xs font-bold text-white backdrop-blur-xs transition hover:bg-white/25"
+                >
+                  <ImageIcon className="h-3.5 w-3.5" />
+                  Lihat Poster Acara
+                </button>
+              )}
             </div>
 
             {/* Primary CTA Hierarchy: 1. Rekod Kehadiran, 2. Susulan Yuran Tertunggak, 3. Daftar Pesilat Baharu */}
@@ -228,6 +242,11 @@ export function TonightsSessionHero({ controller }: { controller: DashboardContr
           </p>
         </div>
       </div>
+
+      <PosterPreviewModal
+        announcement={isPosterOpen && nearestEvent ? nearestEvent.event : null}
+        onClose={() => setIsPosterOpen(false)}
+      />
     </section>
   )
 }

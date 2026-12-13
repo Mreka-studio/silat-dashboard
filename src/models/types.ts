@@ -57,6 +57,7 @@ export interface Announcement {
   dateLabel: string
   location: string
   summary: string
+  posterUrl?: string
   highlight?: boolean
 }
 
@@ -112,6 +113,7 @@ export interface NewAnnouncementPayload {
   dateLabel: string
   location: string
   summary: string
+  posterUrl?: string
   highlight?: boolean
 }
 

@@ -1,6 +1,9 @@
-import { Calendar, CalendarPlus, MapPin, Megaphone, Pencil, Plus, Trash2 } from 'lucide-react'
+import { useState } from 'react'
+import { Calendar, CalendarPlus, Eye, MapPin, Megaphone, Pencil, Plus, Trash2 } from 'lucide-react'
 import type { DashboardController } from '@/controllers/useDashboardController'
+import type { Announcement } from '@/models/types'
 import { ActionButton } from '@/views/components/UiControls'
+import { PosterPreviewModal } from '@/views/modals/PosterPreviewModal'
 
 const TYPE_STYLES: Record<string, string> = {
   'Ujian Bengkung':
@@ -20,6 +23,7 @@ export function AnnouncementsSection({ controller }: { controller: DashboardCont
     handleOpenEditAnnouncement,
     handleDeleteAnnouncement,
   } = controller
+  const [previewPoster, setPreviewPoster] = useState<Announcement | null>(null)
 
   return (
     <section
@@ -97,6 +101,23 @@ export function AnnouncementsSection({ controller }: { controller: DashboardCont
               <h3 className="mt-2.5 text-sm font-bold text-slate-900 dark:text-red-50">
                 {item.title}
               </h3>
+              {item.posterUrl && (
+                <button
+                  type="button"
+                  onClick={() => setPreviewPoster(item)}
+                  className="group/poster relative mt-2.5 block w-full cursor-pointer overflow-hidden rounded-xl border border-red-200/70 bg-slate-100 text-left dark:border-[#4A4250] dark:bg-[#1C1820]"
+                >
+                  <img
+                    src={item.posterUrl}
+                    alt={`Poster ${item.title}`}
+                    className="h-36 w-full object-cover transition duration-300 group-hover/poster:scale-[1.03]"
+                  />
+                  <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-xs transition group-hover/poster:bg-[#DC2626]">
+                    <Eye className="h-3 w-3" />
+                    Lihat Poster
+                  </span>
+                </button>
+              )}
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-red-200/70">
                 {item.summary}
               </p>
@@ -132,6 +153,11 @@ export function AnnouncementsSection({ controller }: { controller: DashboardCont
           </span>
         </button>
       </div>
+
+      <PosterPreviewModal
+        announcement={previewPoster}
+        onClose={() => setPreviewPoster(null)}
+      />
     </section>
   )
 }

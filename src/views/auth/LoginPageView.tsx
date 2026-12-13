@@ -59,9 +59,16 @@ export function LoginPageView({ controller }: { controller: DashboardController 
               alt="Logo Kelab Silat Olahraga Gempur Khas"
               className="h-9 w-9 shrink-0 object-contain drop-shadow-xs sm:h-10 sm:w-10"
             />
-            <div className="min-w-0">
+            <div className="flex min-w-0 items-center gap-2">
               <span className="block truncate text-sm font-extrabold tracking-tight text-slate-900 sm:text-base dark:text-white">
                 {meta.name}
+              </span>
+              <span
+                title="Mod Pratonton Sistem · Data contoh tempatan"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-300/80 bg-amber-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-800 dark:border-amber-400/35 dark:bg-amber-500/15 dark:text-amber-300"
+              >
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-500 dark:bg-amber-400" />
+                Pratonton
               </span>
             </div>
           </div>
@@ -240,7 +247,7 @@ export function LoginPageView({ controller }: { controller: DashboardController 
             {/* Dummy Credentials Quick Reference (2-column compact row on desktop) */}
             <div className="mt-4 space-y-2 border-t border-red-100/80 pt-4 dark:border-[#3E3743]">
               <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-red-100/55">
-                Akaun Demo (Klik untuk isi)
+                Akses Pantas Pratonton (Klik untuk isi)
               </p>
               <div className="grid gap-2 sm:grid-cols-2">
                 {DUMMY_CREDENTIALS.map((cred) => {

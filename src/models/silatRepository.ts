@@ -587,6 +587,7 @@ class SilatRepository {
       dateLabel: payload.dateLabel.trim(),
       location: payload.location.trim(),
       summary: payload.summary.trim(),
+      posterUrl: payload.posterUrl?.trim() || undefined,
       highlight: Boolean(payload.highlight),
     }
 
@@ -611,6 +612,7 @@ class SilatRepository {
         dateLabel: payload.dateLabel.trim(),
         location: payload.location.trim(),
         summary: payload.summary.trim(),
+        posterUrl: payload.posterUrl?.trim() || undefined,
         highlight: Boolean(payload.highlight),
       }
       return updatedItem

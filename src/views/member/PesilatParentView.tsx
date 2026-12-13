@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {
   Award,
   BookOpen,
@@ -5,6 +6,7 @@ import {
   CheckCircle2,
   Clock,
   CreditCard,
+  Eye,
   MapPin,
   ShieldCheck,
   Trophy,
@@ -19,6 +21,7 @@ import { BengkungBadge, FeeStatusBadge } from '@/views/components/BengkungBadge'
 import { MemberAvatar } from '@/views/components/MemberAvatar'
 import { QrCodeSvg } from '@/views/components/QrCodeSvg'
 import { ActionButton, StyledSelect } from '@/views/components/UiControls'
+import { PosterPreviewModal } from '@/views/modals/PosterPreviewModal'
 
 const BENGKUNG_SYLLABUS: Record<BengkungLevel, string[]> = {
   Putih: ['Bunga Sembah', 'Langkah Asas & Kekuda', 'Tangkisan & Elakan'],
@@ -41,6 +44,8 @@ export function PesilatParentView({ controller }: { controller: DashboardControl
     nearestEvent,
     rankings,
   } = controller
+
+  const [isPosterOpen, setIsPosterOpen] = useState(false)
 
   if (!activeParentPesilat) return null
 
@@ -270,6 +275,28 @@ export function PesilatParentView({ controller }: { controller: DashboardControl
                 <p className="mt-1.5 text-xs leading-relaxed font-medium text-slate-600 dark:text-red-200/75">
                   {nearestEvent.event.dateLabel} · {nearestEvent.event.location}
                 </p>
+                {nearestEvent.event.posterUrl && (
+                  <button
+                    type="button"
+                    onClick={() => setIsPosterOpen(true)}
+                    className="mt-2.5 flex w-full cursor-pointer items-center gap-2.5 rounded-2xl border border-red-200/80 bg-white/90 p-1.5 pr-3 text-left transition hover:border-[#DC2626] dark:border-red-400/30 dark:bg-[#28242B] dark:hover:border-red-400"
+                  >
+                    <img
+                      src={nearestEvent.event.posterUrl}
+                      alt={`Poster ${nearestEvent.event.title}`}
+                      className="h-11 w-11 shrink-0 rounded-xl object-cover"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <span className="block truncate text-xs font-bold text-slate-800 dark:text-red-50">
+                        Poster Rasmi Acara
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#B91C1C] dark:text-red-300">
+                        <Eye className="h-3 w-3" />
+                        Klik untuk lihat &amp; muat turun
+                      </span>
+                    </div>
+                  </button>
+                )}
               </div>
             )}
           </div>
@@ -422,6 +449,11 @@ export function PesilatParentView({ controller }: { controller: DashboardControl
         controller={controller}
         readOnly
         highlightPesilatId={activeParentPesilat.id}
+      />
+
+      <PosterPreviewModal
+        announcement={isPosterOpen && nearestEvent ? nearestEvent.event : null}
+        onClose={() => setIsPosterOpen(false)}
       />
     </div>
   )

@@ -62,6 +62,13 @@ export function AppShell({ controller, children }: AppShellProps) {
                   <span className="block truncate text-sm font-extrabold tracking-tight text-slate-900 sm:text-base dark:text-red-50">
                     {meta.name}
                   </span>
+                  <span
+                    title="Mod Pratonton Sistem · Data contoh tempatan"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-300/80 bg-amber-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-800 dark:border-amber-400/35 dark:bg-amber-500/15 dark:text-amber-300"
+                  >
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-500 dark:bg-amber-400" />
+                    Pratonton
+                  </span>
                   {portal === 'parent' && (
                     <span className="hidden rounded-full border border-red-200/80 bg-red-50 px-2.5 py-0.5 text-[11px] font-bold text-red-800 sm:inline-flex dark:border-red-400/30 dark:bg-red-500/20 dark:text-red-200">
                       Portal Pesilat / Ibu Bapa
@@ -218,7 +225,7 @@ export function AppShell({ controller, children }: AppShellProps) {
             className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:border-red-200 hover:bg-red-50/60 hover:text-red-900 dark:border-[#4A4250] dark:bg-[#332E37] dark:text-red-100/85 dark:hover:bg-[#3E3744]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            Tetap Semula Data Demo
+            Tetap Semula Data Contoh
           </button>
         </div>
       </footer>

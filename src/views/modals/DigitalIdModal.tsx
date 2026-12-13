@@ -1,6 +1,8 @@
-import { Copy, Printer, ShieldCheck } from 'lucide-react'
+import { useState } from 'react'
+import { Copy, Download, Image as ImageIcon, ShieldCheck } from 'lucide-react'
 import type { DashboardController } from '@/controllers/useDashboardController'
 import { computeGradingReadiness } from '@/models/bengkungModel'
+import { exportDigitalCardImage, type CardExportFormat } from '@/models/cardImageExporter'
 import { getGelanggangInfo } from '@/models/gelanggangModel'
 import { BengkungBadge, FeeStatusBadge } from '@/views/components/BengkungBadge'
 import { MemberAvatar } from '@/views/components/MemberAvatar'
@@ -16,6 +18,7 @@ export function DigitalIdModal({ controller }: { controller: DashboardController
   const isJurulatih = member?.category === 'Jurulatih'
   const readiness = member ? computeGradingReadiness(member) : null
   const gelanggangInfo = member ? getGelanggangInfo(member.gelanggang) : null
+  const [exporting, setExporting] = useState<CardExportFormat | null>(null)
 
   const handleCopyCode = async () => {
     if (!member) return
@@ -24,6 +27,21 @@ export function DigitalIdModal({ controller }: { controller: DashboardController
       notify.success(`Kod ${member.memberCode} disalin`)
     } catch {
       notify.info(`Kod ahli: ${member.memberCode}`)
+    }
+  }
+
+  const handleDownloadCard = async (format: CardExportFormat) => {
+    if (!member) return
+    setExporting(format)
+    try {
+      const filename = await exportDigitalCardImage(member, meta, format)
+      notify.success(`Kad berjaya dimuat turun (${format.toUpperCase()})`, {
+        description: filename,
+      })
+    } catch {
+      notify.error('Gagal menjana gambar kad')
+    } finally {
+      setExporting(null)
     }
   }
 
@@ -115,15 +133,25 @@ export function DigitalIdModal({ controller }: { controller: DashboardController
               icon={<Copy className="h-4 w-4" />}
               onClick={handleCopyCode}
             >
-              Salin Kod Ahli
+              Salin Kod
+            </ActionButton>
+            <ActionButton
+              variant="soft"
+              size="md"
+              disabled={exporting !== null}
+              icon={<ImageIcon className="h-4 w-4" />}
+              onClick={() => handleDownloadCard('jpeg')}
+            >
+              {exporting === 'jpeg' ? 'Menjana...' : 'Muat Turun JPEG'}
             </ActionButton>
             <ActionButton
               variant="primary"
               size="md"
-              icon={<Printer className="h-4 w-4" />}
-              onClick={() => window.print()}
+              disabled={exporting !== null}
+              icon={<Download className="h-4 w-4" />}
+              onClick={() => handleDownloadCard('png')}
             >
-              Cetak / Simpan PDF
+              {exporting === 'png' ? 'Menjana...' : 'Muat Turun PNG'}
             </ActionButton>
           </div>
         </div>
